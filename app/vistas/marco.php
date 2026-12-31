@@ -1,8 +1,8 @@
 <?php
 defined('CLAUDILLO') || exit;
 $dentro = isset($_SESSION['id']);
-$secciones = ['respuestas' => ['', 'Respuestas'], 'videos' => ['?p=videos', 'Vídeos'], 'frases' => ['?p=frases', 'Frases'], 'carne' => ['?p=carne', 'Carné'], 'estadisticas' => ['?p=estadisticas', 'Estadísticas'], 'cuenta' => ['?p=cuenta', 'Cuenta']];
-$seccion = ['respuesta' => 'respuestas', 'cargo' => 'carne', 'pregunta' => 'carne'][$nombre] ?? $nombre;
+$secciones = ['respuestas' => ['', 'Respuestas'], 'videos' => ['?p=videos', 'Vídeos'], 'frases' => ['?p=frases', 'Frases'], 'bando' => ['?p=bando', 'Bando'], 'carne' => ['?p=carne', 'Carné'], 'estadisticas' => ['?p=estadisticas', 'Estadísticas'], 'cuenta' => ['?p=cuenta', 'Cuenta']];
+$seccion = ['respuesta' => 'respuestas', 'cargo' => 'carne', 'pregunta' => 'carne', 'bando_editar' => 'bando'][$nombre] ?? $nombre;
 ?>
 <!DOCTYPE html>
 <html lang="es">

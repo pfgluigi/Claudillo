@@ -501,6 +501,22 @@ Si estás en otro país, busca su teléfono de ayuda. Y si puedes, cuéntaselo h
     const hoja = Pintor.hoja(r);
     const cab = el('div', 'documento-cab');
     cab.append(el('span', '', r.titulo));
+    const deHoy = r === DATOS.hoy;
+    if (deHoy) {
+      const comparte = el('button', 'documento-comparte', 'Compartir');
+      comparte.onclick = async () => {
+        comparte.disabled = true;
+        try {
+          Foto.ensena(await Foto.haz('', [Pintor.hoja(r)]), `${location.origin}/?hoy`);
+          apunta(['bando_comparte', '']);
+        } catch (e) {
+          console.error(e);
+        }
+        comparte.disabled = false;
+      };
+      cab.append(comparte);
+      apunta(['bando', '']);
+    }
     const x = el('button', 'icono');
     x.setAttribute('aria-label', 'Cerrar el documento');
     x.innerHTML = icono('cierra');
@@ -516,6 +532,13 @@ Si estás en otro país, busca su teléfono de ayuda. Y si puedes, cuéntaselo h
     ui.documento.hidden = true;
     volverA?.focus();
   }
+
+  /* ---------- El bando del día, en la portada ---------- */
+  const papelito = $('#bando-hoy');
+  $('#bando-hoy-gallina').innerHTML = Mascota.gallina();
+  $('b', papelito).textContent = `Bando de hoy, ${DATOS.hoy.fecha.replace(/ de \d+$/, '')}`;
+  papelito.lastElementChild.lastElementChild.textContent = DATOS.hoy.articulos.split('\n')[0];
+  papelito.onclick = () => abreDocumento(DATOS.hoy, papelito);
 
   /* ---------- Botones sueltos ---------- */
   const estrecha = matchMedia('(max-width: 800px)');
@@ -567,7 +590,7 @@ Si estás en otro país, busca su teléfono de ayuda. Y si puedes, cuéntaselo h
     else cierraDocumento();
   });
 
-  apunta(['visita', DATOS.abre === 'carne' ? 'carne' : DATOS.abre ? 'respuesta' : 'portada'], ...(DATOS.abre > 0 ? [['abre', String(DATOS.abre)]] : []));
+  apunta(['visita', DATOS.abre === 'carne' ? 'carne' : DATOS.abre > 0 ? 'respuesta' : 'portada'], ...(DATOS.abre > 0 ? [['abre', String(DATOS.abre)]] : []));
   const recado = RESPUESTAS.find((r) => r.id && r.id === DATOS.abre);
   if (recado) {
     muestra({ titulo: 'Un recado de Claudillo', turnos: [{ q: '', r: recado, v: videoPara(recado) }], vez: null });
@@ -577,5 +600,6 @@ Si estás en otro país, busca su teléfono de ayuda. Y si puedes, cuéntaselo h
     const vaPorCarne = DATOS.abre === 'carne';
     muestra(null);
     if (vaPorCarne) ACCIONES.carne();
+    if (DATOS.abre === 'hoy') papelito.click();
   }
 })();

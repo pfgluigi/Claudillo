@@ -3,6 +3,7 @@ declare(strict_types=1);
 require __DIR__ . '/../app/nucleo.php';
 require __DIR__ . '/../app/tipos.php';
 require __DIR__ . '/../app/contadores.php';
+require __DIR__ . '/../app/gemini.php';
 
 const INTENTOS_MAX = 8;      // fallos por IP…
 const INTENTOS_MINUTOS = 15; // …en este tiempo
@@ -275,6 +276,83 @@ switch ($accion) {
         }
         vuelve('?p=carne&v=textos', 'Textos guardados.');
 
+    case 'bando_gemini':
+        $d = campo('dia') === 'manana' ? hoy()->modify('+1 day') : hoy();
+        set_time_limit(150);
+        try {
+            guarda_bando($d->format('Y-m-d'), pide_bando($d, ajustes()));
+            guarda_ajuste('gemini_estado', 'bien|' . time() . '|');
+        } catch (GeminiFallo $e) {
+            guarda_ajuste('gemini_estado', 'mal|' . time() . '|' . $e->getMessage());
+            vuelve('?p=bando', $e->getMessage() . ' Se queda el que había.', true);
+        }
+        vuelve('?p=bando', 'Bando nuevo.');
+
+    case 'bando_generador':
+        $d = campo('dia') === 'manana' ? hoy()->modify('+1 day') : hoy();
+        guarda_bando($d->format('Y-m-d'), bando_generado($d, random_int(1, 1_000_000)));
+        vuelve('?p=bando', 'Bando nuevo.');
+
+    case 'bando_senalado':
+        $d = campo('dia') === 'manana' ? hoy()->modify('+1 day') : hoy();
+        consulta('DELETE FROM bandos WHERE dia = ?', [$d->format('Y-m-d')]);
+        vuelve('?p=bando', 'Vuelve a salir el del día señalado.');
+
+    case 'bando_guardar':
+        $b = ['dia' => campo('dia'), 'titulo' => trim(campo('titulo')), 'articulos' => implode("\n", lineas(campo('articulos'))), 'cierre' => trim(campo('cierre'))];
+        // El año bisiesto, para que valga el 29 de febrero
+        $dia = $b['dia'] !== '' ? $b['dia'] : (checkdate((int) campo('mes'), (int) campo('num'), 2028) ? sprintf('%02d-%02d', campo('mes'), campo('num')) : '');
+        if (!preg_match('/^(\d{4}-)?\d{2}-\d{2}$/', $dia)) {
+            $fallo = 'Esa fecha no existe.';
+        } elseif ($b['titulo'] === '' || $b['articulos'] === '' || $b['cierre'] === '' || mb_strlen($b['titulo']) > 100 || mb_strlen($b['cierre']) > 220) {
+            $fallo = 'Hacen falta el título, los artículos y el cierre.';
+        } elseif ($b['dia'] === '' && consulta('SELECT 1 FROM bandos WHERE dia = ?', [$dia])->fetchColumn()) {
+            $fallo = 'Ese día ya tiene bando. Edítalo en la lista.';
+        }
+        if (isset($fallo)) {
+            vista('bando_editar', ['titulo' => 'Bando', 'b' => $b, 'fallo' => $fallo]);
+        }
+        guarda_bando($dia, ['origen' => strlen($dia) === 5 ? 'fecha' : 'mano'] + $b);
+        vuelve('?p=bando', 'Bando guardado.');
+
+    case 'bando_borrar':
+        consulta('DELETE FROM bandos WHERE dia = ? AND LENGTH(dia) = 5', [campo('dia')]);
+        vuelve('?p=bando', 'Bando borrado.');
+
+    case 'gemini_clave':
+        $clave = trim(campo('clave'));
+        if (!preg_match('/^[\w.\-]{20,200}$/', $clave)) {
+            vuelve('?p=bando', 'Eso no parece una clave. Cópiala entera, sin espacios.', true);
+        }
+        try {
+            $modelos = gemini_modelos($clave);
+        } catch (GeminiFallo $e) {
+            vuelve('?p=bando', $e->getMessage() . ' No se ha guardado.', true);
+        }
+        $actual = ajustes()['gemini_modelo'] ?? '';
+        guarda_ajuste('gemini_clave', cifra($clave));
+        guarda_ajuste('gemini_modelos', a_json($modelos));
+        foreach ([$actual, GEMINI_MODELO, GEMINI_RESERVA, $modelos[0]] as $m) {
+            if (in_array($m, $modelos, true)) {
+                guarda_ajuste('gemini_modelo', $m);
+                break;
+            }
+        }
+        guarda_ajuste('gemini_espera', '0');
+        guarda_ajuste('gemini_estado', 'bien|' . time() . '|');
+        vuelve('?p=bando', 'La clave funciona. Ya puedes pedir un bando.');
+
+    case 'gemini_ajustes':
+        if (in_array(campo('modelo'), json_decode(ajustes()['gemini_modelos'] ?? '[]', true), true)) {
+            guarda_ajuste('gemini_modelo', campo('modelo'));
+        }
+        guarda_ajuste('gemini_extra', mb_substr(trim(campo('extra')), 0, 1500));
+        vuelve('?p=bando', 'Guardado.');
+
+    case 'gemini_olvida':
+        consulta("DELETE FROM ajustes WHERE clave IN ('gemini_clave', 'gemini_modelos', 'gemini_estado', 'gemini_espera')");
+        vuelve('?p=bando', 'Clave quitada. Los bandos salen del generador.');
+
     case 'clave_cambiar':
         $hash = consulta('SELECT clave FROM usuarios WHERE id = ?', [$_SESSION['id']])->fetchColumn();
         if (!password_verify(campo('actual'), $hash)) {
@@ -322,6 +400,17 @@ switch ($pide('p')) {
             $p['opciones'] = json_decode($p['opciones'], true);
         }
         vista('pregunta', ['titulo' => 'Pregunta', 'p' => $p ?: ['id' => 0, 'texto' => '', 'opciones' => [], 'activa' => 1], 'fallo' => '']);
+
+    case 'bando':
+        vista('bando', ['titulo' => 'Bando del día', 'ajustes' => ajustes()]);
+
+    case 'bando_editar':
+        $dia = preg_match('/^(\d{4}-)?\d{2}-\d{2}$/', $pide('dia')) ? $pide('dia') : '';
+        $b = $dia === '' ? null : consulta('SELECT dia, titulo, articulos, cierre FROM bandos WHERE dia = ?', [$dia])->fetch();
+        if (!$b && strlen($dia) === 10 && checkdate((int) substr($dia, 5, 2), (int) substr($dia, 8), (int) $dia)) {
+            $b = ['dia' => $dia] + bando_de(new DateTimeImmutable($dia));
+        }
+        vista('bando_editar', ['titulo' => 'Bando', 'b' => $b ?: ['dia' => '', 'titulo' => 'Bando de ', 'articulos' => '', 'cierre' => ''], 'fallo' => '']);
 
     case 'estadisticas':
         vista('estadisticas', ['titulo' => 'Estadísticas', 'periodo' => (int) $pide('dias')]);

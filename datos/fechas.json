@@ -1,0 +1,222 @@
+[
+ {
+  "dia": "01-01",
+  "titulo": "Bando de Año Nuevo",
+  "articulos": [
+   "El año queda inaugurado. Se ruega no pisarlo hasta que se seque.",
+   "Hoy no se madruga. El que ya esté despierto, que disimule.",
+   "Los propósitos se presentarán por escrito y se perderán por el camino habitual.",
+   "El consomé es obligatorio. El arrepentimiento, voluntario."
+  ],
+  "cierre": "Es igual que el anterior, pero con otro número. Ese era el plan."
+ },
+ {
+  "dia": "01-05",
+  "titulo": "Bando de la cabalgata",
+  "articulos": [
+   "Los Reyes Magos llegarán a su hora, que para eso son reyes y yo los he citado.",
+   "Los caramelos se lanzarán con cariño y sin apuntar.",
+   "Los niños se acostarán temprano. Los padres, cuando terminen de montar la cocinita.",
+   "Los camellos aparcarán en batería."
+  ],
+  "cierre": "Se admite carbón. Hace falta para la calefacción."
+ },
+ {
+  "dia": "01-06",
+  "titulo": "Bando de Reyes",
+  "articulos": [
+   "Todo regalo se agradecerá con cara de no esperarlo.",
+   "El roscón se cortará por donde no esté el haba, a poder ser por donde está el cuñado.",
+   "Las pilas no venían incluidas ni vendrán.",
+   "Quien reciba calcetines se los pondrá en presencia de quien los regaló."
+  ],
+  "cierre": "Mañana, cada juguete a su caja y cada rey a su sitio. El mío, en el pasillo."
+ },
+ {
+  "dia": "02-14",
+  "titulo": "Bando de los enamorados",
+  "articulos": [
+   "Hoy se permite cogerse de la mano, con los guantes puestos.",
+   "Las rosas rojas pasarán por comisaría a identificarse.",
+   "La cena romántica terminará a las diez, y a las diez y cinco se dormirá.",
+   "Los solteros quedan exentos de este bando y del postre compartido."
+  ],
+  "cierre": "El amor es ciego. Por eso le hemos puesto carabina."
+ },
+ {
+  "dia": "03-08",
+  "titulo": "Bando de la mujer",
+  "articulos": [
+   "Queda derogado que haya que pedir permiso al marido. Parece ser que ya lo derogaron ellas.",
+   "El marido buscará él solito las cosas, y las encontrará donde siempre han estado.",
+   "Hoy hablan ellas. Yo me he sentado detrás, y me han dicho que más atrás.",
+   "La paella del domingo la hará él, y la cocina la limpiará también él, que es la parte que se le olvida."
+  ],
+  "cierre": "Firmado con el permiso de mi señora."
+ },
+ {
+  "dia": "03-19",
+  "titulo": "Bando del padre",
+  "articulos": [
+   "Hoy el padre tendrá razón hasta la hora de comer.",
+   "La corbata se agradecerá como si fuera la primera.",
+   "Queda permitido el chiste malo, que en este día será bueno.",
+   "El sillón es suyo. El mando se negociará."
+  ],
+  "cierre": "El padre de la patria también acepta corbatas."
+ },
+ {
+  "dia": "04-23",
+  "titulo": "Bando del libro",
+  "articulos": [
+   "Hoy se permite leer, incluso las páginas del medio.",
+   "Todo libro prestado será devuelto antes de que se muera el que lo prestó.",
+   "Se podrá regalar una rosa. Si es roja, con factura.",
+   "El que diga «prefiero la película» la verá, pero con mis cortes."
+  ],
+  "cierre": "He abierto un libro y no ha pasado nada. Seguiremos informando."
+ },
+ {
+  "dia": "05-01",
+  "titulo": "Bando del trabajo",
+  "articulos": [
+   "Hoy, Día del Trabajo, no se trabaja. A nadie se le escapa la ironía, y a mí tampoco.",
+   "Las manifestaciones serán espontáneas y empezarán donde ellos quieran, que ya no me hacen caso.",
+   "El trabajador tendrá descanso. El que descansa todo el año trabajará en disimularlo.",
+   "Se autoriza la tortilla en el campo."
+  ],
+  "cierre": "Descansen. Yo vengo haciéndolo desde el 39."
+ },
+ {
+  "dia": "06-23",
+  "titulo": "Bando de la noche de San Juan",
+  "articulos": [
+   "Se quemará lo viejo. No se admiten cuñados.",
+   "Las hogueras se saltarán de uno en uno y con la chaqueta quitada.",
+   "Queda prohibido pedir como deseo que yo me calle.",
+   "El que se meta en el mar a medianoche saldrá con una medusa y una anécdota."
+  ],
+  "cierre": "Los archivos no se queman hoy. Eso lo hicimos otro día."
+ },
+ {
+  "dia": "08-15",
+  "titulo": "Bando de la fiesta del pueblo",
+  "articulos": [
+   "La orquesta tocará el pasodoble hasta que el alcalde lo entienda.",
+   "En la verbena, el primo que vive en la capital pagará una ronda y no hablará de la capital.",
+   "Las vaquillas no han sido consultadas. Se les nota.",
+   "El que gane el jamón en la rifa será investigado."
+  ],
+  "cierre": "Todo pueblo tiene su fiesta. El mío la tenía cuando me iba."
+ },
+ {
+  "dia": "09-11",
+  "titulo": "Bando de la vuelta al cole",
+  "articulos": [
+   "Los libros se forrarán sin burbujas. La burbuja es subversiva.",
+   "El recreo durará lo que tarde en llegar el balón a la carretera.",
+   "Los reyes godos volverán a clase con los demás.",
+   "A la pregunta «¿qué has hecho hoy?» se contestará «nada», como manda la tradición."
+  ],
+  "cierre": "El que no lleve bocadillo comerá del ajeno."
+ },
+ {
+  "dia": "10-12",
+  "titulo": "Bando de la Fiesta Nacional",
+  "articulos": [
+   "El desfile saldrá derecho y volverá como pueda.",
+   "La cabra irá la primera. Es la única que se sabe el recorrido.",
+   "Las banderas serán grandes. Las que tapen al vecino, más.",
+   "Hoy se quiere mucho a España. Mañana hay que seguir, que es lo difícil."
+  ],
+  "cierre": "El paracaidista está bien. La farola, también."
+ },
+ {
+  "dia": "10-31",
+  "titulo": "Bando de los difuntos",
+  "articulos": [
+   "El que llame a la puerta disfrazado recibirá un buñuelo y una charla.",
+   "Los fantasmas circularán por la derecha. Yo iré el primero.",
+   "La calabaza se comerá en crema, como las personas.",
+   "Quien se disfrace de muerto deberá aportar el certificado."
+  ],
+  "cierre": "Hoy vuelvo a casa por unas horas. No me esperen levantados."
+ },
+ {
+  "dia": "11-20",
+  "titulo": "Bando de luto por uno mismo",
+  "articulos": [
+   "Hoy hago años de no hacer años.",
+   "Se guardará un minuto de silencio. Los demás minutos, ya pueden hablar, y vaya si hablan.",
+   "Las botellas de cava que se abrieron aquel día no se tendrán en cuenta. Eran muchísimas para llevar la cuenta.",
+   "El testamento político decía que todo estaba atado. Falló el nudo."
+  ],
+  "cierre": "Españoles: yo he muerto. Ustedes sigan, que lo están haciendo muy bien sin mí."
+ },
+ {
+  "dia": "12-06",
+  "titulo": "Bando de la Constitución",
+  "articulos": [
+   "Hoy celebran un libro en el que no salgo.",
+   "Tiene ciento sesenta y nueve artículos. Los he contado buscando el mío.",
+   "Quien quiera votar, que vote. Me han dicho que ya no me lo tienen que preguntar.",
+   "Queda abierto el puente. Es el único que no he inaugurado yo."
+  ],
+  "cierre": "Firmado con lápiz, por si me lo borran."
+ },
+ {
+  "dia": "12-22",
+  "titulo": "Bando de la lotería",
+  "articulos": [
+   "Tocará lejos y a gente que lo necesitaba más o menos.",
+   "El décimo se compartirá con toda la oficina para que nadie se vaya solo.",
+   "A los que no les toque tendrán salud, que era lo importante desde las nueve y cuarto.",
+   "Los niños cantarán los números. El mío no sale: lo jugué con seudónimo."
+  ],
+  "cierre": "Ha caído muy repartido. En casa de mi primo."
+ },
+ {
+  "dia": "12-24",
+  "titulo": "Bando de Nochebuena",
+  "articulos": [
+   "Se cenará a las nueve y se empezará a cenar a las diez y media.",
+   "El cuñado hablará de política a partir de los langostinos. Antes, solo de precios.",
+   "El discurso lo daba yo. Ahora lo da otro y dura menos, que ya es algo.",
+   "Se sacará la silla de la cocina para el que sobra. El que sobra traerá el vino."
+  ],
+  "cierre": "Paz en la tierra y silencio en la mesa del fondo."
+ },
+ {
+  "dia": "12-25",
+  "titulo": "Bando de Navidad",
+  "articulos": [
+   "Hoy se come lo de ayer con otro nombre.",
+   "El turrón duro se reserva a los de dentadura demostrable.",
+   "Queda prohibido preguntar por la dieta hasta el siete de enero.",
+   "Se podrá dormir en el sofá con el botón desabrochado, por razones humanitarias."
+  ],
+  "cierre": "Feliz Navidad. Es obligatorio, pero lo digo de corazón."
+ },
+ {
+  "dia": "12-28",
+  "titulo": "Bando de los inocentes",
+  "articulos": [
+   "Mañana les devuelvo el poder.",
+   "Los impuestos quedan suprimidos.",
+   "Se podrá opinar.",
+   "Inocentes."
+  ],
+  "cierre": "El muñeco de papel en la espalda lo llevo yo desde esta mañana y nadie se atreve a decírmelo."
+ },
+ {
+  "dia": "12-31",
+  "titulo": "Bando de Nochevieja",
+  "articulos": [
+   "Las uvas serán doce, porque trece ya sería reunión.",
+   "Los cuartos no son las campanadas. Lo repito todos los años y todos los años alguien se atraganta con ventaja.",
+   "Queda autorizada la ropa interior roja, siempre que no se declare.",
+   "El año que viene será como este. Es una amenaza y una promesa."
+  ],
+  "cierre": "Feliz salida y mejor entrada. Por la puerta de servicio."
+ }
+]

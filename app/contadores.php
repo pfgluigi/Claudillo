@@ -16,12 +16,9 @@ const SE_CUENTA = [
     'tema' => 'claves',
     'carne' => 'cargos',
     'carne_comparte' => 'cargos',
+    'bando' => [''],
+    'bando_comparte' => [''],
 ];
-
-function hoy(): DateTimeImmutable
-{
-    return new DateTimeImmutable('today', new DateTimeZone('Europe/Madrid'));
-}
 
 /** Suma uno. Lo que no exista de verdad no se apunta, para que nadie llene la tabla de basura. */
 function apunta(string $que, string $clave): void

@@ -16,6 +16,7 @@ $cifras = [
     ['Visitas', $ahora['visita'] ?? 0, $antes['visita'] ?? 0],
     ['Respuestas compartidas', $ahora['comparte'] ?? 0, $antes['comparte'] ?? 0],
     ['Carnés expedidos', $ahora['carne'] ?? 0, $antes['carne'] ?? 0],
+    ['Bandos leídos', $ahora['bando'] ?? 0, $antes['bando'] ?? 0],
 ];
 
 // Respuestas con sus cuentas, de más a menos según $orden

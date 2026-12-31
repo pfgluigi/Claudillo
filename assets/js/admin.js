@@ -73,6 +73,26 @@
     lienzo.addEventListener('pointerleave', suelta);
   }
 
+  /* ---------- Bandos ---------- */
+  document.querySelectorAll('[data-bando]').forEach((n) => n.append(Pintor.hoja(JSON.parse(n.dataset.bando))));
+  const bandoEditor = document.getElementById('bando-editor');
+  if (bandoEditor) {
+    const pintaBando = () => document.getElementById('previa-bando').replaceChildren(Pintor.hoja(Object.fromEntries(new FormData(bandoEditor))));
+    bandoEditor.addEventListener('input', pintaBando);
+    pintaBando();
+  }
+  // Google tarda unos segundos: que se vea que está en ello y no se pulse dos veces
+  document.querySelectorAll('form').forEach((f) => f.addEventListener('submit', (e) => {
+    const b = e.submitter;
+    if (b?.dataset.seguro && !confirm(b.dataset.seguro)) return e.preventDefault();
+    if (b?.dataset.espera) {
+      setTimeout(() => {
+        b.textContent = b.dataset.espera;
+        f.querySelectorAll('button').forEach((x) => (x.disabled = true));
+      });
+    }
+  }));
+
   /* ---------- Vista previa del carné ---------- */
   const previaCarne = document.getElementById('previa-carne');
   if (previaCarne) {

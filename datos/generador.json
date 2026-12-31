@@ -1,0 +1,342 @@
+{
+ "accion": [
+  "silbar",
+  "correr sin motivo",
+  "llevar la razón",
+  "aplaudir a destiempo",
+  "opinar en voz alta",
+  "saludar dos veces a la misma persona",
+  "decir «bueno, pues nada»",
+  "mirar el móvil con cara de estar haciendo algo",
+  "estornudar en serie",
+  "pedir la carta y luego el menú",
+  "contar el final de las películas",
+  "hacer cola sin saber para qué",
+  "dar los buenos días después de las doce",
+  "llevar calcetines con dibujitos",
+  "poner música en altavoz",
+  "responder a una pregunta con otra pregunta",
+  "decir «no es por nada»",
+  "empezar las frases por «yo no soy, pero»",
+  "llegar pronto",
+  "quedar y no concretar",
+  "suspirar sin aportar motivos",
+  "bostezar con la boca abierta",
+  "tener prisa",
+  "discutir con el navegador del coche",
+  "dejar una sola cucharada de helado",
+  "cantar sin saberse la letra",
+  "mandar audios de cuatro minutos",
+  "aparcar en dos plazas",
+  "preguntar «¿estás dormido?»",
+  "decir «ya si eso»",
+  "enseñar fotos de la cena",
+  "llevar mochila por delante",
+  "tocar el pan de los demás",
+  "soplar la sopa con ímpetu",
+  "cambiarse de fila en el supermercado",
+  "meditar",
+  "reírse antes de contar el chiste",
+  "comentar el tiempo sin tener datos",
+  "abrir el paraguas dentro de casa",
+  "fiarse del yogur caducado"
+ ],
+ "lugar": [
+  "en los ascensores",
+  "en la cola del pan",
+  "en los pasillos",
+  "en las rotondas",
+  "en presencia de un notario",
+  "delante de las gallinas",
+  "en los tres primeros peldaños de cualquier escalera",
+  "a menos de cien metros de un pantano",
+  "en las bodas de los demás",
+  "en el rellano",
+  "en la sala de espera del dentista",
+  "en los andenes",
+  "dentro de un Seiscientos",
+  "en la mesa de los mayores",
+  "en horario de ventanilla",
+  "en los balcones engalanados",
+  "en las gasolineras",
+  "a la sombra",
+  "en los probadores",
+  "en misa de doce",
+  "en los bares con serrín",
+  "en las comidas de empresa",
+  "en la playa, de rodillas para abajo",
+  "por la acera de la izquierda",
+  "en las reuniones de vecinos",
+  "en el pueblo de al lado",
+  "junto a los botijos",
+  "en la peluquería",
+  "en los museos del jamón",
+  "en el sofá de los suegros"
+ ],
+ "excepcion": [
+  "que suene el himno",
+  "orden escrita en papel de estraza",
+  "las viudas y los toreros",
+  "los domingos impares",
+  "que se haga en formación",
+  "que lo haga yo",
+  "que nadie mire",
+  "los mayores de noventa años, que ya se lo han ganado",
+  "que sea por una buena tortilla",
+  "que medie una croqueta",
+  "que se pida perdón por triplicado",
+  "que llueva, que no va a llover",
+  "en caso de incendio, y según el incendio",
+  "que se tenga un primo en el Ministerio",
+  "que se haga de pie y descubierto",
+  "los días de fiesta nacional, que son los que yo diga",
+  "que se le vea a uno cara de buena persona",
+  "que el sereno esté de acuerdo",
+  "en Teruel",
+  "que se haga bajito"
+ ],
+ "cosa": [
+  "la siesta",
+  "el botijo",
+  "la servilleta de papel",
+  "el sobrante de la paella",
+  "la croqueta fría",
+  "el mueble bar",
+  "la persiana",
+  "la chaqueta por si refresca",
+  "el taper de la madre",
+  "el pan de ayer",
+  "la silla donde se deja la ropa",
+  "el cajón de los cables",
+  "la bolsa de las bolsas",
+  "el mando a distancia",
+  "la sobremesa",
+  "el «ahora voy»",
+  "la gallina del escudo",
+  "el abanico",
+  "el brasero",
+  "la fila india",
+  "el gotelé",
+  "la rebanada con aceite",
+  "el chiste del cuñado",
+  "la aceituna",
+  "la tapa que ponen gratis",
+  "el palillo",
+  "la lata de galletas con hilos dentro",
+  "el transistor",
+  "el vaso de Nocilla",
+  "el segundo premio"
+ ],
+ "declara": [
+  "de interés nacional",
+  "bien de primera necesidad",
+  "territorio español",
+  "secreto de Estado",
+  "monumento, con placa",
+  "patrimonio de quien esto firma",
+  "enemigo de la nación hasta nueva orden",
+  "asunto militar",
+  "de consumo obligatorio",
+  "en peligro de extinción, y se busca al culpable"
+ ],
+ "consecuencia": [
+  "Se ruega no tocar.",
+  "Habrá visitas guiadas los jueves.",
+  "Se le rendirán honores a las cinco.",
+  "El que se ría pagará la placa.",
+  "Queda por decidir quién lo limpia.",
+  "Se inaugurará en cuanto encontremos la cinta.",
+  "Los que no estén de acuerdo pueden seguir sin estarlo, pero en su casa.",
+  "Se admiten donativos y jamones.",
+  "Mañana se le pondrá una valla.",
+  "El Ministerio no sabe qué hacer con ello, pero ya tiene director general.",
+  "Se nombra una comisión que lo mire fijamente.",
+  "A todos los efectos, y a alguno más."
+ ],
+ "obligacion": [
+  "ceder el asiento a cualquier persona con medallas",
+  "saber de memoria tres ríos y un afluente",
+  "aplaudir al terminar de comer",
+  "tener un botijo a la vista",
+  "dar la razón antes de que se la pidan",
+  "planchar los calcetines",
+  "guardar silencio durante el parte meteorológico",
+  "saludar a las estatuas",
+  "llevar encima un pañuelo y una excusa",
+  "enderezar los cuadros torcidos que encuentre",
+  "terminar las lentejas propias y las ajenas",
+  "avisar al vecino antes de ser feliz",
+  "peinarse para hablar por teléfono",
+  "decir «a mandar» al menos una vez",
+  "mirar al horizonte con gesto de estar pensando en España",
+  "ponerse una rebeca",
+  "llegar a los sitios como si viniera de algo importante",
+  "doblar los mapas por donde estaban doblados",
+  "ensayar la cara de sorpresa",
+  "bajar la basura en formación"
+ ],
+ "cuando": [
+  "cada mañana",
+  "antes de las nueve",
+  "los días laborables",
+  "al oír una corneta",
+  "al cruzar un puente",
+  "en ayunas",
+  "después del postre",
+  "cuando pase un coche oficial",
+  "los martes por la tarde",
+  "en cuanto se lo pidan dos personas",
+  "al salir de casa",
+  "en los puentes y vísperas",
+  "si hay visita",
+  "cuando nadie mire, que es cuando cuenta",
+  "al menos una vez en la vida"
+ ],
+ "falta": [
+  "diga «qué calor»",
+  "ponga los codos en la mesa",
+  "llegue tarde con café en la mano",
+  "pregunte si falta mucho",
+  "se deje la tapa del váter en posición democrática",
+  "moje el pan sin preguntar",
+  "pida el vino «el que ustedes quieran»",
+  "diga que él ya lo sabía",
+  "se apunte y luego no vaya",
+  "conteste «depende»",
+  "ponga hielo en el vino bueno",
+  "se siente en el sitio de otro",
+  "se quede mirando la nevera abierta",
+  "diga «en mi pueblo eso no es así»",
+  "se cuele con una sola cosa",
+  "haga ruido con las bolsas en el cine",
+  "llame «finca» a un patio",
+  "pronuncie mal «croqueta»",
+  "proponga ir a escote",
+  "diga «madrugar es de sabios» a las once"
+ ],
+ "pena": [
+  "abonará una peseta",
+  "copiará cien veces este bando",
+  "dará tres vueltas a la plaza en silencio",
+  "invitará a la ronda siguiente",
+  "será mirado fijamente por una gallina",
+  "quedará a disposición de su madre",
+  "perderá el turno de palabra hasta el jueves",
+  "barrerá el pantano",
+  "escribirá una carta de disculpa a la tortilla",
+  "será nombrado presidente de su comunidad",
+  "tendrá que escuchar entero el discurso de las tres horas",
+  "cargará con la nevera portátil todo el verano",
+  "hará de árbitro entre cuñados",
+  "se quedará sin postre y sin explicaciones",
+  "será destinado a Asuntos Pendientes",
+  "pasará la tarde ordenando el cajón de los cables"
+ ],
+ "cierre": [
+  "Comuníquese, publíquese y no se comente.",
+  "Entra en vigor en cuanto acabe la siesta.",
+  "Este bando se explica solo. No pregunte.",
+  "Dado en palacio, con prisa por comer.",
+  "El que no lo entienda, que lo cumpla.",
+  "Queda derogado todo lo que me lleve la contraria.",
+  "Si algo no queda claro, es que está bien redactado.",
+  "Se imprime por triplicado: una para mí, otra para mí y otra por si acaso.",
+  "Lo firmo de pie, para que imponga.",
+  "Mañana habrá otro. No se confíe.",
+  "No se admiten devoluciones.",
+  "Cualquier parecido con la lógica es accidental.",
+  "Pegue este bando en un lugar visible y póngase detrás.",
+  "El águila da fe. La gallina, quiero decir.",
+  "Léase en voz alta, pero sin gracia.",
+  "Aprobado por unanimidad de uno.",
+  "Lo dicho, dicho está. Lo no dicho, también.",
+  "Queda todo atado. El nudo, regular."
+ ],
+ "dia": {
+  "1": [
+   "Queda abolido el lunes. Quien lo haya empezado, que lo termine en silencio.",
+   "El lunes empezará a las once, y las once serán cuando yo me levante.",
+   "Se prohíbe preguntar «¿qué tal el fin de semana?» a personas que están intentando olvidarlo."
+  ],
+  "2": [
+   "El martes ni te cases ni te embarques ni me lo cuentes.",
+   "El martes se declara lunes con experiencia.",
+   "Hoy no pasa nada. Se ruega dejarlo así."
+  ],
+  "3": [
+   "El miércoles es el centro de la semana y, como todo el centro, no se sabe de qué lado está.",
+   "Queda prohibido decir «ya es miércoles» como si fuera un mérito.",
+   "Hoy se puede ver el viernes desde aquí. No se empuje."
+  ],
+  "4": [
+   "El jueves se concede audiencia. Hoy es jueves. Se ha acabado el cupo.",
+   "Hoy hay paella por decreto y donde no haya se fingirá.",
+   "Se autoriza a los jueves a hacerse pasar por viernes, pero sin convocar a nadie."
+  ],
+  "5": [
+   "El viernes se trabaja con el abrigo puesto.",
+   "A partir de las tres, España queda cerrada por inventario.",
+   "Se prohíbe la frase «una y nos vamos», por falsedad documental."
+  ],
+  "6": [
+   "El sábado se dedicará a no montar el mueble.",
+   "Se autoriza el vermú a partir de la primera persona que lo proponga.",
+   "Queda prohibido llamar antes de las once, salvo para invitar."
+  ],
+  "7": [
+   "El domingo habrá misa, vermú, arroz y siesta. El orden es orgánico.",
+   "A las siete de la tarde queda prohibido acordarse del lunes.",
+   "Los domingueros circularán por la derecha, por favor, y si puede ser hacia delante."
+  ]
+ },
+ "mes": {
+  "1": [
+   "La cuesta de enero se subirá en fila y sin empujar.",
+   "Los propósitos de Año Nuevo caducan el día diez. Hoy se recogen los restos."
+  ],
+  "2": [
+   "Febrero tendrá los días que yo diga y no se admitirán reclamaciones por los que faltan.",
+   "Se prohíbe disfrazarse de mí. Me confunden."
+  ],
+  "3": [
+   "Marzo ventea, y quien vaya con peluquín será responsable de él.",
+   "Queda autorizada una croqueta de más por el cambio de estación."
+  ],
+  "4": [
+   "En abril, aguas mil. Las quiero todas en el pantano.",
+   "El que estrene manga corta antes de tiempo no podrá quejarse del frío."
+  ],
+  "5": [
+   "Las flores de mayo se cuadrarán a mi paso.",
+   "Queda prohibido decir «este año empieza pronto el calor». Lo diré yo."
+  ],
+  "6": [
+   "Se abre la temporada de sandía. Se golpeará con los nudillos y con cara de saber.",
+   "Los exámenes los aprobará el que tenga mejor letra."
+  ],
+  "7": [
+   "En julio la rebeca es voluntaria, pero se tomará nota.",
+   "La sombrilla se clavará a la primera o se renunciará al mar."
+  ],
+  "8": [
+   "En agosto España está cerrada. Este bando lo firma el sustituto.",
+   "El que diga «qué calor» pagará una peseta. El que añada «y lo que queda», dos."
+  ],
+  "9": [
+   "La vuelta al trabajo se hará de espaldas, para no verla venir.",
+   "Queda prohibido enseñar el moreno a quien no ha salido."
+  ],
+  "10": [
+   "En octubre se declara abierta la castaña.",
+   "Se autoriza el cambio de armario. El de Gobierno, no."
+  ],
+  "11": [
+   "En noviembre se hace de noche cuando yo lo digo, que es prontísimo.",
+   "Se prohíbe poner turrones antes que los paraguas."
+  ],
+  "12": [
+   "La cena de empresa será voluntaria, y se pasará lista.",
+   "El árbol de Navidad se pondrá derecho. La estrella, donde quiera, que para eso es estrella."
+  ]
+ }
+}

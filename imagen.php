@@ -1,9 +1,13 @@
 <?php
-/* Miniatura de una respuesta: /imagen.php?r=123 */
+/* Miniatura de una respuesta, /imagen.php?r=123, o del bando del día, /imagen.php?hoy */
 require __DIR__ . '/app/nucleo.php';
 require __DIR__ . '/app/enlaces.php';
 
-$r = respuesta_publica($_GET['r'] ?? null);
+if (isset($_GET['hoy'])) {
+    $r = ['tipo' => 'bando'] + datos_publicos()['hoy'];
+} else {
+    $r = respuesta_publica($_GET['r'] ?? null);
+}
 if ($r === null || !function_exists('imagettftext')) {
     header('Location: ' . recurso('assets/img/compartir.png'), true, 302);
     exit;

@@ -30,6 +30,8 @@ Cada respuesta puede llevar `claves`, las palabras que la hacen más probable.
 - `admin/index.php` y `app/vistas/`: el panel.
 - `app/tipos.php`: los tipos de respuesta y sus campos.
 - `app/enlaces.php` e `imagen.php`: el enlace de cada respuesta (`/?r=123`) y su miniatura. Usa GD; sin él, sale la general.
+- `app/bandos.php`: el bando del día. `datos/generador.json` son las piezas del generador y `datos/fechas.json`, los días señalados de fábrica.
+- `app/gemini.php`: la petición a la API de Gemini, las normas de tono y la revisión de lo que contesta.
 - `app/carne.php`: cargos, examen y textos del carné.
 - `app/contadores.php` y `suma.php`: las estadísticas. Solo totales por día, sin datos de nadie.
 - `app/videos.php`: qué enlaces de vídeo se aceptan.

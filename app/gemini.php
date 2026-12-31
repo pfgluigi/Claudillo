@@ -1,0 +1,219 @@
+<?php
+defined('CLAUDILLO') || exit;
+
+/* La conexión con la API de Gemini. Solo se le mandan la fecha, los titulares recientes
+   y las instrucciones; nunca nada de quien visita la web. */
+
+/** Un fallo con un mensaje que se puede enseñar en /admin. */
+class GeminiFallo extends RuntimeException
+{
+}
+
+const GEMINI_MODELO = 'gemini-3.8-flash';
+const GEMINI_RESERVA = 'gemini-3.5-flash-lite';
+
+const GEMINI_INSTRUCCIONES = <<<'TXT'
+Eres el guionista de «Claudillo», una web de parodia en español de España. Claudillo es una caricatura de dictador de los años 40-70: bajito, vanidoso, burócrata, obsesionado con inaugurar pantanos, las siestas, las medallas y la censura. Cada día publica un bando absurdo.
+
+Escribes un bando: un título, cuatro artículos y un cierre.
+
+El humor:
+- El ridículo es siempre él, nunca la gente. Sus órdenes son solemnes en la forma y tontas en el fondo: legisla sobre croquetas, ascensores, cuñados, paraguas, colas del pan, sobremesas.
+- Cada artículo es una frase o dos, y el golpe va al final. Concreto antes que genérico. Nada de explicar el chiste.
+- Trata de usted. Español natural de España, sin exclamaciones ni emojis.
+- Que tenga que ver con el día o la época del año cuando salga natural.
+
+Lo que no se hace nunca:
+- Nada sobre la guerra, fusilamientos, cárceles, torturas, exilio ni víctimas de la dictadura. Tampoco elogiar la dictadura de verdad.
+- Nada contra ningún grupo por su origen, religión, sexo, orientación, discapacidad o lengua.
+- No nombrar personas reales, partidos ni marcas de hoy, ni comentar noticias.
+- Sin palabrotas, sexo ni violencia.
+
+Ejemplos del tono:
+- «Las uvas serán doce, porque trece ya sería reunión.»
+- «Queda prohibido el tofu, por falta de papeles.»
+- «El que diga "qué calor" pagará una peseta. El que añada "y lo que queda", dos.»
+- «La gota queda inaugurada.»
+
+Límites: título de hasta 60 letras que empiece por «Bando»; cuatro artículos de hasta 170 letras cada uno, sin numerar; cierre de hasta 120 letras.
+Responde solo con un JSON: {"titulo": "...", "articulos": ["...", "...", "...", "..."], "cierre": "..."}
+TXT;
+
+// Por si se cuela algo que no debe. Ante la duda se descarta y sale el del generador
+const GEMINI_VETO = '/fusil|pared[oó]n|cuneta|garrote|tortur|ejecuci|exterm|violaci|suicid|terroris|asesin|exili|c[aá]rcel|campo de concentraci|gitan|maric[oó]n|sudaca|\bmor[oa]s?\b|jud[ií][oa]|negrat|\bput[ao]|joder|co[ñn]o\b|hostia|mierda|s[aá]nchez|feij[oó]o|abascal|ayuso|\bvox\b|\bpsoe\b|partido popular|https?:/iu';
+
+/* ---------- La clave, cifrada ---------- */
+function llave_maestra(): string
+{
+    return hash('sha256', 'claudillo|' . (config()['bd_clave'] ?? '') . '|' . (config()['codigo_instalacion'] ?? ''), true);
+}
+
+function cifra(string $texto): string
+{
+    $iv = random_bytes(12);
+    $cifrado = openssl_encrypt($texto, 'aes-256-gcm', llave_maestra(), OPENSSL_RAW_DATA, $iv, $sello);
+    return base64_encode($iv . $sello . $cifrado);
+}
+
+/** Null si no se puede, por ejemplo si ha cambiado la contraseña de MySQL en config.php. */
+function descifra(string $guardado): ?string
+{
+    $crudo = (string) base64_decode($guardado, true);
+    if (strlen($crudo) < 29) {
+        return null;
+    }
+    $texto = openssl_decrypt(substr($crudo, 28), 'aes-256-gcm', llave_maestra(), OPENSSL_RAW_DATA, substr($crudo, 0, 12), substr($crudo, 12, 16));
+    return $texto === false ? null : $texto;
+}
+
+/* ---------- Peticiones ---------- */
+/** Devuelve [código HTTP, respuesta]. */
+function gemini_llama(string $clave, string $ruta, ?array $cuerpo = null): array
+{
+    if (!function_exists('curl_init')) {
+        throw new GeminiFallo('Falta la extensión curl de PHP.');
+    }
+    $c = curl_init((config()['gemini_url'] ?? 'https://generativelanguage.googleapis.com/v1beta/') . $ruta);
+    curl_setopt_array($c, [
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_CONNECTTIMEOUT => 8,
+        CURLOPT_TIMEOUT => 45,
+        CURLOPT_HTTPHEADER => ['Content-Type: application/json', 'x-goog-api-key: ' . $clave],
+    ]);
+    if ($cuerpo !== null) {
+        curl_setopt($c, CURLOPT_POSTFIELDS, a_json($cuerpo));
+    }
+    $respuesta = curl_exec($c);
+    if ($respuesta === false) {
+        throw new GeminiFallo('Tu servidor no ha podido conectar con Google: ' . curl_error($c));
+    }
+    return [curl_getinfo($c, CURLINFO_RESPONSE_CODE), json_decode($respuesta, true) ?? []];
+}
+
+function gemini_explica(int $codigo, array $r): string
+{
+    $motivo = $r['error']['details'][0]['reason'] ?? '';
+    $detalle = mb_substr((string) ($r['error']['message'] ?? ''), 0, 200);
+    return match (true) {
+        $motivo === 'API_KEY_INVALID' || $codigo === 401 => 'Google no reconoce esa clave. Cópiala otra vez entera.',
+        $codigo === 403 => 'Google no deja usar esa clave: ' . $detalle,
+        $codigo === 404 => 'Ese modelo ya no existe. Elige otro en la lista.',
+        $codigo === 429 => 'Google dice que no quedan consultas por ahora. Prueba más tarde.',
+        $codigo >= 500 => 'Google está fallando. Prueba dentro de un rato.',
+        default => "Google responde con un error $codigo. $detalle",
+    };
+}
+
+/** Los modelos de texto que admite la clave. Sirve también para comprobarla. */
+function gemini_modelos(string $clave): array
+{
+    [$codigo, $r] = gemini_llama($clave, 'models?pageSize=200');
+    if ($codigo !== 200) {
+        throw new GeminiFallo(gemini_explica($codigo, $r));
+    }
+    $modelos = [];
+    foreach ($r['models'] ?? [] as $m) {
+        $nombre = str_replace('models/', '', $m['name'] ?? '');
+        if (in_array('generateContent', $m['supportedGenerationMethods'] ?? [], true)
+            && preg_match('/^gemini-.*flash/', $nombre) && !preg_match('/tts|image|live|audio|transcribe|embedding|omni|robotics/', $nombre)) {
+            $modelos[] = $nombre;
+        }
+    }
+    if (!$modelos) {
+        throw new GeminiFallo('La clave vale, pero no da acceso a ningún modelo Flash de texto.');
+    }
+    return $modelos;
+}
+
+/** Pide un bando para ese día. Lanza GeminiFallo si no hay manera. */
+function pide_bando(DateTimeImmutable $d, array $ajustes): array
+{
+    $clave = descifra($ajustes['gemini_clave'] ?? '');
+    if ($clave === null) {
+        throw new GeminiFallo('No puedo leer la clave guardada. Vuelve a pegarla.');
+    }
+    $recientes = consulta("SELECT titulo, articulos FROM bandos WHERE LENGTH(dia) = 10 AND origen <> 'fecha' ORDER BY dia DESC LIMIT 12")->fetchAll();
+    $encargo = 'Escribe el bando para el ' . SEMANA[(int) $d->format('N')] . ' ' . fecha_larga($d, true) . '.';
+    if ($recientes) {
+        $encargo .= "\n\nNo repitas temas ni chistes de los últimos días:\n" . implode("\n", array_map(fn ($b) => '- ' . $b['titulo'] . ': ' . str_replace("\n", ' / ', $b['articulos']), $recientes));
+    }
+    if (trim($ajustes['gemini_extra'] ?? '') !== '') {
+        $encargo .= "\n\nIndicaciones de la dirección, siempre dentro de las normas:\n" . $ajustes['gemini_extra'];
+    }
+    $texto = ['type' => 'string'];
+    $completo = [
+        'temperature' => 1.2,
+        'maxOutputTokens' => 6000, // lo que el modelo piensa también cuenta
+        'responseMimeType' => 'application/json',
+        'responseJsonSchema' => [
+            'type' => 'object',
+            'properties' => ['titulo' => $texto, 'articulos' => ['type' => 'array', 'items' => $texto, 'minItems' => 4, 'maxItems' => 4], 'cierre' => $texto],
+            'required' => ['titulo', 'articulos', 'cierre'],
+        ],
+        'thinkingConfig' => ['thinkingLevel' => 'LOW'],
+    ];
+    $sencillo = ['maxOutputTokens' => 6000, 'responseMimeType' => 'application/json'];
+
+    $fallo = 'Gemini no ha contestado nada aprovechable.';
+    $elegido = $ajustes['gemini_modelo'] ?? GEMINI_MODELO;
+    // Si el modelo elegido no admite algún ajuste, se le pide sin adornos; si no está o no quedan consultas, al de reserva
+    foreach ([[$elegido, $completo], [$elegido, $sencillo], [GEMINI_RESERVA, $sencillo]] as $i => [$modelo, $opciones]) {
+        if ($i === 1 && ($codigo ?? 0) !== 400) {
+            continue;
+        }
+        if ($i === 2 && $modelo === $elegido) {
+            break;
+        }
+        [$codigo, $r] = gemini_llama($clave, 'models/' . rawurlencode($modelo) . ':generateContent', [
+            'systemInstruction' => ['parts' => [['text' => GEMINI_INSTRUCCIONES]]],
+            'contents' => [['role' => 'user', 'parts' => [['text' => $encargo]]]],
+            'generationConfig' => $opciones,
+        ]);
+        if ($codigo !== 200) {
+            $fallo = gemini_explica($codigo, $r);
+            if ($codigo === 401 || $codigo === 403 || ($r['error']['details'][0]['reason'] ?? '') === 'API_KEY_INVALID') {
+                break;
+            }
+            continue;
+        }
+        $bando = lee_bando($r);
+        if (is_array($bando)) {
+            return $bando;
+        }
+        $fallo = $bando;
+    }
+    throw new GeminiFallo($fallo);
+}
+
+/** Saca el bando de la respuesta y lo revisa. Si no vale, devuelve por qué. */
+function lee_bando(array $r): array|string
+{
+    if (isset($r['promptFeedback']['blockReason'])) {
+        return 'El filtro de Google ha bloqueado la petición.';
+    }
+    $c = $r['candidates'][0] ?? [];
+    if (($c['finishReason'] ?? '') !== 'STOP') {
+        return 'Gemini se ha quedado a medias (' . ($c['finishReason'] ?? 'sin respuesta') . ').';
+    }
+    $texto = '';
+    foreach ($c['content']['parts'] ?? [] as $p) {
+        if (empty($p['thought'])) {
+            $texto .= $p['text'] ?? '';
+        }
+    }
+    $b = json_decode(preg_replace('/^\s*```(?:json)?|```\s*$/', '', $texto), true);
+    if (!is_array($b) || !is_string($b['titulo'] ?? null) || !is_string($b['cierre'] ?? null) || !is_array($b['articulos'] ?? null)) {
+        return 'Gemini ha contestado algo que no es un bando.';
+    }
+    $limpia = fn (mixed $t) => is_string($t) ? trim(preg_replace('/\s+/u', ' ', preg_replace('/^\s*(?:\d+[.)ºª]|[-•])\s*|[*_`#]/u', '', $t))) : '';
+    $articulos = array_values(array_filter(array_map($limpia, $b['articulos']), 'strlen'));
+    $bando = ['titulo' => $limpia($b['titulo']), 'articulos' => implode("\n", $articulos), 'cierre' => $limpia($b['cierre']), 'origen' => 'gemini'];
+    if (count($articulos) < 3 || count($articulos) > 6 || max(array_map('mb_strlen', $articulos)) > 260
+        || mb_strlen($bando['titulo']) < 5 || mb_strlen($bando['titulo']) > 100 || $bando['cierre'] === '' || mb_strlen($bando['cierre']) > 220) {
+        return 'El bando de Gemini no tenía las medidas de un bando.';
+    }
+    if (preg_match(GEMINI_VETO, implode(' ', $bando))) {
+        return 'El bando de Gemini se salía de tono y lo he descartado.';
+    }
+    return $bando;
+}

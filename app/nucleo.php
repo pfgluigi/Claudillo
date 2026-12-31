@@ -6,6 +6,7 @@ const RAIZ = __DIR__ . '/..';
 const WEB = 'https://claudillo.com'; // la miniatura al compartir necesita la dirección completa
 
 require_once __DIR__ . '/carne.php';
+require_once __DIR__ . '/bandos.php';
 
 /** Datos de config.php, o null si no existe o está mal escrito. */
 function config(): ?array
@@ -90,6 +91,13 @@ function crea_tablas(): void
         texto VARCHAR(200) NOT NULL,
         opciones TEXT NOT NULL,
         activa TINYINT NOT NULL DEFAULT 1)' . $fin);
+    // dia: «2027-01-31» para uno suelto o «01-31» para todos los años
+    bd()->exec('CREATE TABLE IF NOT EXISTS bandos (
+        dia VARCHAR(10) PRIMARY KEY,
+        titulo VARCHAR(120) NOT NULL,
+        articulos TEXT NOT NULL,
+        cierre VARCHAR(255) NOT NULL,
+        origen VARCHAR(12) NOT NULL)' . $fin);
     bd()->exec('CREATE TABLE IF NOT EXISTS contadores (
         dia DATE NOT NULL,
         que VARCHAR(20) NOT NULL,
@@ -106,11 +114,12 @@ function crea_tablas(): void
 /** Pone al día las tablas creadas con una versión anterior. */
 function actualiza_tablas(array $ajustes): void
 {
-    if (($ajustes['esquema'] ?? 1) >= 3) {
+    if (($ajustes['esquema'] ?? 1) >= 4) {
         return;
     }
     crea_tablas(); // las que falten
     siembra_carne($ajustes);
+    siembra_fechas();
     try {
         bd()->exec("ALTER TABLE respuestas ADD claves VARCHAR(500) NOT NULL DEFAULT ''");
     } catch (PDOException $e) {
@@ -118,7 +127,7 @@ function actualiza_tablas(array $ajustes): void
             throw $e;
         }
     }
-    guarda_ajuste('esquema', '3');
+    guarda_ajuste('esquema', '4');
 }
 
 function semilla(): array
@@ -236,6 +245,7 @@ function datos_publicos(): array
             $videos[] = ['id' => 'v' . $v['id'], 'titulo' => $v['titulo'], 'embed' => $v['embed'], 'directo' => (bool) $v['directo'], 'vertical' => (bool) $v['vertical']];
         }
         $carne = carne_publico($ajustes, true);
+        $bando = bando_de(hoy());
     } catch (PDOException $e) {
         if (config() !== null) {
             error_log('Claudillo: sin base de datos: ' . $e->getMessage());
@@ -243,6 +253,7 @@ function datos_publicos(): array
         $videos = [];
         ['ajustes' => $ajustes, 'respuestas' => $respuestas] = semilla();
         $carne = carne_publico($ajustes, false);
+        $bando = bando_de(hoy(), false);
     }
     return [
         'respuestas' => array_map(fn ($r) => array_filter(['id' => $r['id'] ?? null, 'claves' => $r['claves'] ?? '']) + ['tipo' => $r['tipo']] + $r['contenido'], $respuestas),
@@ -251,6 +262,7 @@ function datos_publicos(): array
         'pensamientos' => lineas($ajustes['pensamientos']),
         'saludos' => lineas($ajustes['saludos']),
         'carne' => $carne,
+        'hoy' => $bando,
         'probVideo' => (int) $ajustes['prob_video'],
         'probTema' => (int) $ajustes['prob_tema'],
     ];

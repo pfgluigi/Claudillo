@@ -9,7 +9,17 @@ $carne = isset($_GET['carne']);
 if ($carne) {
     $datos['abre'] = 'carne';
 }
-$mini = $carne ? [
+$es_hoy = isset($_GET['hoy']);
+if ($es_hoy) {
+    $datos['abre'] = 'hoy';
+}
+$mini = $es_hoy ? [
+    'url' => WEB . '/?hoy',
+    'titulo' => $datos['hoy']['titulo'] . ', ' . fecha_larga(hoy()),
+    'texto' => lineas($datos['hoy']['articulos'])[0] . ' Parodia.',
+    'imagen' => WEB . '/imagen.php?hoy&v=' . crc32(a_json($datos['hoy'])),
+    'alt' => 'El bando de hoy de Claudillo',
+] : ($carne ? [
     'url' => WEB . '/?carne',
     'titulo' => 'Sáquese el carné de Claudillo',
     'texto' => '¿Subsecretaría de Pantanos o Sospechoso de Tomate? Tres preguntas y lo sabrá. Parodia.',
@@ -27,7 +37,7 @@ $mini = $carne ? [
     'texto' => 'Pregúntele lo que quiera. Contestará lo que le dé la gana. Parodia.',
     'imagen' => WEB . recurso('assets/img/compartir.png'),
     'alt' => 'La mascota de Claudillo, con gorrillo y bigote, saluda sobre una caja de texto',
-]);
+]));
 header('Cache-Control: no-cache');
 header('X-Content-Type-Options: nosniff');
 ?>
@@ -139,6 +149,7 @@ header('X-Content-Type-Options: nosniff');
       <button data-pide="bando"><svg viewBox="0 0 20 20"><use href="#i-doc"/></svg>Redactar un bando</button>
       <button data-pide="comparativa"><svg viewBox="0 0 20 20"><use href="#i-tabla"/></svg>Comparar regímenes</button>
     </div>
+    <button class="bando-hoy" id="bando-hoy"><span class="bando-hoy-gallina" id="bando-hoy-gallina"></span><span><b></b><span></span></span></button>
     <p class="letra-pequena">Claudillo no se equivoca nunca. Si se equivoca, se ha equivocado usted. <span>Web de parodia, sin relación con Anthropic.</span></p>
   </div>
 </main>
@@ -156,3 +167,14 @@ header('X-Content-Type-Options: nosniff');
 <script src="<?= recurso('assets/js/app.js') ?>"></script>
 </body>
 </html>
+<?php
+// Con la página ya entregada, se prepara el bando de mañana sin hacer esperar a nadie
+if (function_exists('fastcgi_finish_request')) {
+    fastcgi_finish_request();
+    ignore_user_abort(true);
+    try {
+        prepara_manana(ajustes());
+    } catch (PDOException) {
+        // sin base de datos no hay nada que preparar
+    }
+}

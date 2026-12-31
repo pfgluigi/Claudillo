@@ -141,7 +141,7 @@ const Pintor = (() => {
       const articulos = el('ol');
       r.articulos.split('\n').filter((a) => a.trim()).forEach((a) => articulos.append(el('li', '', a)));
       hoja.append(
-        el('p', 'hoja-lema', 'Una, grande y en la nube'), el('h2', '', r.titulo), el('p', 'hoja-hago', 'Hago saber:'),
+        el('p', 'hoja-lema', r.fecha || 'Una, grande y en la nube'), el('h2', '', r.titulo), el('p', 'hoja-hago', 'Hago saber:'),
         articulos, el('p', 'hoja-cierre', r.cierre), el('span', 'sello', 'Conforme. Yo.'),
       );
       return hoja;
