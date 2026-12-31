@@ -101,6 +101,40 @@ function siembra(): void
     }
 }
 
+/**
+ * Mete en la base de datos las tandas de datos/tandas/ que aún no hayan entrado.
+ * Cada una entra una sola vez: lo que luego se edite o se borre en el panel no vuelve.
+ */
+function importa_tandas(array $ajustes): void
+{
+    foreach (glob(RAIZ . '/datos/tandas/*.json') ?: [] as $archivo) {
+        $marca = 'tanda:' . basename($archivo, '.json');
+        if (isset($ajustes[$marca])) {
+            continue;
+        }
+        try {
+            // Hasta que se crea el usuario en /admin no están las respuestas de fábrica, que van primero
+            if (!consulta("SELECT 1 FROM ajustes WHERE clave = 'prob_video'")->fetchColumn()) {
+                return;
+            }
+            $tanda = json_decode((string) file_get_contents($archivo), true, 32, JSON_THROW_ON_ERROR);
+            bd()->beginTransaction();
+            // Si dos visitas llegan a la vez, solo una consigue poner la marca
+            if (consulta('INSERT IGNORE INTO ajustes (clave, valor) VALUES (?, NOW())', [$marca])->rowCount()) {
+                foreach ($tanda['respuestas'] as $r) {
+                    consulta('INSERT INTO respuestas (tipo, contenido) VALUES (?, ?)', [$r['tipo'], a_json($r['contenido'])]);
+                }
+            }
+            bd()->commit();
+        } catch (Throwable $e) {
+            if (bd()->inTransaction()) {
+                bd()->rollBack();
+            }
+            error_log("Claudillo: no se pudo importar $archivo: " . $e->getMessage());
+        }
+    }
+}
+
 function ajustes(): array
 {
     return consulta('SELECT clave, valor FROM ajustes')->fetchAll(PDO::FETCH_KEY_PAIR) + semilla()['ajustes'];
@@ -127,6 +161,7 @@ function datos_publicos(): array
     $videos = [];
     try {
         $ajustes = ajustes();
+        importa_tandas($ajustes);
         $filas = consulta('SELECT tipo, contenido FROM respuestas WHERE activa = 1')->fetchAll();
         $respuestas = array_map(fn ($f) => ['tipo' => $f['tipo'], 'contenido' => json_decode($f['contenido'], true)], $filas);
         foreach (consulta('SELECT titulo, embed, directo, vertical FROM videos WHERE activo = 1') as $v) {

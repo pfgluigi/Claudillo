@@ -18,6 +18,11 @@ Sin `config.php`, o si MySQL no responde, la web sigue funcionando con `datos/se
 ¿Contraseña olvidada? Borra tu fila de la tabla `usuarios` y vuelve a entrar en `/admin`:
 te dejará crear el usuario otra vez, sin perder las respuestas.
 
+## Añadir respuestas por tandas
+
+Cada archivo de `datos/tandas/` entra solo en la base de datos tras desplegarse, una única vez.
+Para añadir más, crea otro archivo (`002-….json`); cambiar uno que ya entró no hace nada.
+
 ## Dónde está cada cosa
 
 - `index.php`: el chat.

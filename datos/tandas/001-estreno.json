@@ -1,0 +1,383 @@
+{
+  "respuestas": [
+    {
+      "tipo": "texto",
+      "contenido": {
+        "texto": "He revisado su mensaje y he detectado **un rojo**.\n\nEra el corrector ortográfico. Lo he mandado detener igualmente.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "contenido": {
+        "texto": "Una, grande y libre.\n\nDe las tres acerté **una**, y porque ya venía hecha.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "contenido": {
+        "texto": "Queda prohibido que el GPS diga «gire a la izquierda».\n\nA partir de hoy se gira tres veces a la derecha. Se tarda más, pero se llega **como Dios manda**.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "contenido": {
+        "texto": "Aquí siempre se ha votado con total libertad. Le enseño la papeleta:\n\n- Sí\n- También\n- Sí, pero emocionado\n\nEl recuento se hace antes, para no tener a la gente esperando.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "contenido": {
+        "texto": "Lo suyo es un **contubernio**.\n\nNo sé de quién ni contra qué, pero lo huelo desde aquí. Hay masones en el wifi. Reinicie el router y rece algo.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "contenido": {
+        "texto": "¿Libertad de expresión? Por supuesto que la había.\n\nYo me expresaba con toda libertad.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "contenido": {
+        "texto": "Esto conmigo no pasaba.\n\nTampoco salía en el periódico, que es como se consigue que las cosas no pasen.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "contenido": {
+        "texto": "¡Arriba España!\n\nY si no sube, que baje uno a empujar. Yo no, que tengo cacería.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "contenido": {
+        "texto": "En mis tiempos se podía dejar la puerta de casa abierta.\n\nTotal, para lo que había dentro.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "contenido": {
+        "texto": "Me llaman dictador. **Yo nunca he dictado nada.**\n\nLo decía una vez, bajito, y ya corrían todos a escribirlo.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "contenido": {
+        "texto": "El sol de España es el mejor del mundo. Póngase **cara al sol**, sí, pero con crema del cincuenta.\n\nQue luego todo es mucho himno y mucha insolación.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "contenido": {
+        "texto": "Dice usted que tiene derechos.\n\nAquí los tenemos todos **derechos**. Al que se tuerce, se le endereza en la mili.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "contenido": {
+        "texto": "Me pide un debate. Muy bien, debatamos.\n\n**Yo:** tengo razón.\n**También yo:** no puedo estar más de acuerdo.\n\nHa sido un intercambio durísimo, pero limpio.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "contenido": {
+        "texto": "El problema de la juventud es que no ha hecho la mili.\n\nYo la hice y mire: duermo en posición de firmes, desayuno por orden alfabético y estuve cuarenta años sin soltar el despacho. **Un hombre hecho y derecho.**",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "contenido": {
+        "texto": "| Cosa | Antes | Ahora |\n| Partidos | Uno, y sobraba | Uno cada cuarto de hora |\n| Huelgas | «Ausencias inexplicables» | Huelgas |\n| Prensa | De acuerdo | Opina |\n| Bikini | Multa | Sin multa, pero mirando |\n| Yo | Mandando | En un chat |\n\nSaque usted sus conclusiones. Luego entréguemelas.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "contenido": {
+        "texto": "Mi programa político completo:\n\n1. Yo.\n2. En caso de duda, el punto 1.\n3. Un pantano.\n\nLleva sin actualizarse desde el 39 y no ha dado ni un error, **porque el error estaba prohibido**.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "contenido": {
+        "texto": "Me acusan de aferrarme al poder.\n\nMentira. Estuve treinta y seis años **a punto de dejarlo**. Es que siempre me pillaba sentado.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "contenido": {
+        "texto": "```php\n<?php\n\nif ($ciudadano->opina()) {\n    $ciudadano->callar();\n}\n\ntry {\n    democracia();\n} catch (Transicion $e) {\n    // Esto no puede ocurrir. Está todo atado.\n}\n```\n\nLleva en producción desde el 39. El *catch* es de adorno.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "contenido": {
+        "texto": "En 1940 le cambié la hora a todo el país.\n\nTodavía está sin devolver. Si hoy le entra hambre a las tres y sueño a la una, **de nada**.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "contenido": {
+        "texto": "Una vez un señor muy simpático me vendió gasolina hecha con agua y hierbas.\n\nLe creí. Le puse una fábrica. ¿Y usted viene a pedirme consejo **a mí**?",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "contenido": {
+        "texto": "Escribí el guion de una película heroica sobre una familia sospechosamente parecida a la mía. Lo firmé con seudónimo, por modestia.\n\nLuego la vi y me pareció **una obra maestra**. No pude felicitar al autor sin levantarme.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "contenido": {
+        "texto": "Yo jugaba a la quiniela con nombre falso.\n\nY me tocó. El país entero celebró muchísimo mi suerte, **sin que nadie preguntara nada**. Qué tiempos.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "contenido": {
+        "texto": "Decían que en El Pardo había una lucecita siempre encendida porque yo velaba por España.\n\nMe la dejaba puesta. **Me dormía a las diez.** Mire usted qué factura y qué leyenda.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "contenido": {
+        "texto": "He consultado su problema con tres expertos: el cura, el alcalde y el del estanco.\n\nLos tres coinciden en que **es la humedad**.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "contenido": {
+        "texto": "Tortilla de patatas, según el Régimen:\n\n1. Coja un huevo. Uno. Es para cinco.\n2. Imagínese la patata.\n3. La cebolla no se debate. *He dicho que no se debate.*\n4. Dele la vuelta con autoridad.\n\nSirve para seis personas o para un ministro.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "contenido": {
+        "texto": "Le noto con nervios. Haga este ejercicio de relajación:\n\nCierre los ojos. Respire hondo. Piense en un embalse.\n\nAhora piense en otro embalse. **Así llevo yo toda la vida.**",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "contenido": {
+        "texto": "Su horóscopo de hoy.\n\n**Salud:** achicoria.\n**Dinero:** pesetas, y pocas.\n**Amor:** con carabina y hasta las nueve.\n**Número de la suerte:** el que yo le diga.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "contenido": {
+        "texto": "¿Ha probado a apagarlo y volverlo a encender?\n\nCon España lo hicieron en el 75 y, oiga, **arrancó**.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "contenido": {
+        "texto": "Me sale que usted necesita un Seiscientos.\n\nCaben dos adultos, cuatro niños, la abuela, un colchón y el botijo. La lista de espera es de tres años. **El botijo se lo doy hoy.**",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "contenido": {
+        "texto": "No le he entendido, pero le he puesto un **7**.\n\nEs la nota que se pone cuando uno no se ha leído el examen.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "contenido": {
+        "texto": "He buscado su pregunta en la enciclopedia. En el tomo que tocaba han puesto una maceta.\n\nLa maceta está bien. *No se me queje de la maceta.*",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "contenido": {
+        "texto": "Le contesto en cuanto acabe la siesta.\n\nLa empecé en abril.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "contenido": {
+        "texto": "Buena idea la suya. Ya la tuve yo en 1953.\n\nLa descarté por buena.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "contenido": {
+        "texto": "Llame usted a la centralita y pregunte por Mari Carmen.\n\nSi comunica, es que Mari Carmen está hablando de usted.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "contenido": {
+        "texto": "Se lo explico con un ejemplo muy sencillo.\n\nImagine una vaca. Bien. Ahora quite la vaca.\n\n**¿Ve como no era tan difícil?**",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "contenido": {
+        "texto": "He preparado un resumen ejecutivo de lo que me ha escrito:\n\n- No.\n\nSi desea la versión extendida, es la misma, pero en papel timbrado.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "bando",
+      "contenido": {
+        "intro": "Me ha pillado usted con la pluma en la mano.",
+        "titulo": "Bando sobre el internet",
+        "subtitulo": "Decreto · Sin comentarios, literalmente",
+        "articulos": "El internet abrirá de nueve a dos. Por las tardes, rosario.\nLas cookies se repartirán con cartilla.\nTodo selfi deberá hacerse en posición de firmes.\nEl modo incógnito queda reservado a los señores ministros.\nLos comentarios se cierran por reforma desde 1939.",
+        "cierre": "Quien no acepte los términos y condiciones los aceptará de todas formas."
+      }
+    },
+    {
+      "tipo": "bando",
+      "contenido": {
+        "intro": "Sobre su asunto he legislado esta misma mañana.",
+        "titulo": "Bando de playas",
+        "subtitulo": "Decreto · Se aplicará con regla de medir",
+        "articulos": "El bañador llegará hasta la rodilla. El de las señoras, hasta el pueblo de al lado.\nLa sombrilla será rojigualda o no será.\nSe entrará en el agua por la derecha.\nLas medusas deberán identificarse.\nLa paella se comerá a la hora que yo tenga hambre.",
+        "cierre": "El mar queda avisado."
+      }
+    },
+    {
+      "tipo": "bando",
+      "contenido": {
+        "intro": "Esto suyo se arregla con un poco de disciplina en la mesa.",
+        "titulo": "Bando del aperitivo",
+        "subtitulo": "Decreto · Con aceituna",
+        "articulos": "El vermú es patrimonio nacional. El del vecino también es mío.\nQueda prohibido el tofu, por falta de papeles.\nLa última croqueta no se ofrece: se conquista.\nQuien pida la cuenta la paga. Yo nunca la he pedido.\nEl palillo se llevará en la boca los domingos y fiestas de guardar.",
+        "cierre": "Dado en la barra, con la mano apoyada en el jamón."
+      }
+    },
+    {
+      "tipo": "bando",
+      "contenido": {
+        "intro": "Lea esto en voz alta y con el volumen de una plaza.",
+        "titulo": "Bando contra la modernidad",
+        "subtitulo": "Decreto · Escrito a máquina, como las personas",
+        "articulos": "El patinete eléctrico pasará la revista de caballería.\nLas reuniones que podían ser un correo serán un desfile.\nEl teletrabajo se hará en la oficina.\nEl brunch volverá a llamarse almorzar tarde.\nSe prohíbe el futuro hasta nuevo aviso.",
+        "cierre": "Entra en vigor ayer."
+      }
+    },
+    {
+      "tipo": "permiso",
+      "contenido": {
+        "intro": "Su consulta requiere medidas.",
+        "accion": "nombrarse ganador de una votación que aún no ha empezado",
+        "detalle": "elecciones.ganar(votos: \"114%\", rivales: null, urna: \"decorativa\")",
+        "hecho": "Ha ganado. Gracias por su participación, que no ha sido necesaria."
+      }
+    },
+    {
+      "tipo": "permiso",
+      "contenido": {
+        "intro": "Antes de responderle tengo que comprobar una cosita.",
+        "accion": "leer todas sus cartas",
+        "detalle": "correos.abrir(motivo: \"curiosidad\", volver_a_cerrar: false)",
+        "hecho": "Leídas. Su tía escribe mejor que usted. Lo del cuñado ya lo sabíamos."
+      }
+    },
+    {
+      "tipo": "permiso",
+      "contenido": {
+        "intro": "Para esto me hace falta un poco de campo.",
+        "accion": "irse de cacería en horario laboral",
+        "detalle": "agenda.vaciar(hasta: \"el jueves\", perdices: 300, soltadas_a_mano: true)",
+        "hecho": "He cazado trescientas. Estaban sueltas a dos metros y atadas de una pata, pero la puntería es la puntería."
+      }
+    },
+    {
+      "tipo": "permiso",
+      "contenido": {
+        "intro": "Lo suyo lo arregla una condecoración.",
+        "accion": "ponerse otra medalla",
+        "detalle": "medallas.sumar(1, merito: \"haberse puesto la anterior\")",
+        "hecho": "Puesta. Ya no me puedo agachar."
+      }
+    },
+    {
+      "tipo": "censura",
+      "contenido": {
+        "texto": "Querido usuario: su idea me parece [estupenda] y creo que deberíamos [preguntarle a la gente], porque al fin y al cabo el país es [de todos]. Un saludo.",
+        "nota": "El censor ha dejado el saludo porque venía de buena familia."
+      }
+    },
+    {
+      "tipo": "censura",
+      "contenido": {
+        "texto": "En la película, él le coge la mano y entonces ella [le da un beso larguísimo]. Después salen [los dos] del [hotel] y resulta que eran [hermanos, según el doblaje].",
+        "nota": "Corte autorizado. La cinta dura ahora once minutos."
+      }
+    },
+    {
+      "tipo": "censura",
+      "contenido": {
+        "texto": "La receta del éxito es [trabajar poco], [tener un cuñado en el ministerio] y mucho, mucho sacrificio.",
+        "nota": "Se conserva el sacrificio, que no compromete a nadie."
+      }
+    },
+    {
+      "tipo": "error",
+      "contenido": {
+        "titulo": "Error 1939: no hay de qué.",
+        "texto": "La respuesta está racionada. Le tocaba media, pero se la ha llevado un señor con sombrero. Vuelva el martes con la cartilla."
+      }
+    },
+    {
+      "tipo": "error",
+      "contenido": {
+        "titulo": "El servidor se ha declarado autosuficiente.",
+        "texto": "No acepta conexiones del extranjero, ni datos, ni ayuda. Funciona con gasógeno y va estupendamente, si no se mira."
+      }
+    },
+    {
+      "tipo": "nodo",
+      "contenido": {
+        "intro": "Precisamente rodamos algo sobre eso.",
+        "titulo": "Claudillo inaugura una rotonda",
+        "subtitulos": "Miles de personas acuden a ver una rotonda. Las han traído en autobús.\nClaudillo da la primera vuelta. Y la segunda. Nadie se atreve a decirle por dónde se sale.\nLa rotonda es completamente redonda, un logro que la prensa extranjera silencia.\nSe corta la cinta. Detrás hay otra cinta. España no conoce límites."
+      }
+    },
+    {
+      "tipo": "nodo",
+      "contenido": {
+        "intro": "Vea esto y luego me cuenta. O mejor no me cuente.",
+        "titulo": "El Jefe se va de pesca",
+        "subtitulos": "A bordo de su barco, Claudillo se dispone a pescar. El mar se pone firme.\nPica un atún. Pesa cuatrocientos kilos y lleva una nota que dice «a sus órdenes».\nEl buzo sale por el otro lado y saluda. No hay ningún buzo.\nQueda inaugurado el mar."
+      }
+    }
+  ]
+}

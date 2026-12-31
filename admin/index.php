@@ -144,6 +144,8 @@ if (!isset($_SESSION['id'])) {
     vista('entrar', ['titulo' => 'Entrar', 'fallo' => $fallo ?? '']);
 }
 
+importa_tandas(ajustes());
+
 /* ---------- Acciones ---------- */
 $id = (int) campo('id');
 switch ($accion) {
