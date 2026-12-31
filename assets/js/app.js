@@ -30,13 +30,15 @@
     bando: 'Redácteme un bando',
     comparativa: '¿En qué se diferencia usted de una democracia?',
   };
+  // «siempre», o el número de un vídeo concreto
+  const siempreConVideo = (r) => r.tipo === 'texto' && r.video !== 'azar' && r.video !== 'nunca';
   const deTipo = (tipo) => (r) => r.tipo === tipo;
   const BUSCA = {
     permiso: deTipo('permiso'),
     bando: deTipo('bando'),
     censura: deTipo('censura'),
     error: deTipo('error'),
-    nodo: (r) => r.tipo === 'nodo' || r.video === 'siempre',
+    nodo: (r) => r.tipo === 'nodo' || siempreConVideo(r),
     comparativa: (r) => r.tipo === 'texto' && /^\|/m.test(r.texto),
   };
   // Asuntos de ejemplo de la barra lateral: al pulsarlos se envían como primera pregunta
@@ -81,7 +83,9 @@
   // El vídeo que acompaña a un texto. Sin vídeos en la lista, hace sus veces un noticiario animado
   function videoPara(r) {
     if (r.tipo !== 'texto' || r.video === 'nunca') return [];
-    if (r.video !== 'siempre' && (!HAY_VIDEOS || Math.random() * 100 >= DATOS.probVideo)) return [];
+    const elSuyo = DATOS.videos.find((v) => v.id === r.video);
+    if (elSuyo) return [Nodo.video(elSuyo)];
+    if (!siempreConVideo(r) && (!HAY_VIDEOS || Math.random() * 100 >= DATOS.probVideo)) return [];
     if (HAY_VIDEOS) return [Nodo.video(sacaVideo())];
     return RESPUESTAS.some(deTipo('nodo')) ? [Nodo.crear(sacaNoticiario())] : [];
   }

@@ -76,3 +76,39 @@
 
 /* El tricornio y la borla se salen un poco de su dibujo */
 .gallina, .escena .mascota { overflow: visible; }
+
+/* Siesta */
+.e-siesta .m-ojos { animation: e-ojos 9s infinite; }
+.e-respira { animation: e-respira 1.5s ease-in-out infinite alternate; }
+.e-zetas { animation: e-ronca 9s steps(1) infinite; }
+.e-zeta { animation: e-zeta 3s linear infinite; }
+.e-despierta { opacity: 0; animation: e-despierta 9s steps(1) infinite; }
+.e-recado { animation: e-recado 9s linear infinite; }
+@keyframes e-ojos { 0%, 46% { transform: scaleY(.15); } 48%, 68% { transform: none; } 74%, 100% { transform: scaleY(.15); } }
+@keyframes e-respira { to { transform: translateY(2px); } }
+@keyframes e-ronca { 0% { opacity: 1; } 46% { opacity: 0; } 74% { opacity: 1; } }
+@keyframes e-zeta { 0% { opacity: 0; transform: none; } 20% { opacity: 1; } 100% { opacity: 0; transform: translate(26px, -48px); } }
+@keyframes e-despierta { 0% { opacity: 0; } 47% { opacity: 1; } 66% { opacity: 0; } }
+@keyframes e-recado { 0%, 8% { transform: translateX(-150px); } 14% { transform: translate(-125px, -3px); } 20% { transform: translate(-100px, 0); } 26% { transform: translate(-75px, -3px); } 32% { transform: translate(-50px, 0); } 38% { transform: translate(-25px, -3px); } 44%, 53% { transform: none; } 55% { transform: translateY(-10px); } 57% { transform: none; } 65%, 100% { transform: translateX(-170px); } }
+
+/* Tijeras */
+.e-tijeras .e-cinta { animation: e-cinta 3s linear infinite; }
+.e-hoja-i, .e-hoja-d { transform-origin: 186px 92px; animation: e-corta-i 1.5s infinite; }
+.e-hoja-d { animation-name: e-corta-d; }
+.e-recorte { opacity: 0; transform-box: fill-box; transform-origin: center; animation: e-recorte 3s infinite; }
+@keyframes e-cinta { to { transform: translateX(120px); } }
+@keyframes e-corta-i { 0%, 70% { transform: rotate(-20deg); } 85% { transform: rotate(0); } 100% { transform: rotate(-20deg); } }
+@keyframes e-corta-d { 0%, 70% { transform: rotate(20deg); } 85% { transform: rotate(0); } 100% { transform: rotate(20deg); } }
+@keyframes e-recorte { 0%, 42% { opacity: 0; transform: translateY(-12px); } 43% { opacity: 1; transform: translateY(-12px); animation-timing-function: ease-in; } 62% { opacity: 1; transform: translateY(34px) rotate(50deg); } 63%, 100% { opacity: 0; transform: translateY(34px) rotate(50deg); } }
+
+/* Bar */
+.e-jarra { transform-origin: 170px 100px; animation: e-jarra 9s ease-in-out infinite; }
+.e-cerveza { transform-box: fill-box; transform-origin: 50% 100%; animation: e-cerveza 9s infinite; }
+.e-espuma { opacity: 0; animation: e-espuma 9s steps(1) infinite; }
+.e-dice-1 { animation: e-dice-1 9s steps(1) infinite; }
+.e-dice-2 { opacity: 0; animation: e-dice-2 9s steps(1) infinite; }
+@keyframes e-jarra { 0%, 32% { transform: none; } 37%, 46% { transform: translate(-46px, 22px) rotate(-55deg); } 51%, 78% { transform: none; } 82%, 91% { transform: translate(-46px, 22px) rotate(-62deg); } 96%, 100% { transform: none; } }
+@keyframes e-cerveza { 0%, 37% { transform: none; } 46%, 82% { transform: scaleY(.55); } 91%, 97% { transform: scaleY(.12); } 100% { transform: none; } }
+@keyframes e-espuma { 0% { opacity: 0; } 47% { opacity: 1; } 76% { opacity: 0; } 92% { opacity: 1; } }
+@keyframes e-dice-1 { 0% { opacity: 1; } 33% { opacity: 0; } }
+@keyframes e-dice-2 { 0% { opacity: 0; } 52% { opacity: 1; } 79% { opacity: 0; } }

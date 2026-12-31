@@ -121,11 +121,16 @@ function importa_tandas(array $ajustes): void
             bd()->beginTransaction();
             // Si dos visitas llegan a la vez, solo una consigue poner la marca
             if (consulta('INSERT IGNORE INTO ajustes (clave, valor) VALUES (?, NOW())', [$marca])->rowCount()) {
-                foreach ($tanda['respuestas'] as $r) {
-                    consulta('INSERT INTO respuestas (tipo, contenido) VALUES (?, ?)', [$r['tipo'], a_json($r['contenido'])]);
-                }
                 foreach ($tanda['videos'] ?? [] as $v) {
                     guarda_video(0, $v['titulo'], $v['url']) || throw new RuntimeException("Enlace no reconocido: {$v['url']}");
+                }
+                foreach ($tanda['respuestas'] as $r) {
+                    // En una tanda, un vídeo concreto se indica por su enlace
+                    if (str_starts_with($r['contenido']['video'] ?? '', 'https://')) {
+                        $id = consulta('SELECT id FROM videos WHERE url = ?', [$r['contenido']['video']])->fetchColumn();
+                        $r['contenido']['video'] = $id ? "v$id" : 'siempre';
+                    }
+                    consulta('INSERT INTO respuestas (tipo, contenido) VALUES (?, ?)', [$r['tipo'], a_json($r['contenido'])]);
                 }
             }
             bd()->commit();
@@ -183,8 +188,8 @@ function datos_publicos(): array
         importa_tandas($ajustes);
         $filas = consulta('SELECT tipo, contenido FROM respuestas WHERE activa = 1')->fetchAll();
         $respuestas = array_map(fn ($f) => ['tipo' => $f['tipo'], 'contenido' => json_decode($f['contenido'], true)], $filas);
-        foreach (consulta('SELECT titulo, embed, directo, vertical FROM videos WHERE activo = 1') as $v) {
-            $videos[] = ['titulo' => $v['titulo'], 'embed' => $v['embed'], 'directo' => (bool) $v['directo'], 'vertical' => (bool) $v['vertical']];
+        foreach (consulta('SELECT id, titulo, embed, directo, vertical FROM videos WHERE activo = 1') as $v) {
+            $videos[] = ['id' => 'v' . $v['id'], 'titulo' => $v['titulo'], 'embed' => $v['embed'], 'directo' => (bool) $v['directo'], 'vertical' => (bool) $v['vertical']];
         }
     } catch (PDOException $e) {
         if (config() !== null) {

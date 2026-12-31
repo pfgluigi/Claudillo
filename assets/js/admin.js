@@ -50,7 +50,10 @@
     const r = Object.fromEntries([...new FormData(editor)].map(([k, v]) => [k, v.replace(/\r\n/g, '\n')]));
     const nodos = Pintor.crear(r, {});
     if (r.tipo === 'bando') nodos.push(Pintor.hoja(r));
-    if (r.video === 'siempre') nodos.push(Nodo.video({ titulo: 'Aquí, un vídeo al azar', embed: 'about:blank' }));
+    if (r.video && r.video !== 'azar' && r.video !== 'nunca') {
+      const titulo = r.video === 'siempre' ? 'Aquí, un vídeo al azar' : editor.elements.video.selectedOptions[0].text;
+      nodos.push(Nodo.video({ titulo, embed: 'about:blank' }));
+    }
     previa.replaceChildren(...nodos);
   };
   let cambiado = false;

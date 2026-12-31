@@ -1,0 +1,242 @@
+{
+  "respuestas": [
+    {
+      "tipo": "texto",
+      "contenido": {
+        "texto": "¿Idiomas? Hablo inglés **perfectamente**.\n\nLos ingleses aún lo están estudiando.",
+        "video": "https://www.youtube.com/watch?v=CDR-XE2nqJ4"
+      }
+    },
+    {
+      "tipo": "texto",
+      "contenido": {
+        "texto": "*Of course*, le contesto en inglés, que queda más internacional.\n\nPóngase cómodo. **Los subtítulos son para los ingleses.**",
+        "video": "https://www.youtube.com/watch?v=CDR-XE2nqJ4"
+      }
+    },
+    {
+      "tipo": "texto",
+      "contenido": {
+        "texto": "Nivel de inglés: alto.\n\nNo el nivel, **el volumen**. Escuche.",
+        "video": "https://www.youtube.com/watch?v=CDR-XE2nqJ4"
+      }
+    },
+    {
+      "tipo": "texto",
+      "contenido": {
+        "texto": "Me pregunta usted si puedo traducirle algo.\n\nLe dejo una muestra de mi trabajo. **Shakespeare no ha puesto ninguna queja.**",
+        "video": "https://www.youtube.com/watch?v=hMV77Sx0uwc"
+      }
+    },
+    {
+      "tipo": "texto",
+      "contenido": {
+        "texto": "En mi currículum pone «inglés: medio».\n\nMedio inglés, efectivamente. **La otra mitad la puse yo.**",
+        "video": "https://www.youtube.com/watch?v=hMV77Sx0uwc"
+      }
+    },
+    {
+      "tipo": "texto",
+      "contenido": {
+        "texto": "*Spain is different.*\n\nY mi pronunciación, **más todavía**. Juzgue usted mismo.",
+        "video": "https://www.youtube.com/watch?v=hMV77Sx0uwc"
+      }
+    },
+    {
+      "tipo": "texto",
+      "contenido": {
+        "texto": "Clase de inglés, lección uno:\n\n| Español | Inglés |\n| Pantano | *Pantein* |\n| Buenos días | *Gud, y punto* |\n| Democracia | No me consta |\n| ¿Qué hora es? | *La que yo diga is* |\n\nMañana, el verbo *to be*. **O no to be**, según se porte.",
+        "video": "nunca"
+      }
+    },
+    {
+      "tipo": "texto",
+      "contenido": {
+        "texto": "Hazme caso a mí, que de esto sé.\n\nEso se lo digo a todo el mundo, sobre **todo**.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "contenido": {
+        "texto": "Eso que has pagado… ¿cuánto? **Te han timado.**\n\nYo te lo sacaba por la mitad. Tengo un primo que tiene un pantano.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "contenido": {
+        "texto": "El problema de este país lo arreglo yo en una servilleta.\n\nDe hecho, **lo hice**. Está enmarcada en el bar, al lado del décimo que no tocó.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "contenido": {
+        "texto": "Yo no digo nada, pero lo digo.\n\n**Y si lo digo, es ley.** Me ha pasado muchas veces, y siempre en la barra.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "contenido": {
+        "texto": "¿El médico te ha dicho eso? ¿Y qué sabrá el médico?\n\nMi cuñado se curó con **orujo y un disgusto**.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "contenido": {
+        "texto": "Conduzco mejor con dos cañas.\n\nEso decía mi chófer. **Lo cambié por el caballo**, que solo bebe agua y opina menos.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "contenido": {
+        "texto": "La caña, bien tirada. La aceituna, con hueso. La opinión, **sin él**.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "contenido": {
+        "texto": "Discusión de bar, resumida:\n\n1. «Con todos los respetos…»\n2. Ningún respeto.\n3. «Que yo tengo amigos del Atleti.»\n4. «Ponnos otra, Manolo.»\n\nAsí se redactaron **varias leyes fundamentales**.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "animacion",
+      "contenido": {
+        "intro": "Le atiendo en un momento.",
+        "escena": "siesta",
+        "pie": "El momento empieza a las cuatro y termina en junio."
+      }
+    },
+    {
+      "tipo": "animacion",
+      "contenido": {
+        "intro": "No estoy durmiendo. Estoy reflexionando con los ojos cerrados.",
+        "escena": "siesta",
+        "pie": "Decreto n.º 1: no molestar. No hay decreto n.º 2."
+      }
+    },
+    {
+      "tipo": "animacion",
+      "contenido": {
+        "intro": "Su mensaje ha llegado en muy mal momento.",
+        "escena": "siesta",
+        "pie": "La ministra de Despertarlo ha presentado su dimisión corriendo."
+      }
+    },
+    {
+      "tipo": "animacion",
+      "contenido": {
+        "intro": "España nunca duerme. Yo sí.",
+        "escena": "siesta",
+        "pie": "La lucecita encendida era la del pasillo."
+      }
+    },
+    {
+      "tipo": "animacion",
+      "contenido": {
+        "intro": "Estoy editando su pregunta. Ya casi no queda.",
+        "escena": "tijeras",
+        "pie": "Versión del director. Del director general."
+      }
+    },
+    {
+      "tipo": "animacion",
+      "contenido": {
+        "intro": "Le preparo una respuesta completa. Bueno, la estoy recortando un poco.",
+        "escena": "tijeras",
+        "pie": "Original: tres horas. Montaje final: un pantano."
+      }
+    },
+    {
+      "tipo": "animacion",
+      "contenido": {
+        "intro": "Todo lo que usted quería decir está en la papelera.",
+        "escena": "tijeras",
+        "pie": "Los trozos sobrantes se proyectan en privado, por si acaso."
+      }
+    },
+    {
+      "tipo": "animacion",
+      "contenido": {
+        "intro": "Su historia de amor me ha conmovido. Un momentito.",
+        "escena": "tijeras",
+        "pie": "Ahora es un documental sobre embalses."
+      }
+    },
+    {
+      "tipo": "animacion",
+      "contenido": {
+        "intro": "Siéntate, que esto te lo explico yo.",
+        "escena": "bar",
+        "pie": "Séptima caña. Ya ha arreglado Europa."
+      }
+    },
+    {
+      "tipo": "animacion",
+      "contenido": {
+        "intro": "Eso no es así. Te lo digo yo, que lo he leído.",
+        "escena": "bar",
+        "pie": "Fuente: una servilleta."
+      }
+    },
+    {
+      "tipo": "animacion",
+      "contenido": {
+        "intro": "¿Que cómo se arregla España? Manolo, ponnos dos.",
+        "escena": "bar",
+        "pie": "Consejo de ministros extraordinario, con aceitunas."
+      }
+    },
+    {
+      "tipo": "animacion",
+      "contenido": {
+        "intro": "Mi despacho está cerrado, pero la barra no.",
+        "escena": "bar",
+        "pie": "La cuenta la paga el Estado. El Estado soy yo. No llevo suelto."
+      }
+    },
+    {
+      "tipo": "nodo",
+      "contenido": {
+        "escena": "siesta",
+        "intro": "Le pongo un documental relajante.",
+        "titulo": "La siesta de Estado",
+        "subtitulos": "A las cuatro en punto, España se detiene. Claudillo se detiene un poco más.\nUna funcionaria trae un asunto urgentísimo. Lleva urgente desde 1951.\nClaudillo abre un ojo. El asunto deja de ser urgente.\nLa nación descansa. No tenía otra opción."
+      }
+    },
+    {
+      "tipo": "nodo",
+      "contenido": {
+        "escena": "tijeras",
+        "intro": "Vea cómo se hace el buen cine.",
+        "titulo": "El arte de montar una película",
+        "subtitulos": "Llega a la Junta una historia de amor de tres horas. Trae besos, y hasta una opinión.\nCon pulso firme, Claudillo corrige lo que el director no supo quitar.\nEl beso cae a la papelera. Le siguen la opinión y el director de fotografía.\nQueda una obra maestra de tres minutos sobre un pantano. Ovación."
+      }
+    },
+    {
+      "tipo": "nodo",
+      "contenido": {
+        "escena": "bar",
+        "intro": "Un reportaje sobre dónde se decide todo.",
+        "titulo": "El verdadero parlamento",
+        "subtitulos": "Claudillo se reúne con las fuerzas vivas. La más viva es la del grifo.\nSe aprueba por unanimidad arreglar España en dos tardes. La primera ya se ha ido.\nSe debate la cebolla de la tortilla. Es el único debate autorizado.\nSe levanta la sesión. Claudillo, no tanto."
+      }
+    }
+  ],
+  "videos": [
+    {
+      "titulo": "Franco hablando en inglés, con subtítulos. Hacen falta",
+      "url": "https://www.youtube.com/watch?v=CDR-XE2nqJ4"
+    },
+    {
+      "titulo": "Franco espiquin inglis: ni Shakespeare",
+      "url": "https://www.youtube.com/watch?v=hMV77Sx0uwc"
+    }
+  ]
+}

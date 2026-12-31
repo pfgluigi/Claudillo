@@ -27,6 +27,11 @@ defined('CLAUDILLO') || exit;
         <?php elseif (isset(OPCIONES[$forma])): ?>
           <select name="<?= $campo ?>">
             <?php foreach (OPCIONES[$forma] as $clave => $texto): ?><option value="<?= $clave ?>" <?= $clave === $valor ? 'selected' : '' ?>><?= e($texto) ?></option><?php endforeach ?>
+            <?php if ($forma === 'video'): ?>
+              <optgroup label="Siempre este">
+                <?php foreach (consulta('SELECT id, titulo FROM videos ORDER BY id DESC') as $v): ?><option value="v<?= $v['id'] ?>" <?= "v{$v['id']}" === $valor ? 'selected' : '' ?>><?= e($v['titulo']) ?></option><?php endforeach ?>
+              </optgroup>
+            <?php endif ?>
           </select>
         <?php else: ?>
           <textarea name="<?= $campo ?>" rows="<?= $forma === 'largo' ? 12 : 6 ?>" required><?= "\n" . e($valor) ?></textarea>

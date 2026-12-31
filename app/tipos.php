@@ -42,7 +42,8 @@ const TIPOS = [
     ]],
 ];
 
-/* Las opciones de cada selector. La primera es la que sale por defecto. */
+/* Las opciones de cada selector. La primera es la que sale por defecto.
+   En «video» vale también uno concreto: v y su número, como v12. */
 const OPCIONES = [
     'video' => [
         'azar' => 'A veces, según la frecuencia de la sección Vídeos',
@@ -56,6 +57,9 @@ const OPCIONES = [
         'desfile' => 'Desfila con las gallinas',
         'balcon' => 'Da un discurso a un público de cartón',
         'medallas' => 'Se pone medallas hasta caerse',
+        'siesta' => 'Duerme la siesta de Estado',
+        'tijeras' => 'Censura una película a tijeretazos',
+        'bar' => 'Arregla España en la barra de un bar',
     ],
 ];
 
@@ -66,13 +70,20 @@ function lee_contenido(string $tipo, array $form): array
     foreach (TIPOS[$tipo][2] as $campo => [$etiqueta, $forma]) {
         $valor = is_string($form[$campo] ?? null) ? trim(str_replace("\r\n", "\n", $form[$campo])) : '';
         if (isset(OPCIONES[$forma])) {
-            $valor = isset(OPCIONES[$forma][$valor]) ? $valor : array_key_first(OPCIONES[$forma]);
+            $concreto = $forma === 'video' && preg_match('/^v\d+$/', $valor);
+            $valor = $concreto || isset(OPCIONES[$forma][$valor]) ? $valor : array_key_first(OPCIONES[$forma]);
         } elseif ($valor === '') {
             $error ??= "Falta rellenar «{$etiqueta}».";
         }
         $contenido[$campo] = $valor;
     }
     return [$contenido, $error ?? null];
+}
+
+/** Si una respuesta sale siempre con vídeo, sea al azar o uno concreto. */
+function lleva_video(array $contenido): bool
+{
+    return !in_array($contenido['video'] ?? 'nunca', ['azar', 'nunca'], true);
 }
 
 /** Primera frase de una respuesta, para la lista. */
