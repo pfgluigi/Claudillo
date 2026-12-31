@@ -2,6 +2,10 @@
 (() => {
   document.querySelectorAll('[data-mascota]').forEach((n) => (n.innerHTML = Mascota.dibujar(n.dataset.mascota)));
 
+  // En el móvil las secciones no caben: que se vea la actual
+  const seccion = document.querySelector('.cabecera nav [aria-current]');
+  if (seccion) seccion.parentElement.scrollLeft = seccion.offsetLeft - 40;
+
   document.querySelectorAll('[data-confirma]').forEach((f) => {
     f.addEventListener('submit', (e) => { if (!confirm(f.dataset.confirma)) e.preventDefault(); });
   });
@@ -41,6 +45,49 @@
       else li.append(Nodo.video(JSON.parse(b.dataset.video)));
     };
   });
+
+  // Desde este navegador se administra: sus visitas al chat no cuentan en las estadísticas
+  if (document.body.classList.contains('dentro')) {
+    try { localStorage.setItem('claudillo-jefe', '1'); } catch { /* modo privado */ }
+  }
+
+  /* ---------- Gráfico de preguntas por día ---------- */
+  const lienzo = document.getElementById('lienzo');
+  if (lienzo) {
+    const globo = document.getElementById('globo');
+    const suelta = () => {
+      globo.hidden = true;
+      lienzo.querySelector('.mirado')?.classList.remove('mirado');
+    };
+    lienzo.addEventListener('pointermove', (e) => {
+      const dia = e.target.closest('.dia');
+      if (!dia) return;
+      suelta();
+      dia.classList.add('mirado');
+      globo.querySelector('b').textContent = dia.dataset.valor;
+      globo.querySelector('span').textContent = dia.dataset.dia;
+      globo.hidden = false;
+      const x = dia.offsetLeft + dia.offsetWidth / 2 - globo.offsetWidth / 2;
+      globo.style.left = `${Math.max(0, Math.min(x, lienzo.clientWidth - globo.offsetWidth))}px`;
+    });
+    lienzo.addEventListener('pointerleave', suelta);
+  }
+
+  /* ---------- Vista previa del carné ---------- */
+  const previaCarne = document.getElementById('previa-carne');
+  if (previaCarne) {
+    const form = document.getElementById('carne-cargo') || document.getElementById('carne-textos');
+    const pintaCarne = () => {
+      const f = Object.fromEntries(new FormData(form));
+      const textos = previaCarne.dataset.textos ? JSON.parse(previaCarne.dataset.textos)
+        : { titulo: f.carne_titulo, lema: f.carne_lema, caduca: f.carne_caduca, sello: f.carne_sello };
+      const cargo = previaCarne.dataset.cargo ? JSON.parse(previaCarne.dataset.cargo)
+        : { cargo: f.cargo || 'Cargo', frase: f.frase, rasgo: f.rasgo || 'pantano' };
+      previaCarne.replaceChildren(Carne.tarjeta({ nombre: 'Su nombre aquí', ...cargo }, textos));
+    };
+    form.addEventListener('input', pintaCarne);
+    pintaCarne();
+  }
 
   /* ---------- Editor con vista previa ---------- */
   const editor = document.getElementById('editor');

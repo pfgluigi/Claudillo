@@ -85,12 +85,27 @@
   const enLimpio = (t) => ` ${t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim()} `;
   const LLAVES = new Map(RESPUESTAS.filter((r) => r.claves).map((r) => [r, r.claves.split(',').map((c) => {
     const palabra = enLimpio(c).trimEnd();
-    return c.trim().endsWith('*') ? [palabra] : [`${palabra} `, `${palabra}s `, `${palabra}es `];
-  }).filter(([c]) => c.trim())]));
+    const formas = c.trim().endsWith('*') ? [palabra] : [`${palabra} `, `${palabra}s `, `${palabra}es `];
+    return { clave: c.trim(), formas };
+  }).filter(({ formas }) => formas[0].trim())]));
   const dichas = new Set();
   function vaDeEso(pregunta) {
     const limpia = enLimpio(pregunta);
-    return (r) => LLAVES.get(r)?.some((formas) => formas.some((f) => limpia.includes(f)));
+    return (r) => LLAVES.get(r)?.some(({ formas }) => formas.some((f) => limpia.includes(f)));
+  }
+  // Las palabras clave que ha tocado, para las estadísticas. De «pedro sanchez» y «sanchez», la larga
+  function temasDe(pregunta) {
+    const limpia = enLimpio(pregunta);
+    const claves = new Set([...LLAVES.values()].flat().filter(({ formas }) => formas.some((f) => limpia.includes(f))).map((l) => l.clave));
+    return [...claves].filter((c) => ![...claves].some((otra) => otra !== c && otra.includes(c))).slice(0, 4);
+  }
+
+  /* ---------- Estadísticas anónimas: qué pasa y cuántas veces, nunca quién ni qué escribe ---------- */
+  function apunta(...hechos) {
+    try {
+      if (localStorage.getItem('claudillo-jefe')) return; // quien administra no cuenta
+    } catch { /* modo privado */ }
+    navigator.sendBeacon?.('/suma.php', JSON.stringify(hechos));
   }
 
   // Lo único que no se toma a broma
@@ -193,6 +208,7 @@ Si estás en otro país, busca su teléfono de ayuda. Y si puedes, cuéntaselo h
     const haceCaso = !id && RESPUESTAS.some(tema) && Math.random() * 100 < DATOS.probTema;
     const r = sacaRespuesta(haceCaso ? tema : BUSCA[id]);
     dichas.add(r);
+    apunta(['pregunta', ''], ...(r.id ? [['sale', String(r.id)]] : []), ...temasDe(t.q).map((c) => ['tema', c]));
     const v = videoPara(r);
     const corta = t.q.length > 90 ? `${t.q.slice(0, 90)}…` : t.q;
     const listo = { r, v, idea: azar(PENSAMIENTOS).replace('{q}', () => corta) };
@@ -261,6 +277,12 @@ Si estás en otro país, busca su teléfono de ayuda. Y si puedes, cuéntaselo h
 
   function acciones(chat, t, msg) {
     const cuerpo = $('.cuerpo', msg);
+    // Cada cosa cuenta una vez por respuesta, aunque se pulse más
+    const votado = new Set();
+    const voto = (que) => {
+      if (t.r.id && !votado.has(que)) apunta([que, String(t.r.id)]);
+      votado.add(que);
+    };
     // Para la foto se dibuja todo de nuevo: del bando sale la hoja, y del vídeo, la carátula
     const paraFoto = () => {
       const copia = Pintor.crear(t.r);
@@ -294,6 +316,7 @@ Si estás en otro país, busca su teléfono de ayuda. Y si puedes, cuéntaselo h
       nota.textContent = 'Revelando la foto…';
       try {
         Foto.ensena(await Foto.haz(t.q, paraFoto()), t.r.id && `${location.origin}/?r=${t.r.id}`);
+        voto('comparte');
         nota.textContent = '';
       } catch (e) {
         console.error(e);
@@ -311,10 +334,12 @@ Si estás en otro país, busca su teléfono de ayuda. Y si puedes, cuéntaselo h
     }
     const elogio = boton('bien', 'Buena respuesta', (b) => {
       b.classList.add('puesto');
+      voto('bien');
       nota.textContent = 'Naturalmente.';
     });
     boton('bien', 'Mala respuesta', () => {
       elogio.classList.add('puesto');
+      voto('mal'); // al panel sí llega la verdad
       nota.textContent = 'Su queja ha sido registrada como elogio.';
     }).classList.add('del-reves');
     boton('otra', 'Otra respuesta', () => {
@@ -501,8 +526,10 @@ Si estás en otro país, busca su teléfono de ayuda. Y si puedes, cuéntaselo h
     carne() {
       cierraCajon();
       Carne.abre({
-        cargos: DATOS.cargos,
+        carne: DATOS.carne,
         enlace: `${location.origin}/?carne`,
+        alExpedir: (c) => apunta(['carne', String(c.id ?? '')]),
+        alCompartir: (c) => apunta(['carne_comparte', String(c.id ?? '')]),
         alCerrar: () => { if (location.search) history.replaceState(null, '', '/'); },
       });
     },
@@ -540,6 +567,7 @@ Si estás en otro país, busca su teléfono de ayuda. Y si puedes, cuéntaselo h
     else cierraDocumento();
   });
 
+  apunta(['visita', DATOS.abre === 'carne' ? 'carne' : DATOS.abre ? 'respuesta' : 'portada'], ...(DATOS.abre > 0 ? [['abre', String(DATOS.abre)]] : []));
   const recado = RESPUESTAS.find((r) => r.id && r.id === DATOS.abre);
   if (recado) {
     muestra({ titulo: 'Un recado de Claudillo', turnos: [{ q: '', r: recado, v: videoPara(recado) }], vez: null });

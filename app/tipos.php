@@ -95,5 +95,5 @@ function resumen(array $contenido): string
     } elseif (isset($contenido['accion'])) {
         $texto = 'Quiere ' . $contenido['accion'] . '. ' . $contenido['intro'];
     }
-    return mb_strimwidth(trim(preg_replace('/[*`|\s]+/u', ' ', $texto)), 0, 150, '…');
+    return mb_strimwidth(trim(preg_replace('/[|\s]+/u', ' ', str_replace(['*', '`'], '', $texto))), 0, 150, '…');
 }

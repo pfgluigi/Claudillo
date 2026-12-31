@@ -5,6 +5,8 @@ const CLAUDILLO = true;
 const RAIZ = __DIR__ . '/..';
 const WEB = 'https://claudillo.com'; // la miniatura al compartir necesita la dirección completa
 
+require_once __DIR__ . '/carne.php';
+
 /** Datos de config.php, o null si no existe o está mal escrito. */
 function config(): ?array
 {
@@ -77,6 +79,23 @@ function crea_tablas(): void
         id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
         usuario VARCHAR(60) NOT NULL UNIQUE,
         clave VARCHAR(255) NOT NULL)' . $fin);
+    bd()->exec('CREATE TABLE IF NOT EXISTS cargos (
+        id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+        rasgo VARCHAR(20) NOT NULL,
+        cargo VARCHAR(80) NOT NULL,
+        frase VARCHAR(160) NOT NULL,
+        activo TINYINT NOT NULL DEFAULT 1)' . $fin);
+    bd()->exec('CREATE TABLE IF NOT EXISTS preguntas (
+        id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+        texto VARCHAR(200) NOT NULL,
+        opciones TEXT NOT NULL,
+        activa TINYINT NOT NULL DEFAULT 1)' . $fin);
+    bd()->exec('CREATE TABLE IF NOT EXISTS contadores (
+        dia DATE NOT NULL,
+        que VARCHAR(20) NOT NULL,
+        clave VARCHAR(80) NOT NULL,
+        total INT UNSIGNED NOT NULL,
+        PRIMARY KEY (dia, que, clave))' . $fin);
     bd()->exec('CREATE TABLE IF NOT EXISTS intentos (
         id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
         ip VARCHAR(45) NOT NULL,
@@ -87,9 +106,11 @@ function crea_tablas(): void
 /** Pone al día las tablas creadas con una versión anterior. */
 function actualiza_tablas(array $ajustes): void
 {
-    if (($ajustes['esquema'] ?? 1) >= 2) {
+    if (($ajustes['esquema'] ?? 1) >= 3) {
         return;
     }
+    crea_tablas(); // las que falten
+    siembra_carne($ajustes);
     try {
         bd()->exec("ALTER TABLE respuestas ADD claves VARCHAR(500) NOT NULL DEFAULT ''");
     } catch (PDOException $e) {
@@ -97,7 +118,7 @@ function actualiza_tablas(array $ajustes): void
             throw $e;
         }
     }
-    guarda_ajuste('esquema', '2');
+    guarda_ajuste('esquema', '3');
 }
 
 function semilla(): array
@@ -214,11 +235,14 @@ function datos_publicos(): array
         foreach (consulta('SELECT id, titulo, embed, directo, vertical FROM videos WHERE activo = 1') as $v) {
             $videos[] = ['id' => 'v' . $v['id'], 'titulo' => $v['titulo'], 'embed' => $v['embed'], 'directo' => (bool) $v['directo'], 'vertical' => (bool) $v['vertical']];
         }
+        $carne = carne_publico($ajustes, true);
     } catch (PDOException $e) {
         if (config() !== null) {
             error_log('Claudillo: sin base de datos: ' . $e->getMessage());
         }
+        $videos = [];
         ['ajustes' => $ajustes, 'respuestas' => $respuestas] = semilla();
+        $carne = carne_publico($ajustes, false);
     }
     return [
         'respuestas' => array_map(fn ($r) => array_filter(['id' => $r['id'] ?? null, 'claves' => $r['claves'] ?? '']) + ['tipo' => $r['tipo']] + $r['contenido'], $respuestas),
@@ -226,7 +250,7 @@ function datos_publicos(): array
         'pensando' => lineas($ajustes['pensando']),
         'pensamientos' => lineas($ajustes['pensamientos']),
         'saludos' => lineas($ajustes['saludos']),
-        'cargos' => lineas($ajustes['cargos']),
+        'carne' => $carne,
         'probVideo' => (int) $ajustes['prob_video'],
         'probTema' => (int) $ajustes['prob_tema'],
     ];

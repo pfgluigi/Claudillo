@@ -2,6 +2,7 @@
 declare(strict_types=1);
 require __DIR__ . '/../app/nucleo.php';
 require __DIR__ . '/../app/tipos.php';
+require __DIR__ . '/../app/contadores.php';
 
 const INTENTOS_MAX = 8;      // fallos por IP…
 const INTENTOS_MINUTOS = 15; // …en este tiempo
@@ -207,11 +208,72 @@ switch ($accion) {
         vuelve('?p=videos', 'Frecuencia guardada.');
 
     case 'frases_guardar':
-        foreach (['pensando', 'pensamientos', 'saludos', 'cargos'] as $clave) {
+        foreach (['pensando', 'pensamientos', 'saludos'] as $clave) {
             guarda_ajuste($clave, implode("\n", lineas(campo($clave))));
         }
         guarda_ajuste('prob_tema', (string) max(0, min(100, (int) campo('prob_tema'))));
         vuelve('?p=frases', 'Frases guardadas.');
+
+    case 'cargo_guardar':
+        $c = ['id' => $id, 'cargo' => trim(campo('cargo')), 'frase' => trim(campo('frase')), 'rasgo' => campo('rasgo'), 'activo' => (int) (campo('activo') === '1')];
+        if ($c['cargo'] === '' || $c['frase'] === '' || mb_strlen($c['cargo']) > 80 || mb_strlen($c['frase']) > 160) {
+            vista('cargo', ['titulo' => 'Cargo', 'c' => $c, 'fallo' => 'Rellena el cargo (hasta 80 letras) y la frase (hasta 160).']);
+        }
+        $c['rasgo'] = isset(RASGOS[$c['rasgo']]) ? $c['rasgo'] : '';
+        $valores = [$c['cargo'], $c['frase'], $c['rasgo'], $c['activo']];
+        if ($id) {
+            consulta('UPDATE cargos SET cargo = ?, frase = ?, rasgo = ?, activo = ? WHERE id = ?', [...$valores, $id]);
+        } else {
+            consulta('INSERT INTO cargos (cargo, frase, rasgo, activo) VALUES (?, ?, ?, ?)', $valores);
+        }
+        vuelve('?p=carne', 'Cargo guardado.');
+
+    case 'cargo_activar':
+        consulta('UPDATE cargos SET activo = ? WHERE id = ?', [(int) (campo('valor') === '1'), $id]);
+        vuelve('?p=carne#c' . $id);
+
+    case 'cargo_borrar':
+        consulta('DELETE FROM cargos WHERE id = ?', [$id]);
+        vuelve('?p=carne', 'Cargo borrado.');
+
+    case 'pregunta_guardar':
+        $p = ['id' => $id, 'texto' => trim(campo('texto')), 'opciones' => [], 'activa' => (int) (campo('activa') === '1')];
+        for ($i = 0; $i < 4; $i++) {
+            $t = mb_substr(trim(campo("opcion$i")), 0, 80);
+            if ($t !== '' && isset(RASGOS[campo("rasgo$i")])) {
+                $p['opciones'][] = [$t, campo("rasgo$i")];
+            }
+        }
+        if ($p['texto'] === '' || mb_strlen($p['texto']) > 200 || count($p['opciones']) < 2) {
+            vista('pregunta', ['titulo' => 'Pregunta', 'p' => $p, 'fallo' => 'Hace falta la pregunta y al menos dos respuestas.']);
+        }
+        if ($id) {
+            consulta('UPDATE preguntas SET texto = ?, opciones = ?, activa = ? WHERE id = ?', [$p['texto'], a_json($p['opciones']), $p['activa'], $id]);
+        } else {
+            consulta('INSERT INTO preguntas (texto, opciones, activa) VALUES (?, ?, ?)', [$p['texto'], a_json($p['opciones']), $p['activa']]);
+        }
+        vuelve('?p=carne&v=examen', 'Pregunta guardada.');
+
+    case 'pregunta_activar':
+        consulta('UPDATE preguntas SET activa = ? WHERE id = ?', [(int) (campo('valor') === '1'), $id]);
+        vuelve('?p=carne&v=examen#p' . $id);
+
+    case 'pregunta_borrar':
+        consulta('DELETE FROM preguntas WHERE id = ?', [$id]);
+        vuelve('?p=carne&v=examen', 'Pregunta borrada.');
+
+    case 'examen_cuantas':
+        guarda_ajuste('carne_preguntas', (string) max(1, min(6, (int) campo('carne_preguntas'))));
+        vuelve('?p=carne&v=examen', 'Guardado.');
+
+    case 'carne_textos':
+        foreach (TEXTOS_CARNE as $clave => $_) {
+            $texto = mb_substr(trim(campo($clave)), 0, 60);
+            if ($texto !== '') {
+                guarda_ajuste($clave, $texto);
+            }
+        }
+        vuelve('?p=carne&v=textos', 'Textos guardados.');
 
     case 'clave_cambiar':
         $hash = consulta('SELECT clave FROM usuarios WHERE id = ?', [$_SESSION['id']])->fetchColumn();
@@ -245,6 +307,24 @@ switch ($pide('p')) {
 
     case 'frases':
         vista('frases', ['titulo' => 'Frases', 'ajustes' => ajustes()]);
+
+    case 'carne':
+        $parte = in_array($pide('v'), ['examen', 'textos'], true) ? $pide('v') : 'cargos';
+        vista('carne', ['titulo' => 'Carné', 'parte' => $parte, 'ajustes' => ajustes()]);
+
+    case 'cargo':
+        $c = $pide('id') === '' ? null : consulta('SELECT * FROM cargos WHERE id = ?', [(int) $pide('id')])->fetch();
+        vista('cargo', ['titulo' => 'Cargo', 'c' => $c ?: ['id' => 0, 'cargo' => '', 'frase' => '', 'rasgo' => 'pantano', 'activo' => 1], 'fallo' => '']);
+
+    case 'pregunta':
+        $p = $pide('id') === '' ? null : consulta('SELECT * FROM preguntas WHERE id = ?', [(int) $pide('id')])->fetch();
+        if ($p) {
+            $p['opciones'] = json_decode($p['opciones'], true);
+        }
+        vista('pregunta', ['titulo' => 'Pregunta', 'p' => $p ?: ['id' => 0, 'texto' => '', 'opciones' => [], 'activa' => 1], 'fallo' => '']);
+
+    case 'estadisticas':
+        vista('estadisticas', ['titulo' => 'Estadísticas', 'periodo' => (int) $pide('dias')]);
 
     case 'cuenta':
         vista('cuenta', ['titulo' => 'Cuenta']);

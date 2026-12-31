@@ -1,8 +1,8 @@
 <?php
 defined('CLAUDILLO') || exit;
 $dentro = isset($_SESSION['id']);
-$secciones = ['respuestas' => ['', 'Respuestas'], 'videos' => ['?p=videos', 'Vídeos'], 'frases' => ['?p=frases', 'Frases'], 'cuenta' => ['?p=cuenta', 'Cuenta']];
-$seccion = $nombre === 'respuesta' ? 'respuestas' : $nombre;
+$secciones = ['respuestas' => ['', 'Respuestas'], 'videos' => ['?p=videos', 'Vídeos'], 'frases' => ['?p=frases', 'Frases'], 'carne' => ['?p=carne', 'Carné'], 'estadisticas' => ['?p=estadisticas', 'Estadísticas'], 'cuenta' => ['?p=cuenta', 'Cuenta']];
+$seccion = ['respuesta' => 'respuestas', 'cargo' => 'carne', 'pregunta' => 'carne'][$nombre] ?? $nombre;
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -13,9 +13,10 @@ $seccion = $nombre === 'respuesta' ? 'respuestas' : $nombre;
 <link rel="icon" type="image/svg+xml" href="<?= recurso('assets/img/icono.svg') ?>">
 <link rel="stylesheet" href="<?= recurso('assets/css/claudillo.css') ?>">
 <link rel="stylesheet" href="<?= recurso('assets/css/escenas.css') ?>">
+<link rel="stylesheet" href="<?= recurso('assets/css/carne.css') ?>">
 <link rel="stylesheet" href="<?= recurso('assets/css/admin.css') ?>">
 </head>
-<body class="admin <?= $dentro ? '' : 'puerta' ?>">
+<body class="admin <?= $dentro ? 'dentro' : 'puerta' ?>">
 <?php if ($dentro): ?>
 <header class="cabecera">
   <a class="marca" href="/admin/">Claudillo</a>
@@ -40,6 +41,7 @@ $seccion = $nombre === 'respuesta' ? 'respuestas' : $nombre;
 <script src="<?= recurso('assets/js/escenas.js') ?>"></script>
 <script src="<?= recurso('assets/js/nodo.js') ?>"></script>
 <script src="<?= recurso('assets/js/pintor.js') ?>"></script>
+<script src="<?= recurso('assets/js/carne.js') ?>"></script>
 <script src="<?= recurso('assets/js/admin.js') ?>"></script>
 </body>
 </html>

@@ -83,6 +83,52 @@ input[type=range] { width: 100%; margin: 6px 0; }
 .chuleta dt { font: 13px/1.6 var(--mono); color: var(--tinta); white-space: nowrap; }
 .chuleta dd { margin: 0; }
 
+/* Carné */
+.admin .enlace { color: var(--acento); }
+.nota { color: var(--tenue); max-width: 560px; }
+.admin h2.grupo { font: 600 15px/1.3 var(--sans); margin: 30px 0 6px; }
+.cuantas { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; font-weight: 500; }
+.admin .cuantas input { width: 72px; }
+.opcion { display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px; }
+
+/* Estadísticas */
+.cifras { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 28px 32px; margin: 0 0 52px; }
+.cifras dt { color: var(--tenue); }
+.cifras dd { margin: 4px 0 0; font: 400 46px/1.05 var(--serif); letter-spacing: -.03em; }
+.cifras .previo { font: 400 13.5px/1.4 var(--sans); letter-spacing: 0; color: var(--tenue); margin-top: 6px; }
+.bloque { margin-bottom: 56px; }
+.admin :is(.bloque, .editor > section) > h2 { font: 600 17px/1.3 var(--sans); margin-bottom: 16px; }
+.editor > section > .nota { margin: -10px 0 16px; font-size: 14px; }
+.bloque .vacio, .editor > section .vacio { padding: 4px 0; }
+.grafico { display: grid; grid-template-columns: auto 1fr; gap: 8px 14px; }
+.eje { display: flex; flex-direction: column; justify-content: space-between; height: 220px; margin: -8px 0; text-align: right; font-size: 13px; line-height: 16px; color: var(--tenue); font-variant-numeric: tabular-nums; }
+.lienzo { position: relative; display: flex; height: 204px; border-bottom: 1px solid var(--raya); background: linear-gradient(var(--raya), var(--raya)) 0 0 / 100% 1px no-repeat, linear-gradient(var(--raya), var(--raya)) 0 50% / 100% 1px no-repeat; }
+.dia { flex: 1; min-width: 0; display: flex; align-items: flex-end; justify-content: center; padding: 0 1px; }
+.dia i { width: 100%; max-width: 24px; background: var(--acento); border-radius: 4px 4px 0 0; }
+.grafico[style*="365"] .dia { padding: 0; }
+.grafico[style*="365"] .dia i { border-radius: 0; }
+.dia.mirado { background: var(--pasa); }
+.globo { position: absolute; bottom: calc(100% + 6px); display: flex; gap: 8px; align-items: baseline; padding: 6px 12px; border-radius: 9px; background: var(--tinta); color: var(--fondo); font-size: 14px; white-space: nowrap; pointer-events: none; }
+.globo b { font-size: 16px; }
+.fechas { grid-column: 2; display: flex; justify-content: space-between; font-size: 13px; color: var(--tenue); }
+.bloque .chuleta { margin-top: 16px; }
+.dias { margin-top: 12px; border-collapse: collapse; }
+.dias :is(th, td) { padding: 4px 28px 4px 0; font-weight: 400; text-align: left; }
+.num { text-align: right !important; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tabla-datos { overflow-x: auto; }
+.tabla-datos table { width: 100%; border-collapse: collapse; }
+.tabla-datos :is(th, td) { padding: 10px 0 10px 24px; font-weight: 400; text-align: left; vertical-align: top; }
+.tabla-datos :is(th, td):first-child { padding-left: 0; min-width: 240px; }
+.tabla-datos thead th { color: var(--tenue); font-size: 13.5px; }
+.tabla-datos a:hover { color: var(--acento); }
+.tabla-datos small { color: var(--tenue); }
+.barras { width: 100%; border-collapse: collapse; }
+.barras th { width: 46%; padding: 5px 16px 5px 0; font-weight: 400; text-align: left; line-height: 1.35; }
+.barras td { padding: 5px 0; }
+.barras td { display: flex; align-items: center; gap: 9px; min-height: 30px; }
+.barras i { height: 14px; min-width: 2px; background: var(--acento); border-radius: 0 4px 4px 0; }
+.barras span { font-variant-numeric: tabular-nums; }
+
 /* Entrada */
 .puerta .contenido { max-width: 420px; padding: 12vh 24px 60px; }
 .portero .mascota { width: 96px; margin-bottom: 22px; }
@@ -100,4 +146,7 @@ input[type=range] { width: 100%; margin: 6px 0; }
   .lista .video { padding-left: 0; }
   .herramientas .principal-boton { width: 100%; }
   .buscador { flex-basis: 100%; }
+  .cifras { grid-template-columns: 1fr 1fr; }
+  .cifras dd { font-size: 38px; }
+  .opcion { grid-template-columns: 1fr; gap: 10px; }
 }
