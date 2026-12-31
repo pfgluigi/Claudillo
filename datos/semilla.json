@@ -4,7 +4,7 @@
     "pensamientos": "El usuario pregunta: «{q}». Da igual. Hablaré de pantanos.\nEl usuario ha escrito: «{q}». Podría contestarle. También podría no hacerlo. Llevo décadas optando por lo segundo.\nAnalizo la consulta: «{q}». Detecto un signo de iniciativa propia. Procedo a corregirlo.\nMe piden: «{q}». He reunido a mis ministros. Han dicho que sí a todo. No recuerdo haberles preguntado nada.",
     "saludos": "¿Qué quiere que le prohíba hoy?\n¿Qué inauguramos hoy?\nPregunte lo que quiera. Total…",
     "prob_video": "25",
-    "prob_tema": "35"
+    "prob_tema": "65"
   },
   "respuestas": [
     {

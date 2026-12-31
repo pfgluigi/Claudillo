@@ -87,6 +87,7 @@
     const palabra = enLimpio(c).trimEnd();
     return c.trim().endsWith('*') ? [palabra] : [`${palabra} `, `${palabra}s `, `${palabra}es `];
   }).filter(([c]) => c.trim())]));
+  const dichas = new Set();
   function vaDeEso(pregunta) {
     const limpia = enLimpio(pregunta);
     return (r) => LLAVES.get(r)?.some((formas) => formas.some((f) => limpia.includes(f)));
@@ -186,9 +187,12 @@ Si estás en otro país, busca su teléfono de ayuda. Y si puedes, cuéntaselo h
     estado.remove();
     if (!vigente()) return interrumpe(msg);
 
-    const tema = vaDeEso(t.q);
+    // Sobre un tema no se repite: gastadas todas sus respuestas, vuelve el azar
+    const esDelTema = vaDeEso(t.q);
+    const tema = (x) => !dichas.has(x) && esDelTema(x);
     const haceCaso = !id && RESPUESTAS.some(tema) && Math.random() * 100 < DATOS.probTema;
     const r = sacaRespuesta(haceCaso ? tema : BUSCA[id]);
+    dichas.add(r);
     const v = videoPara(r);
     const corta = t.q.length > 90 ? `${t.q.slice(0, 90)}…` : t.q;
     const listo = { r, v, idea: azar(PENSAMIENTOS).replace('{q}', () => corta) };
