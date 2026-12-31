@@ -89,6 +89,7 @@ header('X-Content-Type-Options: nosniff');
     <g id="i-presa"><path d="M4 4h12M5.500 4 4 16h12L14.500 4M7 8h6M6.500 12h7"/></g>
     <g id="i-cine"><rect x="3" y="5" width="14" height="10" rx="1.500"/><path d="m8.500 8 3.500 2-3.500 2z"/></g>
     <g id="i-doc"><path d="M5 3h7l3.500 3.500V17H5zM12 3v4h3.500M8 10.500h5M8 13.500h5"/></g>
+    <g id="i-urna"><path d="M3.500 9h13v7h-13zM7 9V3.500h6V9M7.500 12h5M8.800 6.200h2.400"/></g>
     <g id="i-carne"><rect x="3" y="5" width="14" height="10.500" rx="1.500"/><circle cx="7.500" cy="9.300" r="1.600"/><path d="M5 13c.4-1.300 4.600-1.300 5 0M12 8.500h3M12 11h3"/></g>
     <g id="i-sube"><path d="M10 16V4.500M5 9.500l5-5 5 5"/></g>
     <g id="i-para"><rect x="6" y="6" width="8" height="8" rx="1.500" fill="currentColor"/></g>
@@ -115,6 +116,7 @@ header('X-Content-Type-Options: nosniff');
     <button data-pide="permiso"><svg viewBox="0 0 20 20"><use href="#i-presa"/></svg>Pantanos</button>
     <button data-pide="nodo"><svg viewBox="0 0 20 20"><use href="#i-cine"/></svg>Noticiario</button>
     <button data-pide="bando"><svg viewBox="0 0 20 20"><use href="#i-doc"/></svg>Bandos</button>
+    <button data-pide="referendo"><svg viewBox="0 0 20 20"><use href="#i-urna"/></svg>Referéndum</button>
     <button data-accion="carne"><svg viewBox="0 0 20 20"><use href="#i-carne"/></svg>Sacarse el carné</button>
   </nav>
   <h2 class="lateral-tit">Expedientes recientes</h2>
@@ -162,10 +164,7 @@ header('X-Content-Type-Options: nosniff');
       <button data-pide="bando"><svg viewBox="0 0 20 20"><use href="#i-doc"/></svg>Redactar un bando</button>
       <button data-pide="comparativa"><svg viewBox="0 0 20 20"><use href="#i-tabla"/></svg>Comparar regímenes</button>
     </div>
-    <div class="papeles">
     <button class="bando-hoy" id="bando-hoy"><span class="bando-hoy-gallina" id="bando-hoy-gallina"></span><span><b></b><span></span></span></button>
-    <section class="papeleta" id="papeleta" aria-label="Referéndum de hoy"></section>
-    </div>
     <p class="letra-pequena">Claudillo no se equivoca nunca. Si se equivoca, se ha equivocado usted. <span>Web de parodia, sin relación con Anthropic.</span> <a href="/legal.php">Aviso legal y privacidad</a></p>
   </div>
 </main>

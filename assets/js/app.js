@@ -31,6 +31,7 @@
     nodo: 'Póngame el noticiario',
     bando: 'Redácteme un bando',
     comparativa: '¿En qué se diferencia usted de una democracia?',
+    referendo: '¿Hoy se vota algo?',
   };
   // «siempre», o el número de un vídeo concreto
   const siempreConVideo = (r) => r.tipo === 'texto' && r.video !== 'azar' && r.video !== 'nunca';
@@ -81,6 +82,65 @@
   const sacaVideo = creaBolsa(DATOS.videos);
 
   const sacaNoticiario = creaBolsa(RESPUESTAS.filter(deTipo('nodo')));
+
+  /* ---------- El referéndum del día ---------- */
+  const HOY = DATOS.hoy.fecha;
+  const VOTACION = DATOS.referendo && { tipo: 'referendo', intro: 'Vote usted en libertad. El resultado ya está.', dia: HOY, ...DATOS.referendo };
+  const papeletas = new Set(); // las de hoy que haya en pantalla: al votar cambian todas
+  let miVoto = null;
+  try {
+    const [dia, voto] = (localStorage.getItem('claudillo-voto') || '|').split('|');
+    if (dia === HOY && voto) miVoto = Number(voto);
+  } catch { /* modo privado */ }
+
+  // r puede venir de una conversación de otro día: entonces ya no se vota
+  function pintaPapeleta(destino, r) {
+    const deHoy = r.dia === HOY;
+    destino.replaceChildren(el('h2', '', deHoy ? 'Referéndum de hoy' : `Referéndum del ${r.dia}`), el('p', '', r.texto));
+    if (deHoy && miVoto === null) {
+      const caja = el('div', 'papeleta-opciones');
+      r.opciones.forEach((o, i) => {
+        const b = el('button', '', o);
+        b.onclick = () => vota(i);
+        caja.append(b);
+      });
+      return destino.append(caja);
+    }
+    destino.append(el('p', 'papeleta-oficial', `Resultado oficial: «${r.opciones[0]}», con el 114 %.`));
+    const votos = deHoy ? VOTACION.votos : r.votos;
+    const total = votos[0] + votos[1];
+    if (!total) return;
+    const real = el('div', 'papeleta-real');
+    real.append(el('span', '', `Recuento de verdad, ${total.toLocaleString('es-ES')} ${total === 1 ? 'voto' : 'votos'}`));
+    r.opciones.forEach((o, i) => {
+      const parte = Math.round((votos[i] / total) * 100);
+      const fila = el('div', 'papeleta-voto');
+      const carril = el('div', 'papeleta-carril');
+      const barra = el('i');
+      barra.style.width = `${parte}%`;
+      carril.append(barra);
+      fila.append(el('b', '', o), el('span', '', `${parte} %`), carril);
+      real.append(fila);
+    });
+    destino.append(real);
+  }
+  function vota(i) {
+    if (miVoto !== null) return;
+    miVoto = i;
+    VOTACION.votos[i]++;
+    try { localStorage.setItem('claudillo-voto', `${HOY}|${i}`); } catch { /* modo privado */ }
+    if (VOTACION.id) apunta(['voto', `${VOTACION.id}-${i}`]);
+    Sonidos.toca('sello');
+    papeletas.forEach((p) => pintaPapeleta(p, VOTACION));
+    ui.anuncio.textContent = [...papeletas].at(-1).innerText;
+    alFondo();
+  }
+  function papeleta(r, viva = true) {
+    const p = el('section', 'papeleta');
+    pintaPapeleta(p, r);
+    if (viva && r.dia === HOY) papeletas.add(p);
+    return [...Pintor.crear({ tipo: 'texto', texto: r.intro }), p];
+  }
 
   /* ---------- Palabras clave ---------- */
   // Minúsculas, sin tildes ni signos y con un espacio a cada lado, para comparar palabras enteras
@@ -135,7 +195,7 @@ Si estás en otro país, busca su teléfono de ayuda. Y si puedes, cuéntaselo h
     for (const nodo of nodos) {
       const caminante = document.createTreeWalker(nodo, NodeFilter.SHOW_TEXT);
       const textos = [];
-      const interactivo = nodo.matches('figure, button, .permiso, .luto, .censura-pie');
+      const interactivo = nodo.matches('figure, button, .permiso, .luto, .censura-pie, .papeleta');
       while (!interactivo && caminante.nextNode()) textos.push(caminante.currentNode);
       const originales = textos.map((t) => t.data);
       const filas = textos.map((t) => t.parentElement.closest('li, tr'));
@@ -208,9 +268,9 @@ Si estás en otro país, busca su teléfono de ayuda. Y si puedes, cuéntaselo h
     const esDelTema = vaDeEso(t.q);
     const tema = (x) => !dichas.has(x) && esDelTema(x);
     const haceCaso = !id && RESPUESTAS.some(tema) && Math.random() * 100 < DATOS.probTema;
-    const r = sacaRespuesta(haceCaso ? tema : BUSCA[id]);
+    const r = id === 'referendo' ? VOTACION : sacaRespuesta(haceCaso ? tema : BUSCA[id]);
     dichas.add(r);
-    apunta(['pregunta', ''], ...(r.id ? [['sale', String(r.id)]] : []), ...temasDe(t.q).map((c) => ['tema', c]));
+    apunta(['pregunta', ''], ...(r.id && r !== VOTACION ? [['sale', String(r.id)]] : []), ...temasDe(t.q).map((c) => ['tema', c]));
     const v = videoPara(r);
     const corta = t.q.length > 90 ? `${t.q.slice(0, 90)}…` : t.q;
     const listo = { r, v, idea: azar(PENSAMIENTOS).replace('{q}', () => corta) };
@@ -232,6 +292,7 @@ Si estás en otro país, busca su teléfono de ayuda. Y si puedes, cuéntaselo h
   }
 
   function dibuja({ r, v }) {
+    if (r.tipo === 'referendo') return papeleta(r);
     const nodos = Pintor.crear(r, {
       abreDocumento,
       alPermitir(hecho) { Sonidos.toca('clarin'); ui.anuncio.textContent = hecho; alFondo(); },
@@ -274,7 +335,7 @@ Si estás en otro país, busca su teléfono de ayuda. Y si puedes, cuéntaselo h
       }
       const cuerpo = el('div', 'cuerpo');
       cuerpo.append(...dibuja(t));
-      msg.append(t.idea ? reflexion(t.idea) : el('p', 'recado', 'Le han pasado esta respuesta de Claudillo'), cuerpo);
+      msg.append(t.idea ? reflexion(t.idea) : el('p', 'recado', t.r.tipo === 'referendo' ? 'Se le convoca a las urnas' : 'Le han pasado esta respuesta de Claudillo'), cuerpo);
       remata(chat, t, msg);
     }
   }
@@ -284,11 +345,17 @@ Si estás en otro país, busca su teléfono de ayuda. Y si puedes, cuéntaselo h
     // Cada cosa cuenta una vez por respuesta, aunque se pulse más
     const votado = new Set();
     const voto = (que) => {
-      if (t.r.id && !votado.has(que)) apunta([que, String(t.r.id)]);
+      if (!votado.has(que)) {
+        if (t.r.tipo === 'referendo') {
+          if (que === 'comparte') apunta(['voto_comparte', '']);
+        } else if (t.r.id) apunta([que, String(t.r.id)]);
+      }
       votado.add(que);
     };
     // Para la foto se dibuja todo de nuevo: del bando sale la hoja, y del vídeo, la carátula
+    const esVotacion = t.r.tipo === 'referendo';
     const paraFoto = () => {
+      if (esVotacion) return papeleta(t.r, false).slice(1);
       const copia = Pintor.crear(t.r);
       if (t.r.tipo === 'bando') copia.splice(1, 1, Pintor.hoja(t.r));
       if (t.v) copia.push(dibujaVideo(t.v));
@@ -319,7 +386,7 @@ Si estás en otro país, busca su teléfono de ayuda. Y si puedes, cuéntaselo h
       b.disabled = true;
       nota.textContent = 'Revelando la foto…';
       try {
-        Foto.ensena(await Foto.haz(t.q, paraFoto()), t.r.id && `${location.origin}/?r=${t.r.id}`);
+        Foto.ensena(await Foto.haz(t.q, paraFoto()), esVotacion ? `${location.origin}/?referendum` : t.r.id && `${location.origin}/?r=${t.r.id}`);
         voto('comparte');
         nota.textContent = '';
       } catch (e) {
@@ -350,7 +417,7 @@ Si estás en otro país, busca su teléfono de ayuda. Y si puedes, cuéntaselo h
       if (chat.vez) return;
       responde(chat, t, null, msg);
     });
-    if (!t.q) $('.ico-otra', barra).remove(); // llegó por enlace: no hay pregunta que repetir
+    if (!t.q || esVotacion) $('.ico-otra', barra).remove(); // por enlace no hay pregunta que repetir, y votar se vota una vez
     barra.append(nota);
     return barra;
   }
@@ -546,74 +613,6 @@ Si estás en otro país, busca su teléfono de ayuda. Y si puedes, cuéntaselo h
   papelito.lastElementChild.lastElementChild.textContent = DATOS.hoy.articulos.split('\n')[0];
   papelito.onclick = () => abreDocumento(DATOS.hoy, papelito);
 
-  /* ---------- El referéndum del día ---------- */
-  const papeleta = $('#papeleta');
-  const HOY = DATOS.hoy.fecha;
-  let miVoto = null;
-  try {
-    const [dia, voto] = (localStorage.getItem('claudillo-voto') || '|').split('|');
-    if (dia === HOY && voto) miVoto = Number(voto);
-  } catch { /* modo privado */ }
-
-  function pintaPapeleta(destino, conPie) {
-    const { texto, opciones, votos } = DATOS.referendo;
-    destino.replaceChildren(el('h2', '', 'Referéndum de hoy'), el('p', '', texto));
-    if (miVoto === null) {
-      const caja = el('div', 'papeleta-opciones');
-      opciones.forEach((o, i) => {
-        const b = el('button', '', o);
-        b.onclick = () => vota(i);
-        caja.append(b);
-      });
-      return destino.append(caja);
-    }
-    destino.append(el('p', 'papeleta-oficial', `Resultado oficial: «${opciones[0]}», con el 114 %.`));
-    const total = votos[0] + votos[1];
-    if (total) {
-      const real = el('div', 'papeleta-real');
-      real.append(el('span', '', `Recuento de verdad, ${total.toLocaleString('es-ES')} ${total === 1 ? 'voto' : 'votos'}`));
-      opciones.forEach((o, i) => {
-        const parte = Math.round((votos[i] / total) * 100);
-        const fila = el('div', 'papeleta-voto');
-        const carril = el('div', 'papeleta-carril');
-        const barra = el('i');
-        barra.style.width = `${parte}%`;
-        carril.append(barra);
-        fila.append(el('b', '', o + (i === miVoto && conPie ? ' (usted)' : '')), el('span', '', `${parte} %`), carril);
-        real.append(fila);
-      });
-      destino.append(real);
-    }
-    if (!conPie) return;
-    const pie = el('div', 'papeleta-pie');
-    const b = el('button', '', 'Compartir');
-    b.onclick = async () => {
-      b.disabled = true;
-      try {
-        const copia = el('section', 'papeleta');
-        pintaPapeleta(copia, false);
-        Foto.ensena(await Foto.haz('', [copia]), `${location.origin}/?referendum`);
-        apunta(['voto_comparte', '']);
-      } catch (e) {
-        console.error(e);
-      }
-      b.disabled = false;
-    };
-    pie.append(b);
-    destino.append(pie);
-  }
-  function vota(i) {
-    miVoto = i;
-    DATOS.referendo.votos[i]++;
-    try { localStorage.setItem('claudillo-voto', `${HOY}|${i}`); } catch { /* modo privado */ }
-    if (DATOS.referendo.id) apunta(['voto', `${DATOS.referendo.id}-${i}`]);
-    Sonidos.toca('sello');
-    pintaPapeleta(papeleta, true);
-    ui.anuncio.textContent = papeleta.innerText;
-  }
-  if (DATOS.referendo) pintaPapeleta(papeleta, true);
-  else papeleta.hidden = true;
-
   /* ---------- Sonido ---------- */
   function pintaSonido(si) {
     $('#sonido').innerHTML = icono(si ? 'voz' : 'mudo');
@@ -678,9 +677,10 @@ Si estás en otro país, busca su teléfono de ayuda. Y si puedes, cuéntaselo h
   });
 
   apunta(['visita', DATOS.abre === 'carne' ? 'carne' : DATOS.abre > 0 ? 'respuesta' : 'portada'], ...(DATOS.abre > 0 ? [['abre', String(DATOS.abre)]] : []));
-  const recado = RESPUESTAS.find((r) => r.id && r.id === DATOS.abre);
+  if (!VOTACION) $('[data-pide=referendo]').remove();
+  const recado = DATOS.abre === 'referendum' ? VOTACION : RESPUESTAS.find((r) => r.id && r.id === DATOS.abre);
   if (recado) {
-    muestra({ titulo: 'Un recado de Claudillo', turnos: [{ q: '', r: recado, v: videoPara(recado) }], vez: null });
+    muestra({ titulo: recado === VOTACION ? 'Referéndum de hoy' : 'Un recado de Claudillo', turnos: [{ q: '', r: recado, v: videoPara(recado) }], vez: null });
     ui.texto.placeholder = 'Ahora pregúntele usted lo suyo…';
     ui.rollo.scrollTop = 0;
   } else {
@@ -688,6 +688,5 @@ Si estás en otro país, busca su teléfono de ayuda. Y si puedes, cuéntaselo h
     muestra(null);
     if (vaPorCarne) ACCIONES.carne();
     if (DATOS.abre === 'hoy') papelito.click();
-    if (DATOS.abre === 'referendum') papeleta.scrollIntoView({ block: 'center' });
   }
 })();

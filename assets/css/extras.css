@@ -1,13 +1,9 @@
-/* ---------- Papeles de la portada: el bando y el referéndum ---------- */
-.papeles { display: none; }
-.en-portada .papeles { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 18px 26px; margin-top: 30px; }
-.en-portada .papeles .bando-hoy { margin-top: 0; }
-.papeleta { max-width: 100%; padding: 15px 20px 17px; border: 1px solid #D8D2BF; background: #FFFDF6; color: #1C1A16; font: 400 17px/1.35 var(--serif); }
-.papeles .papeleta { flex: 0 1 380px; transform: rotate(.6deg); }
+/* ---------- La papeleta del referéndum, dentro de la conversación ---------- */
+.papeleta { max-width: 460px; padding: 20px 24px 22px; border: 1px solid #D8D2BF; background: #FFFDF6; color: #1C1A16; font: 400 19px/1.35 var(--serif); }
 .papeleta h2 { font: 600 13.5px/1.4 var(--sans); color: #B3261E; }
 .papeleta > p { margin-top: 1px; text-wrap: balance; }
-.papeleta-opciones { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 12px; }
-.papeleta-opciones button, .papeleta-pie button { min-height: 36px; padding: 6px 16px; border: 1px solid #1C1A16; border-radius: 9px; font: 500 14.5px/1.3 var(--sans); }
+.papeleta-opciones { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 16px; }
+.papeleta-opciones button { min-height: 36px; padding: 6px 16px; border: 1px solid #1C1A16; border-radius: 9px; font: 500 14.5px/1.3 var(--sans); }
 .papeleta-opciones button:hover { background: #1C1A16; color: #FFFDF6; }
 .papeleta-oficial { margin-top: 12px !important; font-weight: 650; }
 .papeleta-real { margin-top: 12px; padding-top: 11px; border-top: 1px solid #D8D2BF; font: 400 14px/1.4 var(--sans); }
@@ -16,8 +12,7 @@
 .papeleta-voto b { font-weight: 500; }
 .papeleta-carril { grid-column: 1 / -1; height: 8px; background: #EDE7D3; }
 .papeleta-carril i { display: block; height: 8px; background: #B8452A; border-radius: 0 4px 4px 0; }
-.papeleta-pie { margin-top: 14px; }
-.foto .papeleta { padding: 24px 26px 28px; font-size: 22px; }
+.foto .papeleta { max-width: none; padding: 24px 26px 28px; font-size: 22px; }
 .foto .papeleta h2 { font-size: 15px; }
 .foto .papeleta-real { font-size: 16px; }
 
@@ -43,8 +38,3 @@ body.sin-color > :not(.secreto) { filter: grayscale(1) contrast(1.05); }
 @keyframes zeta { 0% { opacity: 0; transform: none; } 25% { opacity: 1; } 100% { opacity: 0; transform: translate(90px, -190px); } }
 .riada i { position: absolute; inset: 0; background: #3E86A8; opacity: .72; border-top: 7px solid #8CC3D6; animation: riada 7s ease-in-out forwards; }
 @keyframes riada { 0% { transform: translateY(101%); } 42% { transform: translateY(48%); } 50% { transform: translateY(51%); } 58% { transform: translateY(48%); } 64% { transform: translateY(50%); } 100% { transform: translateY(101%); } }
-
-@media (max-width: 800px) {
-  .en-portada .papeles { flex-direction: column; }
-  .papeles .papeleta { flex: none; width: 100%; }
-}
