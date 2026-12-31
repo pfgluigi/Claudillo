@@ -12,6 +12,7 @@ header('X-Content-Type-Options: nosniff');
 <title>Claudillo</title>
 <meta name="description" content="La única inteligencia artificial que ya sabe lo que usted debería haber preguntado. Parodia.">
 <link rel="stylesheet" href="<?= recurso('assets/css/claudillo.css') ?>">
+<link rel="stylesheet" href="<?= recurso('assets/css/escenas.css') ?>">
 </head>
 <body class="en-portada">
 
@@ -98,6 +99,7 @@ header('X-Content-Type-Options: nosniff');
 
 <script type="application/json" id="datos"><?= a_json($datos, JSON_HEX_TAG | JSON_HEX_AMP) ?></script>
 <script src="<?= recurso('assets/js/mascota.js') ?>"></script>
+<script src="<?= recurso('assets/js/escenas.js') ?>"></script>
 <script src="<?= recurso('assets/js/nodo.js') ?>"></script>
 <script src="<?= recurso('assets/js/pintor.js') ?>"></script>
 <script src="<?= recurso('assets/js/app.js') ?>"></script>

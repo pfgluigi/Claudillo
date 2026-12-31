@@ -24,9 +24,9 @@ defined('CLAUDILLO') || exit;
       <label><?= e($etiqueta) ?>
         <?php if ($forma === 'linea'): ?>
           <input name="<?= $campo ?>" value="<?= e($valor) ?>" required>
-        <?php elseif ($forma === 'video'): ?>
+        <?php elseif (isset(OPCIONES[$forma])): ?>
           <select name="<?= $campo ?>">
-            <?php foreach (VIDEO_OPCIONES as $clave => $texto): ?><option value="<?= $clave ?>" <?= $clave === $valor ? 'selected' : '' ?>><?= e($texto) ?></option><?php endforeach ?>
+            <?php foreach (OPCIONES[$forma] as $clave => $texto): ?><option value="<?= $clave ?>" <?= $clave === $valor ? 'selected' : '' ?>><?= e($texto) ?></option><?php endforeach ?>
           </select>
         <?php else: ?>
           <textarea name="<?= $campo ?>" rows="<?= $forma === 'largo' ? 12 : 6 ?>" required><?= "\n" . e($valor) ?></textarea>

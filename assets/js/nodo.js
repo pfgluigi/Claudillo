@@ -2,24 +2,12 @@
 const Nodo = (() => {
   const DURACION = 4200; // ms por subtítulo
 
-  const escena = () => `
-    <svg class="nodo-escena" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <rect width="320" height="180" fill="#b9b9b9"/>
-      <circle cx="262" cy="36" r="15" fill="#e6e6e6"/>
-      <path d="M0 92 50 48 92 84 142 34 206 90 250 60 320 96V180H0z" fill="#8d8d8d"/>
-      <path d="M0 74h128l14 80H0z" fill="#d8d8d8"/>
-      <path d="M0 74h128l2 9H0z" fill="#f1f1f1"/>
-      <g fill="#9b9b9b"><path d="M18 92h13v24H18zM52 92h13v24H52zM86 92h13v24H86z"/></g>
-      <rect y="150" width="320" height="30" fill="#5a5a5a"/>
-      <g class="nodo-publico" fill="#2c2c2c">
-        ${[214, 236, 258, 280, 302].map((x, i) => `
-          <g style="animation-delay:${i * -0.13}s"><circle cx="${x}" cy="126" r="7"/><path d="M${x - 9} 154v-12a9 9 0 0 1 18 0v12z"/></g>`).join('')}
-      </g>
-      <g stroke="#3a3a3a" stroke-width="3"><path d="M134 116v38M202 116v38"/></g>
-      <path class="cinta cinta-i" d="M134 124h34v6h-34z" fill="#f5f5f5"/>
-      <path class="cinta cinta-d" d="M168 124h34v6h-34z" fill="#f5f5f5"/>
-    </svg>
-    <div class="nodo-heroe">${Mascota.dibujar('saluda')}</div>`;
+  // Los noticiarios de antes de que hubiera varias escenas no dicen cuál quieren
+  const escenaDe = (r) => {
+    if (Escenas.existe(r.escena)) return r.escena;
+    if (/pesca/i.test(r.titulo)) return 'pesca';
+    return /manifestaci|discurso/i.test(r.titulo) ? 'balcon' : 'pantano';
+  };
 
   // Fanfarria propia, para no depender de música con derechos
   function fanfarria() {
@@ -78,7 +66,16 @@ const Nodo = (() => {
       return caja;
     },
 
-    /** Animación con los subtítulos de la respuesta. */
+    /** Escena suelta, a color y sin sonido, que se mueve sola. */
+    animacion(r) {
+      const caja = document.createElement('figure');
+      caja.className = 'animacion';
+      caja.innerHTML = `<div class="animacion-marco">${Escenas.dibujar(Escenas.existe(r.escena) ? r.escena : 'pantano')}</div><figcaption></figcaption>`;
+      caja.querySelector('figcaption').textContent = r.pie;
+      return caja;
+    },
+
+    /** Noticiario en blanco y negro, con los subtítulos de la respuesta. */
     crear(r) {
       const subtitulos = r.subtitulos.split('\n').filter((s) => s.trim());
       const caja = document.createElement('figure');
@@ -86,7 +83,7 @@ const Nodo = (() => {
       caja.innerHTML = `
         <div class="nodo-pantalla">
           ${CARTA}
-          ${escena()}
+          <div class="nodo-escena"></div>
           <div class="nodo-rayas"></div>
           <p class="nodo-sub"></p>
           <button class="nodo-play" aria-label="Reproducir el noticiario">${PLAY}</button>
@@ -102,7 +99,8 @@ const Nodo = (() => {
         clearInterval(reloj);
         audio?.close();
         audio = null;
-        caja.classList.remove('en-marcha', 'corta');
+        caja.classList.remove('en-marcha');
+        caja.querySelector('.nodo-escena').replaceChildren();
         sub.textContent = '';
       };
       caja.querySelector('.nodo-play').onclick = () => {
@@ -110,10 +108,11 @@ const Nodo = (() => {
         const pasa = () => {
           if (i >= subtitulos.length) return parar();
           sub.textContent = subtitulos[i];
-          caja.classList.toggle('corta', i === subtitulos.length - 1);
           i++;
         };
         audio = fanfarria();
+        // Se dibuja al empezar, para que la animación arranque desde el principio
+        caja.querySelector('.nodo-escena').innerHTML = Escenas.dibujar(escenaDe(r));
         caja.classList.add('en-marcha');
         pasa();
         reloj = setInterval(pasa, DURACION);

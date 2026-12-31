@@ -75,6 +75,7 @@ const Pintor = (() => {
   const TIPOS = {
     texto: (r) => desdeTexto(r.texto),
     nodo: (r) => [parrafo(r.intro), Nodo.crear(r)],
+    animacion: (r) => [parrafo(r.intro), Nodo.animacion(r)],
     bando(r, { abreDocumento }) {
       const boton = el('button', 'adjunto');
       boton.type = 'button';

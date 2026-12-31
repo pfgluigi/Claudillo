@@ -29,7 +29,7 @@ Para añadir más, crea otro archivo (`002-….json`); cambiar uno que ya entró
 - `admin/index.php` y `app/vistas/`: el panel.
 - `app/tipos.php`: los tipos de respuesta y sus campos.
 - `app/videos.php`: qué enlaces de vídeo se aceptan.
-- `assets/js/app.js`: el motor del chat. `pintor.js` dibuja las respuestas, `nodo.js` el noticiario y `mascota.js` la mascota.
+- `assets/js/app.js`: el motor del chat. `pintor.js` dibuja las respuestas, `nodo.js` los vídeos y el noticiario, `escenas.js` las animaciones y `mascota.js` la mascota.
 - `assets/fonts/`: Source Serif 4 e Instrument Sans, con licencia OFL.
 
 Para probar en local: `php -S localhost:8000`

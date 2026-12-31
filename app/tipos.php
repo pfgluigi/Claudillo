@@ -2,7 +2,7 @@
 defined('CLAUDILLO') || exit;
 
 /* Tipos de respuesta y sus campos. Cada campo: [etiqueta, forma, ayuda]
-   formas: linea | texto (varias líneas) | largo | video (selector) */
+   formas: linea | texto (varias líneas) | largo | video y escena (selectores de OPCIONES) */
 const TIPOS = [
     'texto' => ['Texto', 'Una contestación normal, con o sin vídeo.', [
         'texto' => ['Respuesta', 'largo', ''],
@@ -29,17 +29,34 @@ const TIPOS = [
         'titulo' => ['Título', 'linea', ''],
         'texto' => ['Explicación', 'texto', ''],
     ]],
-    'nodo' => ['Noticiario animado', 'El dibujo animado del pantano, con tus subtítulos.', [
+    'animacion' => ['Animación', 'Un dibujo a color que se mueve solo en el chat.', [
+        'intro' => ['Lo que dice antes', 'linea', ''],
+        'escena' => ['Escena', 'escena', ''],
+        'pie' => ['Pie', 'linea', 'Sale en pequeño debajo del dibujo.'],
+    ]],
+    'nodo' => ['Noticiario animado', 'Un dibujo en blanco y negro, con sonido y tus subtítulos.', [
+        'escena' => ['Escena', 'escena', ''],
         'intro' => ['Lo que dice antes', 'linea', ''],
         'titulo' => ['Título', 'linea', ''],
-        'subtitulos' => ['Subtítulos', 'texto', 'Uno por línea. La cinta se corta en el último.'],
+        'subtitulos' => ['Subtítulos', 'texto', 'Uno por línea. Cada uno dura unos cuatro segundos.'],
     ]],
 ];
 
-const VIDEO_OPCIONES = [
-    'azar' => 'A veces, según la frecuencia de la sección Vídeos',
-    'siempre' => 'Siempre',
-    'nunca' => 'Nunca',
+/* Las opciones de cada selector. La primera es la que sale por defecto. */
+const OPCIONES = [
+    'video' => [
+        'azar' => 'A veces, según la frecuencia de la sección Vídeos',
+        'siempre' => 'Siempre',
+        'nunca' => 'Nunca',
+    ],
+    'escena' => [
+        'pantano' => 'Inaugura un pantano sin agua',
+        'rojo' => 'Detiene a un rojo (un tomate)',
+        'pesca' => 'Pesca con ayuda de un buzo',
+        'desfile' => 'Desfila con las gallinas',
+        'balcon' => 'Da un discurso a un público de cartón',
+        'medallas' => 'Se pone medallas hasta caerse',
+    ],
 ];
 
 /** Recoge los campos de un tipo desde un formulario. Devuelve [contenido, error]. */
@@ -48,8 +65,8 @@ function lee_contenido(string $tipo, array $form): array
     $contenido = [];
     foreach (TIPOS[$tipo][2] as $campo => [$etiqueta, $forma]) {
         $valor = is_string($form[$campo] ?? null) ? trim(str_replace("\r\n", "\n", $form[$campo])) : '';
-        if ($forma === 'video') {
-            $valor = isset(VIDEO_OPCIONES[$valor]) ? $valor : 'azar';
+        if (isset(OPCIONES[$forma])) {
+            $valor = isset(OPCIONES[$forma][$valor]) ? $valor : array_key_first(OPCIONES[$forma]);
         } elseif ($valor === '') {
             $error ??= "Falta rellenar «{$etiqueta}».";
         }

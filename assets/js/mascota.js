@@ -137,6 +137,8 @@ const Mascota = (() => {
     '.......GG.GG......',
   ];
 
+  const TRICORNIO = '<path d="M2 0h9v-2h-1v-2h-7v2h-1z" fill="#231B17"/>';
+
   // Une los píxeles seguidos del mismo color en un solo rectángulo
   const pixeles = (filas) => filas.map((fila, y) => {
     let out = '';
@@ -160,6 +162,7 @@ const Mascota = (() => {
         .map(([nombre, filas]) => `<g class="m-${nombre}">${pixeles(filas)}</g>`).join('');
       return svg('0 0 22 18', capas, `mascota ${pose}`);
     },
-    gallina: () => svg('0 0 18 14', pixeles(GALLINA), 'gallina'),
+    /** Con tricornio, si está de guardia. */
+    gallina: (guardia = false) => svg('0 0 18 14', pixeles(GALLINA) + (guardia ? TRICORNIO : ''), 'gallina'),
   };
 })();

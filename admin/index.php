@@ -2,7 +2,6 @@
 declare(strict_types=1);
 require __DIR__ . '/../app/nucleo.php';
 require __DIR__ . '/../app/tipos.php';
-require __DIR__ . '/../app/videos.php';
 
 const INTENTOS_MAX = 8;      // fallos por IP…
 const INTENTOS_MINUTOS = 15; // …en este tiempo
@@ -181,18 +180,11 @@ switch ($accion) {
 
     case 'video_guardar':
         $v = ['id' => $id, 'titulo' => trim(campo('titulo')), 'url' => trim(campo('url'))];
-        $datos = interpreta_video($v['url']);
         if ($v['titulo'] === '' || mb_strlen($v['titulo']) > 200) {
             $fallo = 'Ponle un título de hasta 200 letras. Es lo que se lee en la carátula.';
-        } elseif (!$datos) {
+        } elseif (!guarda_video($id, $v['titulo'], $v['url'])) {
             $fallo = 'No reconozco ese enlace. Si la web tiene un botón de «insertar» o «embeber», pega aquí ese código.';
         } else {
-            $valores = [$v['titulo'], $v['url'], $datos['embed'], (int) $datos['directo'], (int) $datos['vertical']];
-            if ($id) {
-                consulta('UPDATE videos SET titulo = ?, url = ?, embed = ?, directo = ?, vertical = ? WHERE id = ?', [...$valores, $id]);
-            } else {
-                consulta('INSERT INTO videos (titulo, url, embed, directo, vertical) VALUES (?, ?, ?, ?, ?)', $valores);
-            }
             vuelve('?p=videos', 'Vídeo guardado. Pruébalo abajo antes de darlo por bueno.');
         }
         vista('videos', ['titulo' => 'Vídeos', 'v' => $v, 'fallo' => $fallo]);

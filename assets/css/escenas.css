@@ -1,0 +1,78 @@
+/* Movimiento de las escenas de escenas.js. Cada una dura un ciclo y se repite. */
+.escena { position: absolute; inset: 0; width: 100%; height: 100%; }
+.nodo .escena { filter: grayscale(1) contrast(1.12); }
+
+/* Animación suelta en el chat, a color */
+.animacion-marco { position: relative; aspect-ratio: 16/9; border-radius: 12px; overflow: hidden; background: var(--burbuja); }
+.animacion figcaption { margin-top: 8px; font: 13.5px/1.4 var(--sans); color: var(--tenue); }
+
+/* Pantano */
+.e-publico { animation: e-bote .42s ease-in-out infinite alternate; }
+.e-cinta-i, .e-cinta-d { transform-box: fill-box; }
+.e-cinta-i { transform-origin: 0 0; animation: e-cinta-i 8s infinite; }
+.e-cinta-d { transform-origin: 100% 0; animation: e-cinta-d 8s infinite; }
+.e-compuerta { animation: e-compuerta 8s infinite; }
+.e-gota { opacity: 0; animation: e-gota 8s infinite; }
+@keyframes e-bote { to { transform: translateY(-5px); } }
+@keyframes e-cinta-i { 0%, 28% { transform: none; } 36%, 96% { transform: rotate(84deg); } 100% { transform: none; } }
+@keyframes e-cinta-d { 0%, 28% { transform: none; } 36%, 96% { transform: rotate(-84deg); } 100% { transform: none; } }
+@keyframes e-compuerta { 0%, 42% { transform: none; } 52%, 92% { transform: translateY(-20px); } 100% { transform: none; } }
+@keyframes e-gota { 0%, 60% { opacity: 0; transform: none; } 62% { opacity: 1; transform: none; } 70% { opacity: 1; transform: none; animation-timing-function: ease-in; } 76% { opacity: 1; transform: translateY(38px); } 77%, 100% { opacity: 0; transform: translateY(38px); } }
+
+/* Detención del rojo */
+.e-tiembla { animation: e-tiembla .16s steps(2) infinite; }
+.e-inspector { animation: e-inspector 9s linear infinite; }
+.e-lupa { animation: e-lupa 9s infinite; }
+.e-aviso { opacity: 0; animation: e-aviso 9s steps(1) infinite; }
+.e-jaula { animation: e-jaula 9s infinite; }
+.e-detenido { animation: e-detenido 9s linear infinite; }
+@keyframes e-tiembla { 50% { transform: translateX(1.5px); } }
+@keyframes e-inspector { 0% { transform: translateX(-130px); } 16%, 46% { transform: none; } 50% { transform: none; } 84%, 100% { transform: translateX(330px); } }
+@keyframes e-lupa { 0%, 18% { transform: none; } 23% { transform: translate(10px, -4px); } 28% { transform: translate(-2px, 6px); } 33%, 44% { transform: translate(12px, 0); } 50%, 100% { transform: none; } }
+@keyframes e-aviso { 0% { opacity: 0; } 33% { opacity: 1; } 47% { opacity: 0; } }
+@keyframes e-jaula { 0%, 37% { transform: translateY(-170px); animation-timing-function: ease-in; } 42%, 100% { transform: none; } }
+@keyframes e-detenido { 0% { transform: translateY(80px); } 6%, 50% { transform: none; } 70%, 88% { transform: translateX(196px); } 88.1%, 100% { transform: translateY(80px); } }
+
+/* Pesca */
+.e-barco { animation: e-barco 3s ease-in-out infinite alternate; }
+.e-buzo { animation: e-buzo 9s ease-in-out infinite; }
+.e-pez { animation: e-pez 9s ease-in-out infinite; }
+.e-burbuja { animation: e-burbuja 1.2s linear infinite; }
+@keyframes e-barco { to { transform: translateY(3px); } }
+@keyframes e-buzo { 0% { transform: translateX(-120px); } 28%, 40% { transform: none; } 62%, 100% { transform: translateX(-120px); } }
+@keyframes e-pez { 0% { transform: translateX(-120px); } 28%, 40% { transform: none; } 41% { transform: translateY(-4px); } 60% { transform: translateY(-76px); } 63%, 66%, 69% { transform: translateY(-76px) rotate(0); } 64.5%, 67.5% { transform: translateY(-76px) translateX(2px); } 94% { transform: translateY(-76px); opacity: 1; } 97%, 100% { transform: translateY(-76px); opacity: 0; } }
+@keyframes e-burbuja { to { transform: translateY(-26px); opacity: 0; } }
+
+/* Desfile */
+.e-calle { animation: e-calle 9s linear infinite; }
+.e-paso { animation: e-paso .44s steps(1) infinite; }
+@keyframes e-calle { to { transform: translateX(-320px); } }
+@keyframes e-paso { 50% { transform: translateY(-4px); } }
+
+/* Balcón */
+.e-carton { animation: e-carton 8s infinite; }
+.e-viento { animation: e-viento 8s linear infinite; }
+@keyframes e-carton { 0%, 8%, 16%, 24%, 32%, 40% { transform: none; } 4%, 12%, 20%, 28%, 36% { transform: translateY(-4px); } 50% { transform: none; animation-timing-function: ease-in; } 57% { transform: rotate(84deg); } 59% { transform: rotate(76deg); } 61%, 90% { transform: rotate(84deg); } 97%, 100% { transform: none; } }
+@keyframes e-viento { 0%, 44% { transform: none; } 62%, 100% { transform: translateX(440px); } }
+
+/* Medallas */
+.e-medalla { animation: 9s infinite; }
+.e-m0 { animation-name: e-m0; } .e-m1 { animation-name: e-m1; } .e-m2 { animation-name: e-m2; }
+.e-m3 { animation-name: e-m3; } .e-m4 { animation-name: e-m4; } .e-m5 { animation-name: e-m5; }
+.e-m6 { animation-name: e-m6; } .e-m7 { animation-name: e-m7; } .e-m8 { animation-name: e-m8; }
+.e-vencido { transform-origin: 196px 150px; animation: e-vencido 9s infinite; }
+.e-golpe { opacity: 0; animation: e-golpe 9s steps(1) infinite; }
+@keyframes e-m0 { 0%, 3% { transform: translateY(-150px); } 7%, 100% { transform: none; } }
+@keyframes e-m1 { 0%, 11% { transform: translateY(-150px); } 15%, 100% { transform: none; } }
+@keyframes e-m2 { 0%, 18% { transform: translateY(-150px); } 22%, 100% { transform: none; } }
+@keyframes e-m3 { 0%, 24% { transform: translateY(-150px); } 28%, 100% { transform: none; } }
+@keyframes e-m4 { 0%, 30% { transform: translateY(-150px); } 34%, 100% { transform: none; } }
+@keyframes e-m5 { 0%, 35% { transform: translateY(-150px); } 39%, 100% { transform: none; } }
+@keyframes e-m6 { 0%, 40% { transform: translateY(-150px); } 44%, 100% { transform: none; } }
+@keyframes e-m7 { 0%, 44% { transform: translateY(-150px); } 48%, 100% { transform: none; } }
+@keyframes e-m8 { 0%, 48% { transform: translateY(-150px); } 52%, 100% { transform: none; } }
+@keyframes e-vencido { 0%, 54% { transform: none; } 57% { transform: rotate(5deg); } 60% { transform: rotate(-4deg); } 64% { transform: rotate(8deg); animation-timing-function: ease-in; } 70% { transform: rotate(88deg); } 72% { transform: rotate(82deg); } 74%, 95% { transform: rotate(88deg); } 100% { transform: none; } }
+@keyframes e-golpe { 0% { opacity: 0; } 70% { opacity: 1; } 78% { opacity: 0; } }
+
+/* El tricornio y la borla se salen un poco de su dibujo */
+.gallina, .escena .mascota { overflow: visible; }

@@ -124,6 +124,9 @@ function importa_tandas(array $ajustes): void
                 foreach ($tanda['respuestas'] as $r) {
                     consulta('INSERT INTO respuestas (tipo, contenido) VALUES (?, ?)', [$r['tipo'], a_json($r['contenido'])]);
                 }
+                foreach ($tanda['videos'] ?? [] as $v) {
+                    guarda_video(0, $v['titulo'], $v['url']) || throw new RuntimeException("Enlace no reconocido: {$v['url']}");
+                }
             }
             bd()->commit();
         } catch (Throwable $e) {
@@ -143,6 +146,22 @@ function ajustes(): array
 function guarda_ajuste(string $clave, string $valor): void
 {
     consulta('REPLACE INTO ajustes (clave, valor) VALUES (?, ?)', [$clave, $valor]);
+}
+
+/** Añade un vídeo, o lo cambia si se da su id. Devuelve false si no se reconoce el enlace. */
+function guarda_video(int $id, string $titulo, string $url): bool
+{
+    require_once __DIR__ . '/videos.php';
+    if (!$datos = interpreta_video($url)) {
+        return false;
+    }
+    $valores = [$titulo, $url, $datos['embed'], (int) $datos['directo'], (int) $datos['vertical']];
+    if ($id) {
+        consulta('UPDATE videos SET titulo = ?, url = ?, embed = ?, directo = ?, vertical = ? WHERE id = ?', [...$valores, $id]);
+    } else {
+        consulta('INSERT INTO videos (titulo, url, embed, directo, vertical) VALUES (?, ?, ?, ?, ?)', $valores);
+    }
+    return true;
 }
 
 function lineas(string $texto): array

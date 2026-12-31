@@ -11,6 +11,7 @@ $seccion = $nombre === 'respuesta' ? 'respuestas' : $nombre;
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title><?= e($titulo) ?> · Claudillo</title>
 <link rel="stylesheet" href="<?= recurso('assets/css/claudillo.css') ?>">
+<link rel="stylesheet" href="<?= recurso('assets/css/escenas.css') ?>">
 <link rel="stylesheet" href="<?= recurso('assets/css/admin.css') ?>">
 </head>
 <body class="admin <?= $dentro ? '' : 'puerta' ?>">
@@ -35,6 +36,7 @@ $seccion = $nombre === 'respuesta' ? 'respuestas' : $nombre;
 <?php require __DIR__ . "/$nombre.php" ?>
 </main>
 <script src="<?= recurso('assets/js/mascota.js') ?>"></script>
+<script src="<?= recurso('assets/js/escenas.js') ?>"></script>
 <script src="<?= recurso('assets/js/nodo.js') ?>"></script>
 <script src="<?= recurso('assets/js/pintor.js') ?>"></script>
 <script src="<?= recurso('assets/js/admin.js') ?>"></script>

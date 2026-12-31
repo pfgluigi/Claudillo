@@ -17,8 +17,7 @@
   const PENSANDO = DATOS.pensando.length ? DATOS.pensando : ['Pensando'];
   const PENSAMIENTOS = DATOS.pensamientos.length ? DATOS.pensamientos : ['El usuario pregunta: «{q}». Da igual.'];
   const HAY_VIDEOS = DATOS.videos.length > 0;
-  // Una respuesta que siempre lleva vídeo no tiene gracia si no hay ninguno
-  const RESPUESTAS = DATOS.respuestas.filter((r) => r.video !== 'siempre' || HAY_VIDEOS);
+  const RESPUESTAS = DATOS.respuestas;
   if (!RESPUESTAS.length) RESPUESTAS.push({ tipo: 'texto', texto: 'Hoy no recibo.', video: 'nunca' });
   const MODELOS = [
     ['Opus Dei 4.7', 'Para rezos complejos'],
@@ -37,7 +36,7 @@
     bando: deTipo('bando'),
     censura: deTipo('censura'),
     error: deTipo('error'),
-    nodo: HAY_VIDEOS ? (r) => r.video === 'siempre' : deTipo('nodo'),
+    nodo: (r) => r.tipo === 'nodo' || r.video === 'siempre',
     comparativa: (r) => r.tipo === 'texto' && /^\|/m.test(r.texto),
   };
   // Asuntos de ejemplo de la barra lateral: al pulsarlos se envían como primera pregunta
@@ -77,8 +76,15 @@
   const sacaRespuesta = creaBolsa(RESPUESTAS);
   const sacaVideo = creaBolsa(DATOS.videos);
 
-  const llevaVideo = (r) => HAY_VIDEOS && r.tipo === 'texto' && r.video !== 'nunca'
-    && (r.video === 'siempre' || Math.random() * 100 < DATOS.probVideo);
+  const sacaNoticiario = creaBolsa(RESPUESTAS.filter(deTipo('nodo')));
+
+  // El vídeo que acompaña a un texto. Sin vídeos en la lista, hace sus veces un noticiario animado
+  function videoPara(r) {
+    if (r.tipo !== 'texto' || r.video === 'nunca') return [];
+    if (r.video !== 'siempre' && (!HAY_VIDEOS || Math.random() * 100 >= DATOS.probVideo)) return [];
+    if (HAY_VIDEOS) return [Nodo.video(sacaVideo())];
+    return RESPUESTAS.some(deTipo('nodo')) ? [Nodo.crear(sacaNoticiario())] : [];
+  }
 
   /* ---------- Escritura palabra a palabra ---------- */
   async function escribe(destino, nodos, vigente) {
@@ -163,7 +169,7 @@
       abreDocumento,
       alPermitir(hecho) { ui.anuncio.textContent = hecho; alFondo(); },
     });
-    if (llevaVideo(r)) nodos.push(Nodo.video(sacaVideo()));
+    nodos.push(...videoPara(r));
     await escribe(cuerpo, nodos, vigente);
     if (!vigente()) return interrumpe(msg);
 
