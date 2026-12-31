@@ -109,9 +109,10 @@ button > svg:not(.mascota), .nuevo-mas svg { width: 20px; height: 20px; fill: no
 .pregunta:first-child { margin-top: 0; }
 .cuerpo { font: 400 17.5px/1.62 var(--serif); }
 .cuerpo > * + * { margin-top: 15px; }
+.cuerpo p { white-space: pre-line; }
 .cuerpo strong { font-weight: 650; }
 .cuerpo ol, .cuerpo ul { margin-bottom: 0; padding-left: 26px; }
-.cuerpo ul { list-style: none; padding-left: 4px; }
+.cuerpo ul { padding-left: 22px; }
 .cuerpo li + li { margin-top: 6px; }
 .cuerpo li::marker { color: var(--tenue); }
 .cuerpo pre { position: relative; margin-bottom: 0; background: var(--caja); border: 1px solid var(--raya); border-radius: 12px; padding: 38px 18px 16px; overflow-x: auto; font: 13.5px/1.6 var(--mono); }
@@ -212,6 +213,10 @@ button > svg:not(.mascota), .nuevo-mas svg { width: 20px; height: 20px; fill: no
 .corta .cinta-d { transform: rotate(-82deg); }
 .nodo figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; margin-top: 8px; font: 13.5px/1.4 var(--sans); }
 .nodo-tiempo { color: var(--tenue); }
+/* Vídeos reales */
+.video.vertical .nodo-pantalla { aspect-ratio: 9/16; max-width: 320px; }
+.video.vertical .nodo-carta { padding-top: 24%; }
+.nodo-pantalla iframe, .nodo-pantalla video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #111; }
 @keyframes rayas { 0% { transform: none; } 25% { transform: translateX(9%); opacity: .12; } 50% { transform: translateX(-14%); } 75% { transform: translateX(21%); opacity: .4; } }
 @keyframes tembleque { 50% { translate: 0 1px; } }
 @keyframes bota { to { transform: translateY(-5px); } }

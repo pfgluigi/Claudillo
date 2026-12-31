@@ -1,0 +1,160 @@
+<?php
+declare(strict_types=1);
+
+const CLAUDILLO = true;
+const RAIZ = __DIR__ . '/..';
+
+/** Datos de config.php, o null si no existe o está mal escrito. */
+function config(): ?array
+{
+    static $config = false;
+    if ($config === false) {
+        $config = null;
+        if (is_file(RAIZ . '/config.php')) {
+            try {
+                $leido = require RAIZ . '/config.php';
+                $config = is_array($leido) ? $leido : null;
+            } catch (Throwable $e) {
+                error_log('Claudillo: config.php no se puede leer: ' . $e->getMessage());
+            }
+        }
+    }
+    return $config;
+}
+
+/** Conexión a la base de datos. Lanza PDOException si no se puede conectar. */
+function bd(): PDO
+{
+    static $pdo = null;
+    if ($pdo === null) {
+        $c = config() ?? throw new PDOException('Falta config.php');
+        $pdo = new PDO(
+            sprintf('mysql:host=%s;dbname=%s;charset=utf8mb4', $c['bd_servidor'] ?? 'localhost', $c['bd_nombre'] ?? ''),
+            $c['bd_usuario'] ?? '',
+            $c['bd_clave'] ?? '',
+            [
+                PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+                PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+                PDO::ATTR_EMULATE_PREPARES => false,
+                PDO::ATTR_TIMEOUT => 3,
+            ],
+        );
+    }
+    return $pdo;
+}
+
+function consulta(string $sql, array $valores = []): PDOStatement
+{
+    $q = bd()->prepare($sql);
+    $q->execute($valores);
+    return $q;
+}
+
+function crea_tablas(): void
+{
+    $fin = ' ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci';
+    bd()->exec('CREATE TABLE IF NOT EXISTS respuestas (
+        id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+        tipo VARCHAR(20) NOT NULL,
+        contenido MEDIUMTEXT NOT NULL,
+        activa TINYINT NOT NULL DEFAULT 1,
+        creada TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP)' . $fin);
+    bd()->exec('CREATE TABLE IF NOT EXISTS videos (
+        id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+        titulo VARCHAR(200) NOT NULL,
+        url TEXT NOT NULL,
+        embed TEXT NOT NULL,
+        directo TINYINT NOT NULL DEFAULT 0,
+        vertical TINYINT NOT NULL DEFAULT 0,
+        activo TINYINT NOT NULL DEFAULT 1,
+        creado TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP)' . $fin);
+    bd()->exec('CREATE TABLE IF NOT EXISTS ajustes (
+        clave VARCHAR(40) PRIMARY KEY,
+        valor MEDIUMTEXT NOT NULL)' . $fin);
+    bd()->exec('CREATE TABLE IF NOT EXISTS usuarios (
+        id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+        usuario VARCHAR(60) NOT NULL UNIQUE,
+        clave VARCHAR(255) NOT NULL)' . $fin);
+    bd()->exec('CREATE TABLE IF NOT EXISTS intentos (
+        id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+        ip VARCHAR(45) NOT NULL,
+        momento TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        KEY por_ip (ip, momento))' . $fin);
+}
+
+function semilla(): array
+{
+    return json_decode((string) file_get_contents(RAIZ . '/datos/semilla.json'), true, 32, JSON_THROW_ON_ERROR);
+}
+
+/** Mete las respuestas y frases de fábrica si la base de datos está vacía. */
+function siembra(): void
+{
+    $semilla = semilla();
+    foreach ($semilla['ajustes'] as $clave => $valor) {
+        consulta('INSERT IGNORE INTO ajustes (clave, valor) VALUES (?, ?)', [$clave, $valor]);
+    }
+    if (!consulta('SELECT COUNT(*) FROM respuestas')->fetchColumn()) {
+        foreach ($semilla['respuestas'] as $r) {
+            consulta('INSERT INTO respuestas (tipo, contenido) VALUES (?, ?)', [$r['tipo'], a_json($r['contenido'])]);
+        }
+    }
+}
+
+function ajustes(): array
+{
+    return consulta('SELECT clave, valor FROM ajustes')->fetchAll(PDO::FETCH_KEY_PAIR) + semilla()['ajustes'];
+}
+
+function guarda_ajuste(string $clave, string $valor): void
+{
+    consulta('REPLACE INTO ajustes (clave, valor) VALUES (?, ?)', [$clave, $valor]);
+}
+
+function lineas(string $texto): array
+{
+    return array_values(array_filter(array_map('trim', explode("\n", $texto)), 'strlen'));
+}
+
+function a_json(mixed $dato, int $opciones = 0): string
+{
+    return json_encode($dato, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR | $opciones);
+}
+
+/** Lo que necesita la web pública. Si la base de datos no responde, sale lo de fábrica. */
+function datos_publicos(): array
+{
+    $videos = [];
+    try {
+        $ajustes = ajustes();
+        $filas = consulta('SELECT tipo, contenido FROM respuestas WHERE activa = 1')->fetchAll();
+        $respuestas = array_map(fn ($f) => ['tipo' => $f['tipo'], 'contenido' => json_decode($f['contenido'], true)], $filas);
+        foreach (consulta('SELECT titulo, embed, directo, vertical FROM videos WHERE activo = 1') as $v) {
+            $videos[] = ['titulo' => $v['titulo'], 'embed' => $v['embed'], 'directo' => (bool) $v['directo'], 'vertical' => (bool) $v['vertical']];
+        }
+    } catch (PDOException $e) {
+        if (config() !== null) {
+            error_log('Claudillo: sin base de datos: ' . $e->getMessage());
+        }
+        ['ajustes' => $ajustes, 'respuestas' => $respuestas] = semilla();
+    }
+    return [
+        'respuestas' => array_map(fn ($r) => ['tipo' => $r['tipo']] + $r['contenido'], $respuestas),
+        'videos' => $videos,
+        'pensando' => lineas($ajustes['pensando']),
+        'pensamientos' => lineas($ajustes['pensamientos']),
+        'saludos' => lineas($ajustes['saludos']),
+        'probVideo' => (int) $ajustes['prob_video'],
+    ];
+}
+
+function e(?string $texto): string
+{
+    return htmlspecialchars((string) $texto, ENT_QUOTES);
+}
+
+/** Ruta con la fecha del archivo, para que el navegador no use una versión vieja tras desplegar. */
+function recurso(string $ruta): string
+{
+    return '/' . $ruta . '?v=' . filemtime(RAIZ . '/' . $ruta);
+}

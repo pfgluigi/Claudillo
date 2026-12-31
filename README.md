@@ -3,10 +3,28 @@
 Parodia de un chat con inteligencia artificial. No hay IA: se finge pensar y se
 suelta una respuesta al azar. Sin relación con Anthropic.
 
-Boceto estático: abre `index.html` en el navegador.
+PHP y MySQL, sin dependencias ni compilación. Lo que llega a `main` se publica solo.
 
-- `assets/js/respuestas.js`: las respuestas y las frases de «pensando». Para añadir una, copia un bloque.
-- `assets/js/mascota.js`: la mascota y la gallina, en pixel art.
-- `assets/js/nodo.js`: el noticiario animado.
-- `assets/js/app.js`: el motor del chat.
+## Poner en marcha el panel
+
+1. Crea una base de datos MySQL.
+2. Copia `config.ejemplo.php` como `config.php`, en la misma carpeta, y rellénalo.
+   No está en Git, así que el despliegue no lo toca.
+3. Entra en `/admin` y crea tu usuario con el código que hayas puesto en `config.php`.
+   Las tablas y las respuestas de fábrica se crean solas.
+
+Sin `config.php`, o si MySQL no responde, la web sigue funcionando con `datos/semilla.json`.
+
+¿Contraseña olvidada? Borra tu fila de la tabla `usuarios` y vuelve a entrar en `/admin`:
+te dejará crear el usuario otra vez, sin perder las respuestas.
+
+## Dónde está cada cosa
+
+- `index.php`: el chat.
+- `admin/index.php` y `app/vistas/`: el panel.
+- `app/tipos.php`: los tipos de respuesta y sus campos.
+- `app/videos.php`: qué enlaces de vídeo se aceptan.
+- `assets/js/app.js`: el motor del chat. `pintor.js` dibuja las respuestas, `nodo.js` el noticiario y `mascota.js` la mascota.
 - `assets/fonts/`: Source Serif 4 e Instrument Sans, con licencia OFL.
+
+Para probar en local: `php -S localhost:8000`

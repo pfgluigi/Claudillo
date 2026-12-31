@@ -1,3 +1,9 @@
+<?php
+require __DIR__ . '/app/nucleo.php';
+$datos = datos_publicos();
+header('Cache-Control: no-cache');
+header('X-Content-Type-Options: nosniff');
+?>
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -5,7 +11,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Claudillo</title>
 <meta name="description" content="La única inteligencia artificial que ya sabe lo que usted debería haber preguntado. Parodia.">
-<link rel="stylesheet" href="assets/css/claudillo.css">
+<link rel="stylesheet" href="<?= recurso('assets/css/claudillo.css') ?>">
 </head>
 <body class="en-portada">
 
@@ -90,9 +96,10 @@
 <aside class="documento" id="documento" aria-label="Documento" hidden></aside>
 <div class="sr" id="anuncio" aria-live="polite"></div>
 
-<script src="assets/js/mascota.js"></script>
-<script src="assets/js/respuestas.js"></script>
-<script src="assets/js/nodo.js"></script>
-<script src="assets/js/app.js"></script>
+<script type="application/json" id="datos"><?= a_json($datos, JSON_HEX_TAG | JSON_HEX_AMP) ?></script>
+<script src="<?= recurso('assets/js/mascota.js') ?>"></script>
+<script src="<?= recurso('assets/js/nodo.js') ?>"></script>
+<script src="<?= recurso('assets/js/pintor.js') ?>"></script>
+<script src="<?= recurso('assets/js/app.js') ?>"></script>
 </body>
 </html>

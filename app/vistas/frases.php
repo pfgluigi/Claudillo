@@ -1,0 +1,16 @@
+<?php
+defined('CLAUDILLO') || exit;
+$bloques = [
+    'pensando' => ['Mientras piensa', 'Van saliendo junto al contador de tokens. Los puntos suspensivos se ponen solos.', 14],
+    'pensamientos' => ['Lo que ha reflexionado', 'Sale al desplegar «Ha reflexionado durante 36 años». Donde pongas {q} aparece lo que escribió la persona.', 8],
+    'saludos' => ['Titulares de la portada', 'Sale uno al azar en cada visita.', 5],
+];
+?>
+<div class="titular"><h1>Frases</h1><p>Una por línea.</p></div>
+<form method="post" action="/admin/" class="formulario ancho">
+  <?= csrf() ?>
+  <?php foreach ($bloques as $clave => [$etiqueta, $ayuda, $filas]): ?>
+    <label><?= $etiqueta ?><small><?= e($ayuda) ?></small><textarea name="<?= $clave ?>" rows="<?= $filas ?>"><?= "\n" . e($ajustes[$clave]) ?></textarea></label>
+  <?php endforeach ?>
+  <div class="botonera"><button class="principal-boton" name="accion" value="frases_guardar">Guardar frases</button></div>
+</form>

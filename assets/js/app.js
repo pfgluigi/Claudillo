@@ -11,11 +11,15 @@
   const azar = (lista) => lista[Math.floor(Math.random() * lista.length)];
   const espera = (ms) => new Promise((ok) => setTimeout(ok, ms));
 
-  const SALUDOS = [
-    '¿Qué quiere que le prohíba hoy?',
-    '¿Qué inauguramos hoy?',
-    'Pregunte lo que quiera. Total…',
-  ];
+  // Llega de la base de datos a través de index.php; se gestiona desde /admin
+  const DATOS = JSON.parse($('#datos').textContent);
+  const SALUDOS = DATOS.saludos.length ? DATOS.saludos : ['Hable.'];
+  const PENSANDO = DATOS.pensando.length ? DATOS.pensando : ['Pensando'];
+  const PENSAMIENTOS = DATOS.pensamientos.length ? DATOS.pensamientos : ['El usuario pregunta: «{q}». Da igual.'];
+  const HAY_VIDEOS = DATOS.videos.length > 0;
+  // Una respuesta que siempre lleva vídeo no tiene gracia si no hay ninguno
+  const RESPUESTAS = DATOS.respuestas.filter((r) => r.video !== 'siempre' || HAY_VIDEOS);
+  if (!RESPUESTAS.length) RESPUESTAS.push({ tipo: 'texto', texto: 'Hoy no recibo.', video: 'nunca' });
   const MODELOS = [
     ['Opus Dei 4.7', 'Para rezos complejos'],
     ['Sonsonete 3.9', 'La misma matraca, más deprisa'],
@@ -26,6 +30,15 @@
     nodo: 'Póngame el noticiario',
     bando: 'Redácteme un bando',
     comparativa: '¿En qué se diferencia usted de una democracia?',
+  };
+  const deTipo = (tipo) => (r) => r.tipo === tipo;
+  const BUSCA = {
+    permiso: deTipo('permiso'),
+    bando: deTipo('bando'),
+    censura: deTipo('censura'),
+    error: deTipo('error'),
+    nodo: HAY_VIDEOS ? (r) => r.video === 'siempre' : deTipo('nodo'),
+    comparativa: (r) => r.tipo === 'texto' && /^\|/m.test(r.texto),
   };
   // Asuntos de ejemplo de la barra lateral: al pulsarlos se envían como primera pregunta
   const EJEMPLOS = [
@@ -44,115 +57,28 @@
   let chats = [];
   let actual = null; // null = portada
 
-  /* ---------- Bolsa de respuestas: no repite hasta gastarlas todas ---------- */
-  let bolsa = [];
-  let ultima = null;
-  function sacaRespuesta(id) {
-    if (id) return (ultima = RESPUESTAS.find((r) => r.id === id));
-    if (!bolsa.length) {
-      bolsa = [...RESPUESTAS];
-      for (let i = bolsa.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [bolsa[i], bolsa[j]] = [bolsa[j], bolsa[i]];
+  /* ---------- Bolsas: no repiten nada hasta haberlo gastado todo ---------- */
+  function creaBolsa(todo) {
+    let bolsa = [];
+    let ultimo = null;
+    return (filtro) => {
+      const elegibles = filtro ? todo.filter(filtro) : [];
+      if (elegibles.length) {
+        const otros = elegibles.filter((x) => x !== ultimo);
+        return (ultimo = azar(otros.length ? otros : elegibles));
       }
-    }
-    const i = bolsa.findLastIndex((r) => r !== ultima);
-    return (ultima = bolsa.splice(i < 0 ? 0 : i, 1)[0]);
+      if (!bolsa.length) bolsa = [...todo];
+      const otros = bolsa.filter((x) => x !== ultimo);
+      ultimo = azar(otros.length ? otros : bolsa);
+      bolsa.splice(bolsa.indexOf(ultimo), 1);
+      return ultimo;
+    };
   }
+  const sacaRespuesta = creaBolsa(RESPUESTAS);
+  const sacaVideo = creaBolsa(DATOS.videos);
 
-  /* ---------- Construcción de las respuestas ---------- */
-  // **negrita** y *cursiva*, siempre a través de nodos de texto
-  function conFormato(nodo, texto) {
-    for (const trozo of texto.split(/(\*\*[^*]+\*\*|\*[^*]+\*)/)) {
-      if (trozo.startsWith('**')) nodo.append(el('strong', '', trozo.slice(2, -2)));
-      else if (trozo.startsWith('*')) nodo.append(el('em', '', trozo.slice(1, -1)));
-      else nodo.append(trozo);
-    }
-    return nodo;
-  }
-
-  function bloque(b) {
-    if (b.p) return conFormato(el('p'), b.p);
-    if (b.ol || b.ul) {
-      const lista = el(b.ol ? 'ol' : 'ul');
-      (b.ol || b.ul).forEach((t) => lista.append(conFormato(el('li'), t)));
-      return lista;
-    }
-    if (b.tabla) {
-      const marco = el('div', 'tabla');
-      const tabla = el('table');
-      b.tabla.forEach((fila, i) => {
-        const tr = el('tr');
-        fila.forEach((c, j) => tr.append(conFormato(el(i === 0 || j === 0 ? 'th' : 'td'), c)));
-        tabla.append(tr);
-      });
-      marco.append(tabla);
-      return marco;
-    }
-    const pre = el('pre');
-    pre.dataset.lenguaje = b.lenguaje;
-    pre.append(el('code', '', b.codigo));
-    return pre;
-  }
-
-  const PINTORES = {
-    texto: (r) => r.bloques.map(bloque),
-    nodo: (r) => [bloque({ p: r.intro }), Nodo.crear(r)],
-    bando(r) {
-      const boton = el('button', 'adjunto');
-      boton.innerHTML = `<span class="adjunto-hoja">${Mascota.gallina()}</span><span><b></b><small></small></span>`;
-      $('b', boton).textContent = r.titulo;
-      $('small', boton).textContent = r.subtitulo;
-      boton.onclick = () => abreDocumento(r, boton);
-      return [bloque({ p: r.intro }), boton];
-    },
-    permiso(r) {
-      const caja = el('div', 'permiso');
-      const frase = el('p', 'permiso-frase');
-      frase.append('Claudillo quiere ', el('strong', '', r.accion));
-      const botones = el('div', 'permiso-botones');
-      const fin = () => {
-        botones.remove();
-        caja.classList.add('hecho');
-        caja.append(el('p', 'permiso-hecho', r.hecho));
-        ui.anuncio.textContent = r.hecho;
-        alFondo();
-      };
-      ['Permitir', 'Permitir con entusiasmo'].forEach((t) => {
-        const b = el('button', '', t);
-        b.onclick = fin;
-        botones.append(b);
-      });
-      const no = el('button', '', 'Denegar');
-      no.disabled = true;
-      botones.append(no, el('small', '', 'Denegar estará disponible a partir de 1978'));
-      caja.append(frase, el('code', '', r.detalle), botones);
-      return [bloque({ p: r.intro }), caja];
-    },
-    censura(r) {
-      const p = el('p');
-      r.texto.split(/(\[[^\]]+\])/).forEach((t) => {
-        if (!t.startsWith('[')) return p.append(t);
-        // El texto tachado no se escribe en el DOM: censura de verdad
-        const barra = el('span', 'tachon');
-        barra.style.width = `${(t.length - 2) * 0.46}em`;
-        barra.setAttribute('role', 'img');
-        barra.setAttribute('aria-label', 'censurado');
-        p.append(barra);
-      });
-      const nota = el('div', 'censura-pie');
-      nota.append(el('span', 'sello', 'Censurado'), el('small', '', r.nota));
-      return [p, nota];
-    },
-    error(r) {
-      const caja = el('div', 'luto');
-      caja.innerHTML = `<div class="luto-tele">${Mascota.dibujar('llora')}</div>`;
-      const txt = el('div');
-      txt.append(el('h3', '', r.titulo), el('p', '', r.texto));
-      caja.append(txt);
-      return [caja];
-    },
-  };
+  const llevaVideo = (r) => HAY_VIDEOS && r.tipo === 'texto' && r.video !== 'nunca'
+    && (r.video === 'siempre' || Math.random() * 100 < DATOS.probVideo);
 
   /* ---------- Escritura palabra a palabra ---------- */
   async function escribe(destino, nodos, vigente) {
@@ -195,7 +121,7 @@
     const vigente = () => chat.turno === turno;
     pintaEnviar();
 
-    const r = sacaRespuesta(id);
+    const r = sacaRespuesta(BUSCA[id]);
     $('.remate', chat.hilo)?.remove();
     const msg = el('article', 'respuesta');
     const estado = el('div', 'pensando');
@@ -208,13 +134,13 @@
     // El contador arranca en 1.936 y siempre se planta en 1.975
     const dura = 4200 + Math.random() * 1600;
     const inicio = performance.now();
-    let frase = azar(FRASES_PENSANDO);
+    let frase = azar(PENSANDO);
     let cambio = inicio;
     for (;;) {
       const ahora = performance.now();
       const pasado = Math.min(1, (ahora - inicio) / dura);
       if (ahora - cambio > 1900) {
-        frase = azar(FRASES_PENSANDO.filter((f) => f !== frase));
+        frase = azar(PENSANDO.filter((f) => f !== frase)) || frase;
         cambio = ahora;
       }
       $('.pensando-frase', estado).textContent = `${frase}…`;
@@ -233,7 +159,12 @@
     const cuerpo = el('div', 'cuerpo');
     msg.append(idea, cuerpo);
 
-    await escribe(cuerpo, PINTORES[r.tipo](r), vigente);
+    const nodos = Pintor.crear(r, {
+      abreDocumento,
+      alPermitir(hecho) { ui.anuncio.textContent = hecho; alFondo(); },
+    });
+    if (llevaVideo(r)) nodos.push(Nodo.video(sacaVideo()));
+    await escribe(cuerpo, nodos, vigente);
     if (!vigente()) return interrumpe(msg);
 
     msg.append(acciones(chat, cuerpo, pregunta, msg));
@@ -411,12 +342,7 @@
   /* ---------- Panel del documento ---------- */
   let volverA = null;
   function abreDocumento(r, origen) {
-    const hoja = el('div', 'hoja');
-    hoja.innerHTML = Mascota.gallina();
-    hoja.append(el('p', 'hoja-lema', 'Una, grande y en la nube'), el('h2', '', r.titulo), el('p', 'hoja-hago', 'Hago saber:'));
-    const lista = el('ol');
-    r.articulos.forEach((a) => lista.append(el('li', '', a)));
-    hoja.append(lista, el('p', 'hoja-cierre', r.cierre), el('span', 'sello', 'Conforme. Yo.'));
+    const hoja = Pintor.hoja(r);
     const cab = el('div', 'documento-cab');
     cab.append(el('span', '', r.titulo));
     const x = el('button', 'icono');

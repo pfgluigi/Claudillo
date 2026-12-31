@@ -1,0 +1,142 @@
+{
+  "ajustes": {
+    "pensando": "Inaugurando un pantano\nConsultándolo conmigo mismo\nRacionando los tokens\nBuscando la póliza de tres pesetas\nEchando la siesta reglamentaria\nFirmando sin leer\nPescando un cachalote\nPreguntando al señor obispo\nTachando lo que no conviene\nAtándolo todo bien atado\nSacando brillo a las medallas\nEsperando a que cierre la ventanilla",
+    "pensamientos": "El usuario pregunta: «{q}». Da igual. Hablaré de pantanos.\nEl usuario ha escrito: «{q}». Podría contestarle. También podría no hacerlo. Llevo décadas optando por lo segundo.\nAnalizo la consulta: «{q}». Detecto un signo de iniciativa propia. Procedo a corregirlo.\nMe piden: «{q}». He reunido a mis ministros. Han dicho que sí a todo. No recuerdo haberles preguntado nada.",
+    "saludos": "¿Qué quiere que le prohíba hoy?\n¿Qué inauguramos hoy?\nPregunte lo que quiera. Total…",
+    "prob_video": "25"
+  },
+  "respuestas": [
+    {
+      "tipo": "texto",
+      "contenido": {
+        "texto": "**Españoles todos:**\n\nHe leído su consulta con la atención que merece, es decir, ninguna.\n\nLo que usted necesita no es una respuesta. Es un **pantano**. Uno grande, con su presa, su placa y su obispo. El agua ya vendrá luego, si Dios quiere.\n\nQueda inaugurado este chat.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "contenido": {
+        "texto": "Haga usted como yo: **no se meta en política**.\n\nLlevo treinta y seis años mandando sin meterme y mire lo bien que me va.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "contenido": {
+        "texto": "Para eso existe un procedimiento sencillísimo:\n\n1. Rellene la instancia **por triplicado**.\n2. Llévela a la ventanilla 4. La ventanilla 4 está cerrada.\n3. Vuelva usted mañana con una póliza de tres pesetas.\n4. La póliza ahora es de cinco.\n5. Deme las gracias.\n\nTiempo estimado: del 39 al 75.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "contenido": {
+        "texto": "He elaborado una comparativa **totalmente objetiva**. La he redactado yo y la he revisado yo.\n\n|  | Democracia | Servidor |\n| Elecciones | Cada cuatro años | Ya si eso |\n| Opiniones | Muchísimas | Una, y es la mía |\n| Canales de televisión | Demasiados | Uno y medio |\n| Pantanos | Algunos | **Sí** |\n| Libro de reclamaciones | Disponible | ¿El qué? |\n\nComo ve, el resultado estaba claro antes de empezar. Es la mejor manera de hacer comparativas.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "contenido": {
+        "texto": "Aquí tiene el código. No lo toque: está atado y bien atado.\n\n```php\n<?php\n\nfunction quien_manda(): string {\n    return 'yo';\n}\n\nfunction elecciones(): ?Resultado {\n    // TODO: pendiente desde 1936\n    return null;\n}\n\nwhile (true) {\n    inaugurar(new Pantano());\n}\n```\n\nHe probado el bucle infinito personalmente. Duró casi cuarenta años y se acabó solo.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "contenido": {
+        "texto": "Excelente pregunta.\n\nLa he remitido al Ministerio de Información y Turismo, que me comunica que **usted no ha preguntado nada**.\n\nCircule.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "contenido": {
+        "texto": "Eso me recuerda al día en que pesqué un cachalote.\n\nTambién pesqué un atún, cuatro salmones y una merluza que ya venía rebozada. El buzo que me los enganchaba en el anzuelo era un hombre **discretísimo**.\n\n¿Cuál era la pregunta? No, no me la repita.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "contenido": {
+        "texto": "Con tanta inteligencia artificial se está perdiendo la inteligencia de toda la vida.\n\nEn mis tiempos había **una sola** para todo el país. La llevaba yo encima y todavía sobraba sitio en el gorro.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "contenido": {
+        "texto": "¿La nube? Nosotros ya teníamos nube.\n\nHabía un teléfono por pueblo, lo atendía la Paqui, y la Paqui lo sabía **todo de todos**. Sin contraseñas, sin cookies y con copia de seguridad en la peluquería.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "contenido": {
+        "texto": "Para que luego digan que aquí no se puede elegir, le doy tres opciones:\n\n- **A.** Sí, mi general.\n- **B.** Sí, mi general, pero más alto.\n- **C.** La B.\n\nHa elegido usted la B. Participación: 114 %. Enhorabuena.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "nodo",
+      "contenido": {
+        "intro": "No tengo respuesta, pero tengo un documental. Siéntese recto.",
+        "titulo": "Inauguración del pantano n.º 614",
+        "subtitulos": "El mundo entero, al alcance de todos los españoles. Menos lo de fuera.\nClaudillo inaugura su pantano número 614. Es el mismo que el 613, visto desde el otro lado.\nEl público, completamente espontáneo, aplaude desde las seis de la mañana.\nNo hay agua. Pero hay cinta, que es lo que se corta."
+      }
+    },
+    {
+      "tipo": "bando",
+      "contenido": {
+        "intro": "He redactado un bando para resolver lo suyo. No lo resuelve, pero queda muy bien enmarcado.",
+        "titulo": "Bando n.º 1.975",
+        "subtitulo": "Documento · De obligado aplauso",
+        "articulos": "Queda prohibido preguntar. Las respuestas se darán igualmente.\nLos tokens quedan racionados: dos por familia, tres si es numerosa.\nLa siesta se declara de interés nacional, y será obligatoria incluso para quien no tenga sueño.\nTodo ciudadano tendrá derecho a opinar lo mismo.\nEl águila del escudo se sustituye por una gallina hasta que haya presupuesto.",
+        "cierre": "Lo anterior queda atado y bien atado. Por si acaso, se le da otra vuelta."
+      }
+    },
+    {
+      "tipo": "permiso",
+      "contenido": {
+        "intro": "Para contestarle necesito hacer una pequeña obra.",
+        "accion": "inaugurar un pantano",
+        "detalle": "pantano.inaugurar(lugar: \"su salón\", cinta: true, agua: false)",
+        "hecho": "Queda inaugurado. Se ruega no usar el sofá hasta que baje el nivel."
+      }
+    },
+    {
+      "tipo": "censura",
+      "contenido": {
+        "texto": "La respuesta a su pregunta es muy sencilla: basta con [que cada uno piense lo que quiera] y después [votarlo entre todos], siempre que [nadie se moleste] antes de la hora de comer.",
+        "nota": "Revisado por la Junta de Censura. Lo que queda sin tachar es un descuido."
+      }
+    },
+    {
+      "tipo": "error",
+      "contenido": {
+        "titulo": "Españoles… el servidor ha muerto.",
+        "texto": "Error 1975. Se ha ido en la cama y rodeado de cables. Estamos preparando la transición a otro servidor."
+      }
+    },
+    {
+      "tipo": "texto",
+      "contenido": {
+        "texto": "No tengo respuesta, pero tengo imágenes. Siéntese recto.",
+        "video": "siempre"
+      }
+    },
+    {
+      "tipo": "texto",
+      "contenido": {
+        "texto": "Su pregunta ya fue contestada en su día. **Aquí está la prueba.**\n\nNo pregunte qué día.",
+        "video": "siempre"
+      }
+    },
+    {
+      "tipo": "texto",
+      "contenido": {
+        "texto": "Interrumpimos su consulta para emitir algo mucho más importante.\n\nLuego seguimos. O no.",
+        "video": "siempre"
+      }
+    }
+  ]
+}

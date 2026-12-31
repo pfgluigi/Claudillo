@@ -1,0 +1,103 @@
+/* Panel de administración. Usa los colores y letras de claudillo.css */
+html:has(.admin) { height: auto; }
+.admin { display: block; height: auto; min-height: 100dvh; overflow: visible; }
+.admin a { color: inherit; text-decoration: none; }
+.admin h1 { font: 400 clamp(32px, 4.5vw, 44px)/1.1 var(--serif); letter-spacing: -.03em; }
+.formulario h2, .previa > h2 { font: 600 16px/1.3 var(--sans); }
+.admin code { font-family: var(--mono); font-size: .92em; }
+
+.cabecera { display: flex; align-items: center; gap: 8px 36px; flex-wrap: wrap; padding: 20px 40px; }
+.cabecera nav { display: flex; gap: 4px; margin-left: -4px; }
+.cabecera nav a, .tipos a { padding: 6px 12px; border-radius: 8px; color: var(--tenue); font-weight: 500; }
+.cabecera nav a:hover, .tipos a:hover { color: var(--tinta); }
+.cabecera nav [aria-current], .tipos [aria-current] { background: var(--pasa); color: var(--tinta); }
+.cabecera-fin { display: flex; align-items: center; gap: 22px; margin-left: auto; color: var(--tenue); }
+.cabecera-fin a:hover, .cabecera-fin button:hover { color: var(--tinta); }
+
+.contenido { max-width: 1120px; margin: 0 auto; padding: 36px 40px 100px; }
+.titular { margin-bottom: 36px; }
+.titular p { color: var(--tenue); margin-top: 8px; }
+.aviso { background: var(--burbuja); border-radius: 12px; padding: 12px 18px; margin-bottom: 28px; }
+.aviso.mal, .fallo { color: var(--sello); font-weight: 500; }
+.vacio { color: var(--tenue); padding: 32px 0; max-width: 460px; }
+
+/* Formularios */
+.admin input:not([type=checkbox], [type=range]), .admin textarea, .admin select {
+  width: 100%; font: 400 16px/1.5 var(--sans); color: var(--tinta); background: var(--caja);
+  border: 1px solid var(--raya); border-radius: 10px; padding: 9px 13px;
+}
+.admin textarea { resize: vertical; display: block; }
+.admin :is(input, textarea, select):focus-visible { outline: 2px solid var(--acento); outline-offset: -1px; }
+.admin ::placeholder { color: var(--tenue); opacity: 1; }
+.formulario { display: grid; gap: 22px; align-content: start; max-width: 520px; }
+.formulario.ancho { max-width: 720px; gap: 34px; }
+.formulario label { display: grid; gap: 7px; font-weight: 500; }
+.formulario small { font-weight: 400; font-size: 13.5px; line-height: 1.45; color: var(--tenue); }
+.formulario .marca-casilla { display: flex; align-items: center; gap: 10px; }
+.marca-casilla input, input[type=range] { accent-color: var(--acento); }
+.marca-casilla input { width: 18px; height: 18px; margin: 0; }
+input[type=range] { width: 100%; margin: 6px 0; }
+.frecuencia output { font: 400 34px/1 var(--serif); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.principal-boton, .otro-boton { display: inline-flex; align-items: center; justify-content: center; height: 42px; padding: 0 20px; border-radius: 10px; font-weight: 600; white-space: nowrap; }
+.admin .principal-boton { background: var(--acento); color: light-dark(#fff, #1F1E1D); }
+.otro-boton { background: var(--pasa); }
+.principal-boton:hover, .otro-boton:hover { filter: brightness(.94); }
+.botonera { display: flex; align-items: center; gap: 22px; }
+.botonera a { color: var(--tenue); }
+.botonera a:hover { color: var(--tinta); }
+
+/* Lista */
+.herramientas { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 22px; }
+.buscador { display: flex; gap: 10px; flex: 1; max-width: 560px; }
+.admin .buscador select { width: auto; flex: none; }
+.lista { list-style: none; margin: 0 -14px; padding: 0; }
+.lista li { display: flex; align-items: center; flex-wrap: wrap; gap: 0 18px; padding: 0 14px; border-radius: 12px; scroll-margin: 80px; }
+.lista li:hover { background: var(--lateral); }
+.lista form { display: flex; }
+.fila { flex: 1; min-width: 0; padding: 13px 0; border-radius: 6px; }
+.fila span { display: block; line-height: 1.45; }
+.fila small { color: var(--tenue); font-size: 13.5px; }
+.apagada .fila span { color: var(--tenue); text-decoration: line-through; text-decoration-color: var(--raya); }
+.borrar, .probar { color: var(--tenue); padding: 8px 4px; border-radius: 6px; }
+.borrar:hover { color: var(--sello); }
+.probar:hover { color: var(--tinta); }
+.interruptor { position: relative; width: 38px; height: 22px; border-radius: 11px; background: light-dark(#C9C4B4, #55534C); flex: none; }
+.interruptor::after { content: ''; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: transform .15s ease-out; }
+.interruptor::before { content: ''; position: absolute; inset: -11px -6px; }
+.interruptor[aria-checked=true] { background: var(--acento); }
+.interruptor[aria-checked=true]::after { transform: translateX(16px); }
+.lista .video { flex: 0 0 100%; padding: 6px 0 22px 56px; }
+.lista .video .nodo-pantalla { max-width: 500px; }
+.lista .video.vertical .nodo-pantalla { max-width: 280px; }
+.lista .video figcaption { display: none; }
+
+/* Editor */
+.tipos { display: flex; flex-wrap: wrap; gap: 4px; margin: -12px 0 32px -12px; }
+.editor { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px 64px; margin-bottom: 44px; }
+.previa > h2 { color: var(--tenue); font-weight: 500; margin-bottom: 20px; }
+.previa .hoja { margin: 18px 0 0; }
+.previa { position: sticky; top: 24px; align-self: start; overflow-wrap: anywhere; }
+.chuleta { margin-top: -10px; font-size: 14px; color: var(--tenue); }
+.chuleta summary { cursor: pointer; width: fit-content; }
+.chuleta dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 20px; margin: 12px 0 0; }
+.chuleta dt { font: 13px/1.6 var(--mono); color: var(--tinta); white-space: nowrap; }
+.chuleta dd { margin: 0; }
+
+/* Entrada */
+.puerta .contenido { max-width: 420px; padding: 12vh 24px 60px; }
+.portero .mascota { width: 96px; margin-bottom: 22px; }
+.puerta h1 { margin-bottom: 28px; }
+.puerta .intro { margin: -12px 0 28px; line-height: 1.55; }
+.puerta .formulario .principal-boton { width: 100%; }
+
+@media (max-width: 800px) {
+  .cabecera { padding: 14px 18px; }
+  .cabecera nav { order: 3; flex-basis: 100%; overflow-x: auto; margin-left: -10px; }
+  .contenido { padding: 20px 18px 70px; }
+  .editor { grid-template-columns: minmax(0, 1fr); }
+  .previa { position: static; }
+  .lista li { gap: 0 14px; }
+  .lista .video { padding-left: 0; }
+  .herramientas .principal-boton { width: 100%; }
+  .buscador { flex-basis: 100%; }
+}

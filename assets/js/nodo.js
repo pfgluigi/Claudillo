@@ -1,4 +1,4 @@
-/* Noticiario animado en SVG. Hace de hueco: en la versión final aquí va el vídeo real. */
+/* El noticiario: la versión animada en SVG y la que carga un vídeo de verdad. */
 const Nodo = (() => {
   const DURACION = 4200; // ms por subtítulo
 
@@ -44,17 +44,52 @@ const Nodo = (() => {
     return ctx;
   }
 
+  const PLAY = '<svg viewBox="0 0 20 20"><path d="M6 3.500v13l11-6.500z" fill="currentColor"/></svg>';
+  const CARTA = '<div class="nodo-carta"><small>Noticiario</small><strong>CLAU·DO</strong><em></em></div>';
+
   return {
+    /** Vídeo real. No carga nada de la otra web hasta que se pulsa el botón. */
+    video(v) {
+      const caja = document.createElement('figure');
+      caja.className = `nodo video${v.vertical ? ' vertical' : ''}`;
+      caja.innerHTML = `
+        <div class="nodo-pantalla">${CARTA}<div class="nodo-rayas"></div>
+          <button class="nodo-play" aria-label="Reproducir el vídeo">${PLAY}</button>
+        </div>
+        <figcaption><span></span><span class="nodo-tiempo">Imágenes de archivo</span></figcaption>`;
+      caja.querySelector('em').textContent = v.titulo;
+      caja.querySelector('figcaption span').textContent = v.titulo;
+      caja.querySelector('.nodo-play').onclick = () => {
+        const medio = document.createElement(v.directo ? 'video' : 'iframe');
+        if (v.directo) {
+          medio.controls = true;
+          medio.autoplay = true;
+          medio.playsInline = true;
+        } else {
+          medio.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
+          medio.allowFullscreen = true;
+          medio.referrerPolicy = 'strict-origin-when-cross-origin'; // YouTube lo exige
+          medio.title = v.titulo;
+        }
+        medio.src = v.embed;
+        caja.querySelector('.nodo-pantalla').replaceChildren(medio);
+        medio.focus({ preventScroll: true });
+      };
+      return caja;
+    },
+
+    /** Animación con los subtítulos de la respuesta. */
     crear(r) {
+      const subtitulos = r.subtitulos.split('\n').filter((s) => s.trim());
       const caja = document.createElement('figure');
       caja.className = 'nodo';
       caja.innerHTML = `
         <div class="nodo-pantalla">
-          <div class="nodo-carta"><small>Noticiario</small><strong>CLAU·DO</strong><em></em></div>
+          ${CARTA}
           ${escena()}
           <div class="nodo-rayas"></div>
           <p class="nodo-sub"></p>
-          <button class="nodo-play" aria-label="Reproducir el noticiario"><svg viewBox="0 0 20 20"><path d="M6 3.500v13l11-6.500z" fill="currentColor"/></svg></button>
+          <button class="nodo-play" aria-label="Reproducir el noticiario">${PLAY}</button>
           <button class="nodo-stop" aria-label="Detener el noticiario"><svg viewBox="0 0 20 20"><rect x="5" y="5" width="10" height="10" fill="currentColor"/></svg></button>
         </div>
         <figcaption><span></span><span class="nodo-tiempo">Blanco y negro, como debe ser</span></figcaption>`;
@@ -73,9 +108,9 @@ const Nodo = (() => {
       caja.querySelector('.nodo-play').onclick = () => {
         let i = 0;
         const pasa = () => {
-          if (i >= r.subtitulos.length) return parar();
-          sub.textContent = r.subtitulos[i];
-          caja.classList.toggle('corta', i === r.subtitulos.length - 1);
+          if (i >= subtitulos.length) return parar();
+          sub.textContent = subtitulos[i];
+          caja.classList.toggle('corta', i === subtitulos.length - 1);
           i++;
         };
         audio = fanfarria();
