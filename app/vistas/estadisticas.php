@@ -17,6 +17,7 @@ $cifras = [
     ['Respuestas compartidas', $ahora['comparte'] ?? 0, $antes['comparte'] ?? 0],
     ['Carnés expedidos', $ahora['carne'] ?? 0, $antes['carne'] ?? 0],
     ['Bandos leídos', $ahora['bando'] ?? 0, $antes['bando'] ?? 0],
+    ['Votos', $ahora['voto'] ?? 0, $antes['voto'] ?? 0],
 ];
 
 // Respuestas con sus cuentas, de más a menos según $orden
@@ -45,7 +46,7 @@ foreach ([1, 2, 3, 4, 5, 6, 8, 10] as $redondo) {
 }
 $tope = $paso * 2;
 
-$barras = function (array $filas, string $vacio) use ($num): void {
+$barras = function (array $filas, string $vacio, bool $con_guion = false) use ($num): void {
     if (!$filas) {
         echo '<p class="vacio">' . e($vacio) . '</p>';
         return;
@@ -53,7 +54,7 @@ $barras = function (array $filas, string $vacio) use ($num): void {
     $mayor = (int) $filas[0]['total'];
     echo '<table class="barras"><tbody>';
     foreach ($filas as $f) {
-        printf('<tr><th scope="row">%s</th><td><i style="width:%.1f%%"></i><span>%s</span></td></tr>', e($f['nombre']), $f['total'] / $mayor * 78, $num($f['total']));
+        printf('<tr><th scope="row">%s</th><td><i style="width:%.1f%%"></i><span>%s</span></td></tr>', $con_guion ? '<a href="/admin/?p=guionista&amp;tema=' . rawurlencode($f['nombre']) . '" title="Escribir más sobre esto">' . e($f['nombre']) . '</a>' : e($f['nombre']), $f['total'] / $mayor * 78, $num($f['total']));
     }
     echo '</tbody></table>';
 };
@@ -122,12 +123,12 @@ $tabla = function (array $filas, array $columnas) use ($num): void {
 <div class="editor">
   <section>
     <h2>De qué preguntan</h2>
-    <p class="nota">Palabras clave de tus respuestas que ha escrito la gente.</p>
-    <?php $barras($temas, 'Nadie ha escrito ninguna palabra clave todavía.') ?>
+    <p class="nota">Palabras clave que ha escrito la gente. Pulsa una para que Gemini proponga más respuestas.</p>
+    <?php $barras($temas, 'Nadie ha escrito ninguna palabra clave todavía.', true) ?>
   </section>
   <section>
     <h2>Cargos repartidos</h2>
-    <p class="nota"><?= $num($ahora['carne_comparte'] ?? 0) ?> de <?= $num($ahora['carne'] ?? 0) ?> carnés se han compartido.</p>
+    <p class="nota"><?= $num($ahora['carne_comparte'] ?? 0) ?> de <?= $num($ahora['carne'] ?? 0) ?> carnés se han compartido. Denuncias a otros: <?= $num($ahora['denuncia'] ?? 0) ?>.</p>
     <?php $barras($cargos, 'Todavía no se ha expedido ningún carné.') ?>
   </section>
 </div>

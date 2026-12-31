@@ -18,6 +18,9 @@ const SE_CUENTA = [
     'carne_comparte' => 'cargos',
     'bando' => [''],
     'bando_comparte' => [''],
+    'denuncia' => [''],
+    'voto' => 'voto',
+    'voto_comparte' => [''],
 ];
 
 /** Suma uno. Lo que no exista de verdad no se apunta, para que nadie llene la tabla de basura. */
@@ -30,6 +33,8 @@ function apunta(string $que, string $clave): void
     $vale = match (true) {
         is_array($regla) => in_array($clave, $regla, true),
         $regla === 'claves' => $clave !== '' && consulta("SELECT 1 FROM respuestas WHERE INSTR(CONCAT(', ', claves, ','), ?) > 0 LIMIT 1", [", $clave,"])->fetchColumn(),
+        // Solo en el referéndum de hoy
+        $regla === 'voto' => preg_match('/^(\d+)-[01]$/', $clave, $m) && consulta('SELECT 1 FROM referendos WHERE id = ? AND ultimo = ?', [$m[1], hoy()->format('Y-m-d')])->fetchColumn(),
         default => ctype_digit($clave) && consulta("SELECT 1 FROM $regla WHERE id = ?", [$clave])->fetchColumn(),
     };
     if ($vale) {

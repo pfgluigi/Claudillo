@@ -125,34 +125,24 @@ function gemini_modelos(string $clave): array
     return $modelos;
 }
 
-/** Pide un bando para ese día. Lanza GeminiFallo si no hay manera. */
-function pide_bando(DateTimeImmutable $d, array $ajustes): array
+/**
+ * Pide algo a Gemini y devuelve lo que diga $lee, que recibe el JSON contestado y da un array
+ * o, si no vale, el motivo. Lanza GeminiFallo si no hay manera.
+ */
+function gemini_pide(array $ajustes, string $sistema, string $encargo, array $esquema, callable $lee): array
 {
     $clave = descifra($ajustes['gemini_clave'] ?? '');
     if ($clave === null) {
         throw new GeminiFallo('No puedo leer la clave guardada. Vuelve a pegarla.');
     }
-    $recientes = consulta("SELECT titulo, articulos FROM bandos WHERE LENGTH(dia) = 10 AND origen <> 'fecha' ORDER BY dia DESC LIMIT 12")->fetchAll();
-    $encargo = 'Escribe el bando para el ' . SEMANA[(int) $d->format('N')] . ' ' . fecha_larga($d, true) . '.';
-    if ($recientes) {
-        $encargo .= "\n\nNo repitas temas ni chistes de los últimos días:\n" . implode("\n", array_map(fn ($b) => '- ' . $b['titulo'] . ': ' . str_replace("\n", ' / ', $b['articulos']), $recientes));
-    }
-    if (trim($ajustes['gemini_extra'] ?? '') !== '') {
-        $encargo .= "\n\nIndicaciones de la dirección, siempre dentro de las normas:\n" . $ajustes['gemini_extra'];
-    }
-    $texto = ['type' => 'string'];
     $completo = [
         'temperature' => 1.2,
-        'maxOutputTokens' => 6000, // lo que el modelo piensa también cuenta
+        'maxOutputTokens' => 12000, // lo que el modelo piensa también cuenta
         'responseMimeType' => 'application/json',
-        'responseJsonSchema' => [
-            'type' => 'object',
-            'properties' => ['titulo' => $texto, 'articulos' => ['type' => 'array', 'items' => $texto, 'minItems' => 4, 'maxItems' => 4], 'cierre' => $texto],
-            'required' => ['titulo', 'articulos', 'cierre'],
-        ],
+        'responseJsonSchema' => $esquema,
         'thinkingConfig' => ['thinkingLevel' => 'LOW'],
     ];
-    $sencillo = ['maxOutputTokens' => 6000, 'responseMimeType' => 'application/json'];
+    $sencillo = ['maxOutputTokens' => 12000, 'responseMimeType' => 'application/json'];
 
     $fallo = 'Gemini no ha contestado nada aprovechable.';
     $elegido = $ajustes['gemini_modelo'] ?? GEMINI_MODELO;
@@ -165,7 +155,7 @@ function pide_bando(DateTimeImmutable $d, array $ajustes): array
             break;
         }
         [$codigo, $r] = gemini_llama($clave, 'models/' . rawurlencode($modelo) . ':generateContent', [
-            'systemInstruction' => ['parts' => [['text' => GEMINI_INSTRUCCIONES]]],
+            'systemInstruction' => ['parts' => [['text' => $sistema]]],
             'contents' => [['role' => 'user', 'parts' => [['text' => $encargo]]]],
             'generationConfig' => $opciones,
         ]);
@@ -176,17 +166,18 @@ function pide_bando(DateTimeImmutable $d, array $ajustes): array
             }
             continue;
         }
-        $bando = lee_bando($r);
-        if (is_array($bando)) {
-            return $bando;
+        $dato = gemini_json($r);
+        $leido = is_array($dato) ? $lee($dato) : $dato;
+        if (is_array($leido)) {
+            return $leido;
         }
-        $fallo = $bando;
+        $fallo = $leido;
     }
     throw new GeminiFallo($fallo);
 }
 
-/** Saca el bando de la respuesta y lo revisa. Si no vale, devuelve por qué. */
-function lee_bando(array $r): array|string
+/** El JSON que ha contestado, o por qué no lo hay. */
+function gemini_json(array $r): array|string
 {
     if (isset($r['promptFeedback']['blockReason'])) {
         return 'El filtro de Google ha bloqueado la petición.';
@@ -201,8 +192,33 @@ function lee_bando(array $r): array|string
             $texto .= $p['text'] ?? '';
         }
     }
-    $b = json_decode(preg_replace('/^\s*```(?:json)?|```\s*$/', '', $texto), true);
-    if (!is_array($b) || !is_string($b['titulo'] ?? null) || !is_string($b['cierre'] ?? null) || !is_array($b['articulos'] ?? null)) {
+    $dato = json_decode(preg_replace('/^\s*```(?:json)?|```\s*$/', '', $texto), true);
+    return is_array($dato) ? $dato : 'Gemini ha contestado algo que no se entiende.';
+}
+
+/** Pide un bando para ese día. */
+function pide_bando(DateTimeImmutable $d, array $ajustes): array
+{
+    $recientes = consulta("SELECT titulo, articulos FROM bandos WHERE LENGTH(dia) = 10 AND origen <> 'fecha' ORDER BY dia DESC LIMIT 12")->fetchAll();
+    $encargo = 'Escribe el bando para el ' . SEMANA[(int) $d->format('N')] . ' ' . fecha_larga($d, true) . '.';
+    if ($recientes) {
+        $encargo .= "\n\nNo repitas temas ni chistes de los últimos días:\n" . implode("\n", array_map(fn ($b) => '- ' . $b['titulo'] . ': ' . str_replace("\n", ' / ', $b['articulos']), $recientes));
+    }
+    if (trim($ajustes['gemini_extra'] ?? '') !== '') {
+        $encargo .= "\n\nIndicaciones de la dirección, siempre dentro de las normas:\n" . $ajustes['gemini_extra'];
+    }
+    $texto = ['type' => 'string'];
+    return gemini_pide($ajustes, GEMINI_INSTRUCCIONES, $encargo, [
+        'type' => 'object',
+        'properties' => ['titulo' => $texto, 'articulos' => ['type' => 'array', 'items' => $texto, 'minItems' => 4, 'maxItems' => 4], 'cierre' => $texto],
+        'required' => ['titulo', 'articulos', 'cierre'],
+    ], lee_bando(...));
+}
+
+/** Revisa el bando contestado. Si no vale, devuelve por qué. */
+function lee_bando(array $b): array|string
+{
+    if (!is_string($b['titulo'] ?? null) || !is_string($b['cierre'] ?? null) || !is_array($b['articulos'] ?? null)) {
         return 'Gemini ha contestado algo que no es un bando.';
     }
     $limpia = fn (mixed $t) => is_string($t) ? trim(preg_replace('/\s+/u', ' ', preg_replace('/^\s*(?:\d+[.)ºª]|[-•])\s*|[*_`#]/u', '', $t))) : '';
@@ -216,4 +232,72 @@ function lee_bando(array $r): array|string
         return 'El bando de Gemini se salía de tono y lo he descartado.';
     }
     return $bando;
+}
+
+/* ---------- El guionista de respuestas ---------- */
+const GUIONISTA_INSTRUCCIONES = <<<'TXT'
+Eres el guionista de «Claudillo», una web de parodia en español de España. Parece un chat con una inteligencia artificial, pero quien contesta es la caricatura de un dictador de los años 40-70: bajito, vanidoso, burócrata, obsesionado con inaugurar pantanos, las siestas, las medallas y la censura. Nunca ayuda a nadie.
+
+Escribes respuestas para cuando alguien pregunta por un tema.
+
+El humor:
+- El ridículo es siempre él, nunca la gente. Se delata solo: presume y queda fatal.
+- Corto: una frase que plantea y otra que remata. El golpe, al final. Sin explicar el chiste.
+- Trata de usted. Español natural de España, sin exclamaciones ni emojis.
+- Concreto: mejor un botijo, un primo en el Ministerio o la ventanilla 4 que una idea general.
+- Todas distintas entre sí, en forma y en chiste. No empieces todas igual.
+
+Lo que no se hace nunca:
+- Nada sobre fusilamientos, cárceles, torturas, exilio ni víctimas de la dictadura. Tampoco elogiar la dictadura de verdad.
+- Nada contra ningún grupo por su origen, religión, sexo, orientación, discapacidad o lengua.
+- Si el tema es una persona real, solo cosas públicas y conocidas, sin acusarla de nada ni inventarle frases.
+- Sin palabrotas, sexo ni violencia.
+
+Formato de cada respuesta: de uno a tres párrafos separados por una línea en blanco, hasta 350 letras en total. El remate puede ir entre **dobles asteriscos**. De vez en cuando, una lista corta con guiones o números.
+Con cada una, de dos a seis palabras clave en minúsculas y sin tildes: las que escribiría alguien que pregunta por ese tema. Nada de palabras comunes como «que», «casa» o «cosa».
+
+Responde solo con un JSON: {"respuestas": [{"texto": "...", "claves": ["...", "..."]}]}
+TXT;
+
+const TONOS = [
+    'normal' => ['Como siempre', ''],
+    'facha' => ['Más facha', 'Sube el tono: más orden, más bandera y más ordeno y mando, siempre a su costa.'],
+    'absurdo' => ['Más absurdo', 'Más absurdas y menos políticas: que descoloquen.'],
+    'cunado' => ['Más cuñado', 'En plan cuñado en la barra de un bar: sabe de todo, lo arregla todo y conoce a uno.'],
+];
+
+/** Propone respuestas sobre un tema: [['texto' => …, 'claves' => 'a, b'], …]. */
+function pide_respuestas(string $tema, int $cuantas, string $tono, array $ajustes): array
+{
+    // Unas cuantas de las que más gustan, o al azar si aún no se sabe, para que coja el tono
+    $ejemplos = consulta("SELECT r.contenido FROM respuestas r LEFT JOIN contadores c ON c.clave = r.id AND c.que IN ('comparte', 'bien')
+        WHERE r.tipo = 'texto' AND r.activa = 1 AND CHAR_LENGTH(r.contenido) < 330 AND INSTR(r.contenido, '```') = 0 AND INSTR(r.contenido, '|') = 0 GROUP BY r.id, r.contenido ORDER BY COALESCE(SUM(c.total), 0) DESC, RAND() LIMIT 8")->fetchAll(PDO::FETCH_COLUMN);
+    $ya = consulta("SELECT contenido FROM respuestas WHERE tipo = 'texto' AND (INSTR(claves, ?) > 0 OR INSTR(contenido, ?) > 0) ORDER BY id DESC LIMIT 12", [$tema, $tema])->fetchAll(PDO::FETCH_COLUMN);
+    $lista = fn (array $filas) => implode("\n", array_map(fn ($c) => '- ' . str_replace("\n", ' ', json_decode($c, true)['texto']), $filas));
+    $encargo = "Escribe $cuantas respuestas sobre este tema: $tema";
+    if (TONOS[$tono][1] !== '') {
+        $encargo .= "\n\nTono: " . TONOS[$tono][1];
+    }
+    $encargo .= "\n\nEjemplos del tono de la casa:\n" . $lista($ejemplos);
+    if ($ya) {
+        $encargo .= "\n\nSobre esto ya hay estas. No las repitas:\n" . $lista($ya);
+    }
+    $texto = ['type' => 'string'];
+    $una = ['type' => 'object', 'properties' => ['texto' => $texto, 'claves' => ['type' => 'array', 'items' => $texto]], 'required' => ['texto', 'claves']];
+    return gemini_pide($ajustes, GUIONISTA_INSTRUCCIONES, $encargo, [
+        'type' => 'object',
+        'properties' => ['respuestas' => ['type' => 'array', 'items' => $una]],
+        'required' => ['respuestas'],
+    ], function (array $dato) use ($cuantas): array|string {
+        $buenas = [];
+        foreach (is_array($dato['respuestas'] ?? null) ? $dato['respuestas'] : [] as $r) {
+            $texto = is_string($r['texto'] ?? null) ? trim(str_replace("\r", '', $r['texto'])) : '';
+            if ($texto === '' || mb_strlen($texto) > 900) {
+                continue;
+            }
+            $claves = array_filter(array_map(fn ($c) => is_string($c) ? mb_strtolower(trim(preg_replace('/[\s,]+/u', ' ', $c))) : '', (array) ($r['claves'] ?? [])), fn ($c) => mb_strlen($c) > 1 && mb_strlen($c) < 40);
+            $buenas[] = ['texto' => $texto, 'claves' => implode(', ', array_slice(array_unique($claves), 0, 8))];
+        }
+        return $buenas ? array_slice($buenas, 0, $cuantas) : 'Gemini no ha escrito ninguna respuesta aprovechable.';
+    });
 }

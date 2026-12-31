@@ -13,6 +13,8 @@
 
   // Llega de la base de datos a través de index.php; se gestiona desde /admin
   const DATOS = JSON.parse($('#datos').textContent);
+  // Un carné enviado por otra persona. Se lee ya, porque la portada limpia la dirección, y se enseña una vez
+  let carneRecibido = DATOS.abre === 'carne' && location.hash.length > 1 ? Carne.descifra(location.hash) : null;
   const SALUDOS = DATOS.saludos.length ? DATOS.saludos : ['Hable.'];
   const PENSANDO = DATOS.pensando.length ? DATOS.pensando : ['Pensando'];
   const PENSAMIENTOS = DATOS.pensamientos.length ? DATOS.pensamientos : ['El usuario pregunta: «{q}». Da igual.'];
@@ -218,6 +220,8 @@ Si estás en otro país, busca su teléfono de ayuda. Y si puedes, cuéntaselo h
     await escribe(cuerpo, dibuja(listo), vigente);
     if (!vigente()) return interrumpe(msg);
 
+    if (r.tipo === 'censura') { Sonidos.toca('tijeras'); Sonidos.toca('sello', 750); }
+    if (r.tipo === 'error') Sonidos.toca('triste');
     Object.assign(t, listo);
     chat.vez = null;
     remata(chat, t, msg);
@@ -230,7 +234,7 @@ Si estás en otro país, busca su teléfono de ayuda. Y si puedes, cuéntaselo h
   function dibuja({ r, v }) {
     const nodos = Pintor.crear(r, {
       abreDocumento,
-      alPermitir(hecho) { ui.anuncio.textContent = hecho; alFondo(); },
+      alPermitir(hecho) { Sonidos.toca('clarin'); ui.anuncio.textContent = hecho; alFondo(); },
     });
     if (v) nodos.push(dibujaVideo(v));
     return nodos;
@@ -371,6 +375,7 @@ Si estás en otro país, busca su teléfono de ayuda. Y si puedes, cuéntaselo h
     if (location.search) history.replaceState(null, '', '/');
     actual.hilo.append(el('div', 'pregunta', pregunta));
     if (EN_SERIO.test(enLimpio(pregunta))) return enSerio(actual);
+    if (!id) Secretos.mira(enLimpio(pregunta));
     if (!chats.includes(actual)) {
       if (!actual.turnos[0]?.q) actual.titulo = pregunta;
       chats.unshift(actual);
@@ -498,6 +503,7 @@ Si estás en otro país, busca su teléfono de ayuda. Y si puedes, cuéntaselo h
   /* ---------- Panel del documento ---------- */
   let volverA = null;
   function abreDocumento(r, origen) {
+    Sonidos.toca('papel');
     const hoja = Pintor.hoja(r);
     const cab = el('div', 'documento-cab');
     cab.append(el('span', '', r.titulo));
@@ -540,6 +546,81 @@ Si estás en otro país, busca su teléfono de ayuda. Y si puedes, cuéntaselo h
   papelito.lastElementChild.lastElementChild.textContent = DATOS.hoy.articulos.split('\n')[0];
   papelito.onclick = () => abreDocumento(DATOS.hoy, papelito);
 
+  /* ---------- El referéndum del día ---------- */
+  const papeleta = $('#papeleta');
+  const HOY = DATOS.hoy.fecha;
+  let miVoto = null;
+  try {
+    const [dia, voto] = (localStorage.getItem('claudillo-voto') || '|').split('|');
+    if (dia === HOY && voto) miVoto = Number(voto);
+  } catch { /* modo privado */ }
+
+  function pintaPapeleta(destino, conPie) {
+    const { texto, opciones, votos } = DATOS.referendo;
+    destino.replaceChildren(el('h2', '', 'Referéndum de hoy'), el('p', '', texto));
+    if (miVoto === null) {
+      const caja = el('div', 'papeleta-opciones');
+      opciones.forEach((o, i) => {
+        const b = el('button', '', o);
+        b.onclick = () => vota(i);
+        caja.append(b);
+      });
+      return destino.append(caja);
+    }
+    destino.append(el('p', 'papeleta-oficial', `Resultado oficial: «${opciones[0]}», con el 114 %.`));
+    const total = votos[0] + votos[1];
+    if (total) {
+      const real = el('div', 'papeleta-real');
+      real.append(el('span', '', `Recuento de verdad, ${total.toLocaleString('es-ES')} ${total === 1 ? 'voto' : 'votos'}`));
+      opciones.forEach((o, i) => {
+        const parte = Math.round((votos[i] / total) * 100);
+        const fila = el('div', 'papeleta-voto');
+        const carril = el('div', 'papeleta-carril');
+        const barra = el('i');
+        barra.style.width = `${parte}%`;
+        carril.append(barra);
+        fila.append(el('b', '', o + (i === miVoto && conPie ? ' (usted)' : '')), el('span', '', `${parte} %`), carril);
+        real.append(fila);
+      });
+      destino.append(real);
+    }
+    if (!conPie) return;
+    const pie = el('div', 'papeleta-pie');
+    const b = el('button', '', 'Compartir');
+    b.onclick = async () => {
+      b.disabled = true;
+      try {
+        const copia = el('section', 'papeleta');
+        pintaPapeleta(copia, false);
+        Foto.ensena(await Foto.haz('', [copia]), `${location.origin}/?referendum`);
+        apunta(['voto_comparte', '']);
+      } catch (e) {
+        console.error(e);
+      }
+      b.disabled = false;
+    };
+    pie.append(b);
+    destino.append(pie);
+  }
+  function vota(i) {
+    miVoto = i;
+    DATOS.referendo.votos[i]++;
+    try { localStorage.setItem('claudillo-voto', `${HOY}|${i}`); } catch { /* modo privado */ }
+    if (DATOS.referendo.id) apunta(['voto', `${DATOS.referendo.id}-${i}`]);
+    Sonidos.toca('sello');
+    pintaPapeleta(papeleta, true);
+    ui.anuncio.textContent = papeleta.innerText;
+  }
+  if (DATOS.referendo) pintaPapeleta(papeleta, true);
+  else papeleta.hidden = true;
+
+  /* ---------- Sonido ---------- */
+  function pintaSonido(si) {
+    $('#sonido').innerHTML = icono(si ? 'voz' : 'mudo');
+    $('#sonido').setAttribute('aria-pressed', si);
+  }
+  pintaSonido(Sonidos.encendido());
+
   /* ---------- Botones sueltos ---------- */
   const estrecha = matchMedia('(max-width: 800px)');
   const cierraCajon = () => document.body.classList.remove('cajon');
@@ -548,13 +629,19 @@ Si estás en otro país, busca su teléfono de ayuda. Y si puedes, cuéntaselo h
     nuevo: () => { muestra(null); cierraCajon(); if (!estrecha.matches) ui.texto.focus(); },
     carne() {
       cierraCajon();
+      const recibido = carneRecibido;
+      carneRecibido = null;
       Carne.abre({
         carne: DATOS.carne,
         enlace: `${location.origin}/?carne`,
-        alExpedir: (c) => apunta(['carne', String(c.id ?? '')]),
+        recibido,
+        alExpedir: (c) => apunta(['carne', String(c.id ?? '')], ...(c.denuncia ? [['denuncia', '']] : [])),
         alCompartir: (c) => apunta(['carne_comparte', String(c.id ?? '')]),
         alCerrar: () => { if (location.search) history.replaceState(null, '', '/'); },
       });
+    },
+    sonido() {
+      pintaSonido(Sonidos.cambia());
     },
     adjuntar: () => avisa('Falta la póliza de tres pesetas.'),
     tema() {
@@ -601,5 +688,6 @@ Si estás en otro país, busca su teléfono de ayuda. Y si puedes, cuéntaselo h
     muestra(null);
     if (vaPorCarne) ACCIONES.carne();
     if (DATOS.abre === 'hoy') papelito.click();
+    if (DATOS.abre === 'referendum') papeleta.scrollIntoView({ block: 'center' });
   }
 })();

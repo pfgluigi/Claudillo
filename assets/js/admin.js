@@ -36,7 +36,7 @@
     });
   });
 
-  document.querySelectorAll('.probar').forEach((b) => {
+  document.querySelectorAll('.probar[data-video]').forEach((b) => {
     b.onclick = () => {
       const li = b.closest('li');
       const abierto = li.querySelector('.video');
@@ -92,6 +92,14 @@
       });
     }
   }));
+
+  /* ---------- Guionista: cada propuesta, como se verá ---------- */
+  document.querySelectorAll('.propuestas li').forEach((li) => {
+    const texto = li.querySelector('textarea');
+    const pintaTexto = () => li.querySelector('.cuerpo').replaceChildren(...Pintor.crear({ tipo: 'texto', texto: texto.value }));
+    texto.addEventListener('input', pintaTexto);
+    pintaTexto();
+  });
 
   /* ---------- Vista previa del carné ---------- */
   const previaCarne = document.getElementById('previa-carne');

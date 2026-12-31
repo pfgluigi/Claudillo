@@ -7,6 +7,7 @@ const WEB = 'https://claudillo.com'; // la miniatura al compartir necesita la di
 
 require_once __DIR__ . '/carne.php';
 require_once __DIR__ . '/bandos.php';
+require_once __DIR__ . '/referendo.php';
 
 /** Datos de config.php, o null si no existe o está mal escrito. */
 function config(): ?array
@@ -98,6 +99,13 @@ function crea_tablas(): void
         articulos TEXT NOT NULL,
         cierre VARCHAR(255) NOT NULL,
         origen VARCHAR(12) NOT NULL)' . $fin);
+    bd()->exec('CREATE TABLE IF NOT EXISTS referendos (
+        id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+        texto VARCHAR(160) NOT NULL,
+        opcion_a VARCHAR(50) NOT NULL,
+        opcion_b VARCHAR(50) NOT NULL,
+        ultimo DATE NULL,
+        activo TINYINT NOT NULL DEFAULT 1)' . $fin);
     bd()->exec('CREATE TABLE IF NOT EXISTS contadores (
         dia DATE NOT NULL,
         que VARCHAR(20) NOT NULL,
@@ -114,12 +122,13 @@ function crea_tablas(): void
 /** Pone al día las tablas creadas con una versión anterior. */
 function actualiza_tablas(array $ajustes): void
 {
-    if (($ajustes['esquema'] ?? 1) >= 4) {
+    if (($ajustes['esquema'] ?? 1) >= 5) {
         return;
     }
     crea_tablas(); // las que falten
     siembra_carne($ajustes);
     siembra_fechas();
+    siembra_referendos();
     try {
         bd()->exec("ALTER TABLE respuestas ADD claves VARCHAR(500) NOT NULL DEFAULT ''");
     } catch (PDOException $e) {
@@ -127,7 +136,7 @@ function actualiza_tablas(array $ajustes): void
             throw $e;
         }
     }
-    guarda_ajuste('esquema', '4');
+    guarda_ajuste('esquema', '5');
 }
 
 function semilla(): array
@@ -246,6 +255,7 @@ function datos_publicos(): array
         }
         $carne = carne_publico($ajustes, true);
         $bando = bando_de(hoy());
+        $referendo = referendo_de_hoy();
     } catch (PDOException $e) {
         if (config() !== null) {
             error_log('Claudillo: sin base de datos: ' . $e->getMessage());
@@ -254,6 +264,9 @@ function datos_publicos(): array
         ['ajustes' => $ajustes, 'respuestas' => $respuestas] = semilla();
         $carne = carne_publico($ajustes, false);
         $bando = bando_de(hoy(), false);
+        $fabrica = referendos_de_fabrica();
+        [$texto, $a, $b] = $fabrica[(int) hoy()->format('z') % count($fabrica)];
+        $referendo = referendo_publico(['id' => 0, 'texto' => $texto, 'opcion_a' => $a, 'opcion_b' => $b], [0, 0]);
     }
     return [
         'respuestas' => array_map(fn ($r) => array_filter(['id' => $r['id'] ?? null, 'claves' => $r['claves'] ?? '']) + ['tipo' => $r['tipo']] + $r['contenido'], $respuestas),
@@ -263,6 +276,7 @@ function datos_publicos(): array
         'saludos' => lineas($ajustes['saludos']),
         'carne' => $carne,
         'hoy' => $bando,
+        'referendo' => $referendo,
         'probVideo' => (int) $ajustes['prob_video'],
         'probTema' => (int) $ajustes['prob_tema'],
     ];

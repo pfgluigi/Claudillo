@@ -31,7 +31,10 @@ Cada respuesta puede llevar `claves`, las palabras que la hacen más probable.
 - `app/tipos.php`: los tipos de respuesta y sus campos.
 - `app/enlaces.php` e `imagen.php`: el enlace de cada respuesta (`/?r=123`) y su miniatura. Usa GD; sin él, sale la general.
 - `app/bandos.php`: el bando del día. `datos/generador.json` son las piezas del generador y `datos/fechas.json`, los días señalados de fábrica.
-- `app/gemini.php`: la petición a la API de Gemini, las normas de tono y la revisión de lo que contesta.
+- `app/gemini.php`: la petición a la API de Gemini, las normas de tono y la revisión de lo que contesta, para el bando y para el guionista de respuestas.
+- `app/referendo.php`: el referéndum del día.
+- `legal.php`: aviso legal. Si la web empieza a guardar o enviar algo nuevo, hay que contarlo ahí.
+- `assets/js/sonidos.js` y `secretos.js`: los efectos y las palabras que los disparan.
 - `app/carne.php`: cargos, examen y textos del carné.
 - `app/contadores.php` y `suma.php`: las estadísticas. Solo totales por día, sin datos de nadie.
 - `app/videos.php`: qué enlaces de vídeo se aceptan.

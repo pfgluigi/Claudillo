@@ -1,7 +1,7 @@
 <?php
 defined('CLAUDILLO') || exit;
 $dentro = isset($_SESSION['id']);
-$secciones = ['respuestas' => ['', 'Respuestas'], 'videos' => ['?p=videos', 'Vídeos'], 'frases' => ['?p=frases', 'Frases'], 'bando' => ['?p=bando', 'Bando'], 'carne' => ['?p=carne', 'Carné'], 'estadisticas' => ['?p=estadisticas', 'Estadísticas'], 'cuenta' => ['?p=cuenta', 'Cuenta']];
+$secciones = ['respuestas' => ['', 'Respuestas'], 'guionista' => ['?p=guionista', 'Guionista'], 'videos' => ['?p=videos', 'Vídeos'], 'frases' => ['?p=frases', 'Frases'], 'bando' => ['?p=bando', 'Bando'], 'referendo' => ['?p=referendo', 'Referéndum'], 'carne' => ['?p=carne', 'Carné'], 'estadisticas' => ['?p=estadisticas', 'Estadísticas'], 'cuenta' => ['?p=cuenta', 'Cuenta']];
 $seccion = ['respuesta' => 'respuestas', 'cargo' => 'carne', 'pregunta' => 'carne', 'bando_editar' => 'bando'][$nombre] ?? $nombre;
 ?>
 <!DOCTYPE html>

@@ -12,6 +12,7 @@ function texto_llano(array $r): string
         'permiso' => 'Claudillo quiere ' . $r['accion'] . '.',
         'error' => $r['titulo'] . "\n" . $r['texto'],
         'animacion' => $r['intro'] . "\n" . $r['pie'],
+        'referendo' => $r['texto'] . "\n" . implode(' / ', $r['opciones']),
         'nodo' => $r['intro'] . "\n" . $r['titulo'] . '.',
         default => $r['texto'],
     };

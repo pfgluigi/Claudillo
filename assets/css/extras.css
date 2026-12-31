@@ -1,0 +1,50 @@
+/* ---------- Papeles de la portada: el bando y el referéndum ---------- */
+.papeles { display: none; }
+.en-portada .papeles { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 18px 26px; margin-top: 30px; }
+.en-portada .papeles .bando-hoy { margin-top: 0; }
+.papeleta { max-width: 100%; padding: 15px 20px 17px; border: 1px solid #D8D2BF; background: #FFFDF6; color: #1C1A16; font: 400 17px/1.35 var(--serif); }
+.papeles .papeleta { flex: 0 1 380px; transform: rotate(.6deg); }
+.papeleta h2 { font: 600 13.5px/1.4 var(--sans); color: #B3261E; }
+.papeleta > p { margin-top: 1px; text-wrap: balance; }
+.papeleta-opciones { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 12px; }
+.papeleta-opciones button, .papeleta-pie button { min-height: 36px; padding: 6px 16px; border: 1px solid #1C1A16; border-radius: 9px; font: 500 14.5px/1.3 var(--sans); }
+.papeleta-opciones button:hover { background: #1C1A16; color: #FFFDF6; }
+.papeleta-oficial { margin-top: 12px !important; font-weight: 650; }
+.papeleta-real { margin-top: 12px; padding-top: 11px; border-top: 1px solid #D8D2BF; font: 400 14px/1.4 var(--sans); }
+.papeleta-real > span { display: block; color: #6A604A; }
+.papeleta-voto { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; margin-top: 8px; }
+.papeleta-voto b { font-weight: 500; }
+.papeleta-carril { grid-column: 1 / -1; height: 8px; background: #EDE7D3; }
+.papeleta-carril i { display: block; height: 8px; background: #B8452A; border-radius: 0 4px 4px 0; }
+.papeleta-pie { margin-top: 14px; }
+.foto .papeleta { padding: 24px 26px 28px; font-size: 22px; }
+.foto .papeleta h2 { font-size: 15px; }
+.foto .papeleta-real { font-size: 16px; }
+
+/* ---------- Palabras secretas ---------- */
+.secreto { position: fixed; inset: 0; z-index: 60; pointer-events: none; overflow: hidden; }
+body > * { transition: filter .8s; }
+body.sin-color > :not(.secreto) { filter: grayscale(1) contrast(1.05); }
+.desmayo { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: 24vh; }
+.desmayo .mascota { width: 170px; }
+.desmayo div { transform-origin: 80% 100%; animation: desmayo 6.5s ease-in forwards; }
+.desmayo p { margin-top: 46px; padding: 8px 16px; border-radius: 10px; background: #1C1A16; color: #FFFDF6; font: 500 15px/1.4 var(--sans); animation: asoma 6.5s forwards; }
+@keyframes desmayo { 0% { transform: translateY(120%); } 7% { transform: none; } 11% { transform: rotate(-4deg); } 14% { transform: rotate(3deg); } 19% { transform: rotate(88deg); } 21% { transform: rotate(82deg); } 23%, 88% { transform: rotate(88deg); opacity: 1; } 100% { transform: rotate(88deg); opacity: 0; } }
+@keyframes asoma { 0%, 26% { opacity: 0; } 32%, 88% { opacity: 1; } 100% { opacity: 0; } }
+.estampida i { position: absolute; right: 100%; width: 74px; animation: estampida 3.4s linear forwards; }
+.estampida .gallina { overflow: visible; animation: brinco .24s steps(2) infinite; transform: scaleX(-1); }
+@keyframes estampida { to { transform: translateX(calc(100vw + 170px)); } }
+@keyframes brinco { 50% { translate: 0 -9px; } }
+.apagon { background: #0D0F1A; animation: apagon 6s forwards; }
+.apagon b { position: absolute; left: 50%; top: 56%; color: #F3F0E6; font: 600 46px/1 var(--serif); opacity: 0; animation: zeta 2.2s .9s ease-out 2; }
+.apagon b:nth-child(2) { animation-delay: 1.5s; font-size: 66px; }
+.apagon b:nth-child(3) { animation-delay: 2.1s; font-size: 90px; }
+@keyframes apagon { 0%, 100% { opacity: 0; } 14%, 80% { opacity: .86; } }
+@keyframes zeta { 0% { opacity: 0; transform: none; } 25% { opacity: 1; } 100% { opacity: 0; transform: translate(90px, -190px); } }
+.riada i { position: absolute; inset: 0; background: #3E86A8; opacity: .72; border-top: 7px solid #8CC3D6; animation: riada 7s ease-in-out forwards; }
+@keyframes riada { 0% { transform: translateY(101%); } 42% { transform: translateY(48%); } 50% { transform: translateY(51%); } 58% { transform: translateY(48%); } 64% { transform: translateY(50%); } 100% { transform: translateY(101%); } }
+
+@media (max-width: 800px) {
+  .en-portada .papeles { flex-direction: column; }
+  .papeles .papeleta { flex: none; width: 100%; }
+}

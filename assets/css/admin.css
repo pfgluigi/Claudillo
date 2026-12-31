@@ -89,7 +89,7 @@ input[type=range] { width: 100%; margin: 6px 0; }
 .admin h2.grupo { font: 600 15px/1.3 var(--sans); margin: 30px 0 6px; }
 .cuantas { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; font-weight: 500; }
 .admin .cuantas input { width: 72px; }
-.opcion { display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px; }
+.opcion { display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px; align-items: start; }
 
 /* Bando */
 .papel .hoja { margin: 0; padding: 28px 30px 32px; }
@@ -100,10 +100,21 @@ input[type=range] { width: 100%; margin: 6px 0; }
 .admin .bloque .herramientas h2 { font: 600 17px/1.3 var(--sans); margin: 0; }
 .bloque .editor { margin-bottom: 20px; }
 
+/* Guionista */
+.guion-pide { display: grid; grid-template-columns: minmax(0, 1fr) auto auto auto; gap: 14px; align-items: end; margin-bottom: 44px; }
+.guion-pide label { display: grid; gap: 7px; font-weight: 500; }
+.propuestas { list-style: none; margin: 0 0 24px; padding: 0; display: grid; gap: 34px; }
+.propuestas li { display: grid; grid-template-columns: 24px minmax(0, 1fr) minmax(0, 1fr); gap: 10px 20px; align-items: start; }
+.propuestas input[type=checkbox] { width: 20px; height: 20px; margin: 10px 0 0; accent-color: var(--acento); }
+.propuestas .campos { display: grid; gap: 8px; }
+.propuestas .cuerpo { padding: 6px 0 0 16px; }
+.propuestas li:not(:has(:checked)) :is(.campos, .cuerpo) { opacity: .5; }
+.barra-fija { position: sticky; bottom: 0; display: flex; align-items: center; gap: 20px; padding: 16px 0; background: var(--fondo); border-top: 1px solid var(--raya); }
+
 /* Estadísticas */
-.cifras { display: grid; grid-template-columns: repeat(5, auto); justify-content: space-between; gap: 28px 32px; margin: 0 0 52px; }
+.cifras { display: grid; grid-template-columns: repeat(6, auto); justify-content: space-between; gap: 28px 24px; margin: 0 0 52px; }
 .cifras dt { color: var(--tenue); }
-.cifras dd { margin: 4px 0 0; font: 400 46px/1.05 var(--serif); letter-spacing: -.03em; }
+.cifras dd { margin: 4px 0 0; font: 400 42px/1.05 var(--serif); letter-spacing: -.03em; }
 .cifras .previo { font: 400 13.5px/1.4 var(--sans); letter-spacing: 0; color: var(--tenue); margin-top: 6px; }
 .bloque { margin-bottom: 56px; }
 .admin :is(.bloque, .editor > section) > h2 { font: 600 17px/1.3 var(--sans); margin-bottom: 16px; }
@@ -158,4 +169,8 @@ input[type=range] { width: 100%; margin: 6px 0; }
   .cifras { grid-template-columns: 1fr 1fr; }
   .cifras dd { font-size: 38px; }
   .opcion { grid-template-columns: 1fr; gap: 10px; }
+  .guion-pide { grid-template-columns: 1fr 1fr; }
+  .guion-pide > :is(:first-of-type, button) { grid-column: 1 / -1; }
+  .propuestas li { grid-template-columns: 24px minmax(0, 1fr); }
+  .propuestas .cuerpo { grid-column: 2; padding-left: 0; }
 }

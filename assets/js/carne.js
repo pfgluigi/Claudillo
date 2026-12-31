@@ -20,8 +20,25 @@ const Carne = (() => {
     return azar(suyos.length ? suyos : cargos) || { cargo: 'Español de a pie', frase: 'Sin cargo, pero con muchas ganas.' };
   }
 
+  /* El carné de una denuncia viaja tras la almohadilla del enlace, que el navegador no manda al servidor.
+     Solo van los dos nombres; el cargo es un número, para que nadie se invente textos. */
+  function codifica({ nombre, denuncia, id, rasgo }) {
+    const bytes = new TextEncoder().encode(JSON.stringify([nombre, denuncia, String(id ?? ''), rasgo]));
+    return btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+  function descifra(almohadilla) {
+    try {
+      const bytes = Uint8Array.from(atob(almohadilla.replace(/^#/, '').replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0));
+      const [nombre, denuncia, id, rasgo] = JSON.parse(new TextDecoder().decode(bytes));
+      const vale = (t) => typeof t === 'string' && t.trim() && t.length <= 40;
+      return vale(nombre) && vale(denuncia) && RASGOS.includes(rasgo) ? { nombre, denuncia, id: String(id), rasgo } : null;
+    } catch {
+      return null;
+    }
+  }
+
   /** El carné, como elemento de la página. */
-  function tarjeta({ nombre, rasgo, cargo, frase }, textos) {
+  function tarjeta({ nombre, rasgo, cargo, frase, denuncia }, textos) {
     const semilla = semillaDe(nombre);
     const c = el('div', 'carne');
     const cab = el('div', 'carne-cab');
@@ -44,7 +61,8 @@ const Carne = (() => {
     campo('Nombre', nombre, nombre.length > 22 ? 'largo' : '');
     campo('Cargo', cargo, 'cargo');
     campo('Afiliado', `N.º ${String((semilla % 1974) + 1).replace(/^(\d)(\d{3})$/, '$1.$2')} de 1.975`, 'medio');
-    campo('Caduca', textos.caduca, 'medio');
+    if (denuncia) campo('Denuncia', denuncia, 'medio');
+    else campo('Caduca', textos.caduca, 'medio');
 
     const pie = el('div', 'carne-pie');
     pie.append(el('p', '', frase), el('span', 'sello', textos.sello));
@@ -53,7 +71,7 @@ const Carne = (() => {
   }
 
   /** Abre la ventanilla. alExpedir y alCompartir reciben el cargo; alCerrar se llama siempre al final. */
-  function abre({ carne: { cargos, preguntas, cuantas, textos }, enlace, alExpedir, alCompartir, alCerrar }) {
+  function abre({ carne: { cargos, preguntas, cuantas, textos }, enlace, recibido, alExpedir, alCompartir, alCerrar }) {
     const ventana = el('dialog', 'ventanilla');
     ventana.setAttribute('aria-labelledby', 'ventanilla-titulo');
     const cerrar = el('button', 'icono ventanilla-cierra');
@@ -66,6 +84,7 @@ const Carne = (() => {
     ventana.onclose = () => { ventana.remove(); alCerrar?.(); };
 
     let nombre = '';
+    let denuncia = null; // quién denuncia, si el carné es para otra persona
     const cabecera = (arriba, titulo) => {
       const h = el('h2', '', titulo);
       h.id = 'ventanilla-titulo';
@@ -74,6 +93,7 @@ const Carne = (() => {
     };
 
     function pideNombre() {
+      denuncia = null;
       const f = el('form', '');
       const campo = el('input', '');
       Object.assign(campo, { name: 'nombre', maxLength: 40, required: true, autocomplete: 'off', placeholder: 'Nombre y, si se atreve, apellidos' });
@@ -90,8 +110,38 @@ const Carne = (() => {
         }
         examina();
       };
-      paso.replaceChildren(...cabecera('Ventanilla 4. Milagrosamente abierta.', '¿A nombre de quién?'), f);
+      const otro = el('button', 'ventanilla-otro', 'Mejor denuncio a otra persona');
+      otro.type = 'button';
+      otro.onclick = pideDenuncia;
+      paso.replaceChildren(...cabecera('Ventanilla 4. Milagrosamente abierta.', '¿A nombre de quién?'), f, otro);
       campo.focus();
+    }
+
+    function pideDenuncia() {
+      const f = el('form', 'ventanilla-denuncia');
+      const caja = (etiqueta, nombreCampo, ayuda, obligatorio) => {
+        const l = el('label', '', etiqueta);
+        const i = el('input', '');
+        Object.assign(i, { name: nombreCampo, maxLength: 40, required: obligatorio, autocomplete: 'off', placeholder: ayuda });
+        l.append(i);
+        f.append(l);
+        return i;
+      };
+      const quien = caja('Denunciado', 'denunciado', 'Su cuñado, por ejemplo', true);
+      const firma = caja('¿Quién lo denuncia?', 'denunciante', 'Un ciudadano ejemplar', false);
+      f.append(el('button', 'ventanilla-boton', 'Presentar pruebas'), el('p', 'ventanilla-nota', 'Los nombres solo van en el enlace que usted mande. A nosotros no nos llegan.'));
+      f.onsubmit = (e) => {
+        e.preventDefault();
+        nombre = quien.value.trim().replace(/\s+/g, ' ');
+        if (!nombre) {
+          quien.value = '';
+          return quien.reportValidity();
+        }
+        denuncia = firma.value.trim().replace(/\s+/g, ' ') || 'Un ciudadano ejemplar';
+        examina();
+      };
+      paso.replaceChildren(...cabecera('Ventanilla 5. Denuncias, con discreción relativa.', '¿A quién denunciamos?'), f);
+      quien.focus();
     }
 
     function examina() {
@@ -110,7 +160,7 @@ const Carne = (() => {
           };
           opciones.append(b);
         });
-        const partes = cabecera(`Pregunta ${i + 1} de ${examen.length}`, texto);
+        const partes = cabecera(`Pregunta ${i + 1} de ${examen.length}${denuncia ? `. Conteste como lo haría ${nombre}` : ''}`, texto);
         paso.replaceChildren(...partes, opciones);
         partes[1].focus();
       };
@@ -121,9 +171,14 @@ const Carne = (() => {
       const mejor = Math.max(...Object.values(puntos));
       // Sin preguntas no hay puntos, y decide el azar
       const rasgo = azar(Object.keys(puntos).filter((r) => puntos[r] === mejor)) || azar(RASGOS);
-      const datos = { ...cargoPara(rasgo, cargos), nombre, rasgo };
+      const datos = { ...cargoPara(rasgo, cargos), nombre, rasgo, denuncia };
       alExpedir?.(datos);
-      const partes = cabecera('Expediente resuelto', textos.entrega);
+      ensena(datos, ...(denuncia ? ['Denuncia admitida a trámite', 'Ya puede enviársela.'] : ['Expediente resuelto', textos.entrega]));
+    }
+
+    function ensena(datos, arriba, titulo) {
+      Sonidos.toca('sello', 600);
+      const partes = cabecera(arriba, titulo);
       const marco = el('div', 'ventanilla-carne');
       marco.append(tarjeta(datos, textos));
       const botones = el('div', 'revelado-botones');
@@ -135,7 +190,20 @@ const Carne = (() => {
         b.onclick = () => hacer(b);
         botones.append(b);
       };
-      boton('Compartir', async (b) => {
+      if (datos.denuncia && !recibido) {
+        const url = `${enlace}#${codifica(datos)}`;
+        boton('Enviárselo', async () => {
+          alCompartir?.(datos);
+          try {
+            if (navigator.share) return await navigator.share({ text: `${datos.nombre}, le han denunciado. Aquí tiene su carné:`, url });
+            await navigator.clipboard.writeText(url);
+            aviso.textContent = 'Enlace copiado. Péguelo donde más duela.';
+          } catch (e) {
+            if (e.name !== 'AbortError') aviso.textContent = url;
+          }
+        });
+      }
+      boton(datos.denuncia && !recibido ? 'Como imagen' : 'Compartir', async (b) => {
         b.disabled = true;
         try {
           Foto.ensena(await Foto.haz('', [tarjeta(datos, textos)]), enlace);
@@ -146,15 +214,33 @@ const Carne = (() => {
         }
         b.disabled = false;
       });
-      boton('Recurrir el resultado', examina);
+      if (recibido) {
+        boton('Recurrir y examinarme yo', () => {
+          recibido = null;
+          pideNombre();
+        });
+        boton('Denunciar a otro', () => {
+          recibido = null;
+          pideDenuncia();
+        });
+      } else {
+        boton(datos.denuncia ? 'Repetir' : 'Recurrir el resultado', examina);
+        if (!datos.denuncia) boton('Denunciar a alguien', pideDenuncia);
+      }
       paso.replaceChildren(...partes, marco, botones, aviso);
       partes[1].focus();
     }
 
     document.body.append(ventana);
     ventana.showModal();
-    pideNombre();
+    if (recibido) {
+      nombre = recibido.nombre;
+      const suyo = cargos.find((c) => String(c.id) === recibido.id) || cargoPara(recibido.rasgo, cargos);
+      ensena({ ...suyo, ...recibido }, `Notificación oficial para ${recibido.nombre}`, 'Le han denunciado.');
+    } else {
+      pideNombre();
+    }
   }
 
-  return { abre, tarjeta, RASGOS };
+  return { abre, tarjeta, descifra, RASGOS };
 })();

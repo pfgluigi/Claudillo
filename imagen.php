@@ -5,6 +5,9 @@ require __DIR__ . '/app/enlaces.php';
 
 if (isset($_GET['hoy'])) {
     $r = ['tipo' => 'bando'] + datos_publicos()['hoy'];
+} elseif (isset($_GET['referendum'])) {
+    $r = datos_publicos()['referendo'];
+    $r = $r ? ['tipo' => 'referendo'] + $r : null;
 } else {
     $r = respuesta_publica($_GET['r'] ?? null);
 }

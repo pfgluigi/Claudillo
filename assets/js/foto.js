@@ -134,7 +134,10 @@ const Foto = (() => {
       ctx.fill();
     }
     const [arriba, abajo] = [parseFloat(css.borderTopWidth), parseFloat(css.borderBottomWidth)];
-    if (arriba && css.borderTopStyle !== 'none') {
+    if (arriba && css.borderTopStyle !== 'none' && !parseFloat(css.borderLeftWidth)) {
+      ctx.fillStyle = css.borderTopColor; // solo una raya por arriba
+      ctx.fillRect(caja.x, caja.y, caja.w, arriba);
+    } else if (arriba && css.borderTopStyle !== 'none') {
       contorno(ctx, { x: caja.x + arriba / 2, y: caja.y + arriba / 2, w: caja.w - arriba, h: caja.h - arriba }, radio - arriba / 2);
       ctx.lineWidth = arriba;
       ctx.strokeStyle = css.borderTopColor;

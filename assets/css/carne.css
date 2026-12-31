@@ -8,6 +8,11 @@
 .ventanilla input::placeholder { color: var(--tenue); opacity: 1; }
 .ventanilla-boton { width: 100%; height: 48px; margin-top: 12px; border-radius: 13px; background: var(--acento); color: light-dark(#fff, #1F1E1D); font-weight: 600; text-align: center; }
 .ventanilla-nota { margin-top: 14px; font-size: 13.5px; color: var(--tenue); }
+.ventanilla-otro { margin-top: 18px; color: var(--tenue); text-decoration: underline; text-underline-offset: 3px; }
+.ventanilla-otro:hover { color: var(--tinta); }
+.ventanilla-denuncia { display: grid; gap: 14px; }
+.ventanilla-denuncia label { display: grid; gap: 6px; font-weight: 500; }
+.ventanilla-denuncia :is(.ventanilla-boton, .ventanilla-nota) { margin-top: 0; }
 .ventanilla-opciones { display: grid; gap: 9px; }
 .ventanilla-opciones button { min-height: 54px; padding: 12px 18px; border: 1px solid var(--raya); border-radius: 13px; background: var(--caja); font-size: 17px; }
 .ventanilla-opciones button:hover { border-color: var(--acento); }

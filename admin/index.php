@@ -353,6 +353,76 @@ switch ($accion) {
         consulta("DELETE FROM ajustes WHERE clave IN ('gemini_clave', 'gemini_modelos', 'gemini_estado', 'gemini_espera')");
         vuelve('?p=bando', 'Clave quitada. Los bandos salen del generador.');
 
+    case 'guion_pedir':
+        $tema = mb_substr(trim(campo('tema')), 0, 200);
+        $tono = isset(TONOS[campo('tono')]) ? campo('tono') : 'normal';
+        $cuantas = in_array((int) campo('cuantas'), [5, 10, 15], true) ? (int) campo('cuantas') : 10;
+        if ($tema === '') {
+            vuelve('?p=guionista', 'Dime sobre qué.', true);
+        }
+        $_SESSION['guion'] = ['tema' => $tema, 'tono' => $tono, 'cuantas' => $cuantas, 'propuestas' => $_SESSION['guion']['propuestas'] ?? []];
+        set_time_limit(150);
+        session_write_close(); // que el resto del panel no se quede esperando
+        try {
+            $propuestas = pide_respuestas($tema, $cuantas, $tono, ajustes());
+            $fallo = '';
+        } catch (GeminiFallo $e) {
+            $fallo = $e->getMessage();
+        }
+        session_start();
+        if ($fallo !== '') {
+            vuelve('?p=guionista', $fallo, true);
+        }
+        $_SESSION['guion']['propuestas'] = $propuestas;
+        vuelve('?p=guionista#propuestas');
+
+    case 'guion_guardar':
+        $n = 0;
+        foreach (is_array($_POST['elegida'] ?? null) ? array_keys($_POST['elegida']) : [] as $i) {
+            $texto = trim(str_replace("\r\n", "\n", (string) ($_POST['texto'][$i] ?? '')));
+            if ($texto === '') {
+                continue;
+            }
+            $claves = implode(', ', array_filter(array_map('trim', explode(',', (string) ($_POST['claves'][$i] ?? '')))));
+            consulta('INSERT INTO respuestas (tipo, contenido, claves) VALUES (?, ?, ?)', ['texto', a_json(['texto' => $texto, 'video' => 'azar']), mb_substr($claves, 0, 500)]);
+            $n++;
+        }
+        if (!$n) {
+            vuelve('?p=guionista#propuestas', 'No has marcado ninguna.', true);
+        }
+        unset($_SESSION['guion']['propuestas']);
+        vuelve('?p=guionista', $n === 1 ? 'Una respuesta nueva en el chat.' : "$n respuestas nuevas en el chat.");
+
+    case 'guion_descartar':
+        unset($_SESSION['guion']['propuestas']);
+        vuelve('?p=guionista');
+
+    case 'referendo_guardar':
+        $f = ['id' => $id, 'texto' => trim(campo('texto')), 'opcion_a' => trim(campo('opcion_a')), 'opcion_b' => trim(campo('opcion_b'))];
+        if (in_array('', $f, true) || mb_strlen($f['texto']) > 160 || mb_strlen($f['opcion_a']) > 50 || mb_strlen($f['opcion_b']) > 50) {
+            vista('referendo', ['titulo' => 'Referéndum', 'f' => $f, 'fallo' => 'Hacen falta la pregunta y las dos opciones.']);
+        }
+        if ($id) {
+            consulta('UPDATE referendos SET texto = ?, opcion_a = ?, opcion_b = ? WHERE id = ?', [$f['texto'], $f['opcion_a'], $f['opcion_b'], $id]);
+        } else {
+            consulta('INSERT INTO referendos (texto, opcion_a, opcion_b) VALUES (?, ?, ?)', [$f['texto'], $f['opcion_a'], $f['opcion_b']]);
+        }
+        vuelve('?p=referendo', 'Referéndum guardado.');
+
+    case 'referendo_activar':
+        consulta('UPDATE referendos SET activo = ? WHERE id = ?', [(int) (campo('valor') === '1'), $id]);
+        vuelve('?p=referendo#f' . $id);
+
+    case 'referendo_hoy':
+        // Los votos que ya hubiera hoy se quedan con su pregunta
+        consulta('UPDATE referendos SET ultimo = NULL WHERE ultimo = ?', [hoy()->format('Y-m-d')]);
+        consulta('UPDATE referendos SET ultimo = ?, activo = 1 WHERE id = ?', [hoy()->format('Y-m-d'), $id]);
+        vuelve('?p=referendo', 'Es el de hoy.');
+
+    case 'referendo_borrar':
+        consulta('DELETE FROM referendos WHERE id = ?', [$id]);
+        vuelve('?p=referendo', 'Referéndum borrado.');
+
     case 'legal_guardar':
         $correo = trim(campo('legal_correo'));
         if ($correo !== '' && !filter_var($correo, FILTER_VALIDATE_EMAIL)) {
@@ -409,6 +479,17 @@ switch ($pide('p')) {
             $p['opciones'] = json_decode($p['opciones'], true);
         }
         vista('pregunta', ['titulo' => 'Pregunta', 'p' => $p ?: ['id' => 0, 'texto' => '', 'opciones' => [], 'activa' => 1], 'fallo' => '']);
+
+    case 'guionista':
+        $guion = ($_SESSION['guion'] ?? []) + ['tema' => '', 'tono' => 'normal', 'cuantas' => 10, 'propuestas' => []];
+        if ($pide('tema') !== '') {
+            $guion['tema'] = mb_substr($pide('tema'), 0, 200);
+        }
+        vista('guionista', ['titulo' => 'Guionista', 'guion' => $guion, 'ajustes' => ajustes()]);
+
+    case 'referendo':
+        $f = $pide('id') === '' ? null : consulta('SELECT * FROM referendos WHERE id = ?', [(int) $pide('id')])->fetch();
+        vista('referendo', ['titulo' => 'Referéndum', 'f' => $f ?: ['id' => 0, 'texto' => '', 'opcion_a' => 'Sí', 'opcion_b' => 'También'], 'fallo' => '']);
 
     case 'bando':
         vista('bando', ['titulo' => 'Bando del día', 'ajustes' => ajustes()]);

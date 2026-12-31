@@ -54,7 +54,9 @@ button > svg:not(.mascota), .nuevo-mas svg { width: 20px; height: 20px; fill: no
 .quema:hover { color: var(--sello); }
 .ficha { display: flex; align-items: center; gap: 10px; border-top: 1px solid var(--raya); margin: 8px -10px -12px; padding: 12px; }
 .avatar { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--tinta); color: var(--fondo); font-weight: 600; }
-.ficha-txt { flex: 1; line-height: 1.3; }
+.ficha-txt { flex: 1; min-width: 0; line-height: 1.3; white-space: nowrap; }
+.ficha { gap: 8px; }
+.ficha .icono { width: 30px; margin-left: -4px; }
 .ficha-txt b { font-weight: 500; display: block; }
 .ficha-txt small { color: var(--tenue); font-size: 12.5px; }
 .velo { display: none; }
