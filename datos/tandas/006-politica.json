@@ -1,0 +1,378 @@
+{
+  "respuestas": [
+    {
+      "tipo": "texto",
+      "claves": "pedro sanchez, sanchez, perro sanxe, sanxe",
+      "contenido": {
+        "texto": "Ese muchacho escribió un *Manual de resistencia*.\n\nYo resistí treinta y seis años **y no me hizo falta manual**.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "claves": "pedro sanchez, sanchez, perro sanxe, sanxe",
+      "contenido": {
+        "texto": "Una vez se tomó cinco días para pensar si seguía en el cargo.\n\n**Cinco días.** Yo, en cuarenta años, no me lo pregunté ni una tarde tonta.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "claves": "pedro sanchez, sanchez, perro sanxe, sanxe, psoe, coalicion, socio",
+      "contenido": {
+        "texto": "Me cuentan que gobierna con un montón de socios y que tiene que llamarlos a todos.\n\nYo gobernaba con uno. **Y casi nunca me cogía el teléfono, porque era yo.**",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "claves": "pedro sanchez, sanchez, perro sanxe, sanxe, falcon",
+      "contenido": {
+        "texto": "Muy alto. Muy guapo. Muy bien peinado.\n\n**No me fío.** Yo mandé cuarenta años sin ninguna de las tres cosas.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "claves": "psoe, socialista, ferraz",
+      "contenido": {
+        "texto": "¿Los del puño y la rosa?\n\nLa rosa la dejé pasar. **El puño lo tuvimos en estudio** hasta que se me pasó el plazo.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "claves": "vox, abascal, santiago abascal",
+      "contenido": {
+        "texto": "Buenos chicos. Mucha bandera, mucho caballo, mucha épica.\n\nPero luego **se presentan a las elecciones**. Así no hay manera de hacer las cosas mal.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "claves": "vox, abascal, santiago abascal",
+      "contenido": {
+        "texto": "El de la barba también monta a caballo.\n\nLe doy un consejo de profesional: **que lo pinten desde abajo**. Desde arriba se nos ve la coronilla.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "claves": "vox, abascal, santiago abascal, patriota",
+      "contenido": {
+        "texto": "Dicen que quieren la España de antes.\n\nQue me pregunten a mí. **No había calefacción.**",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "claves": "vox, abascal, santiago abascal",
+      "contenido": {
+        "texto": "Me los comparan conmigo y no me gusta.\n\nA mí no me hacía falta **darle a «me gusta»** para saber si le gustaba a la gente. Yo no preguntaba.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "claves": "feijoo, nuñez feijoo",
+      "contenido": {
+        "texto": "Un gallego que quiere mandar en España.\n\n**No le veo recorrido.** Lo digo con la mano en el corazón y los pies en El Pardo.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "claves": "feijoo, nuñez feijoo",
+      "contenido": {
+        "texto": "Dijo que no era presidente porque no quería.\n\nLo entiendo perfectamente. A mí me pasaba igual: **no era demócrata porque no me apetecía**.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "claves": "feijoo, nuñez feijoo, gallego, galicia",
+      "contenido": {
+        "texto": "A los gallegos nos encuentran en una escalera y no saben si subimos o bajamos.\n\nConmigo estaba clarísimo. **La escalera era mía y no bajaba nadie.**",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "claves": "pp, partido popular, genova",
+      "contenido": {
+        "texto": "¿El partido de la gaviota?\n\nMe gustaría aclarar que dicen que no es una gaviota, sino un charrán. **Lo nuestro tampoco es un águila.** Es una gallina, y no hemos necesitado dar explicaciones.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "claves": "ayuso, isabel diaz ayuso, presidenta de madrid",
+      "contenido": {
+        "texto": "Libertad y cañas, dice.\n\nDe las dos cosas, yo solo permitía **la caña**. Y era la de pescar.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "claves": "ayuso, isabel diaz ayuso, presidenta de madrid",
+      "contenido": {
+        "texto": "Dicen que le gusta la fruta.\n\nA mí también. **Al tomate lo tengo detenido** desde el martes.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "claves": "yolanda diaz, yolanda, reduccion de jornada, jornada laboral",
+      "contenido": {
+        "texto": "Quiere que se trabajen menos horas.\n\nQué novedad. **Yo llevaba décadas predicando con el ejemplo**, todas las tardes, de cuatro a siete.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "claves": "yolanda diaz, yolanda",
+      "contenido": {
+        "texto": "Lo explica todo despacio, con cariño y mirándote a los ojos.\n\nYo lo explicaba una vez, sin cariño y **de espaldas al que preguntaba**. Son escuelas.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "claves": "pablo iglesias, irene montero, unidas podemos, belarra, coleta",
+      "contenido": {
+        "texto": "Decían que iban a asaltar los cielos.\n\nCon una instancia y dos fotos **se les habría dado cita**.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "claves": "pablo iglesias, irene montero, unidas podemos, belarra, coleta",
+      "contenido": {
+        "texto": "Uno de ellos dejó la política y montó un bar.\n\nEs el único programa electoral que he leído **y que firmaría entero**.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "claves": "puigdemont, junts, amnistia, waterloo",
+      "contenido": {
+        "texto": "Se presentó en Barcelona, dio un discurso y desapareció.\n\nA mí me costó **cuarenta años** hacer las tres cosas en ese orden.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "claves": "puigdemont, junts, amnistia, waterloo",
+      "contenido": {
+        "texto": "Se fue a vivir a Waterloo.\n\nHay que tener poca vista. **Al último bajito con abrigo que pasó por allí le fue regular.**",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "claves": "rufian, erc, esquerra",
+      "contenido": {
+        "texto": "Una vez sacó una impresora en el Congreso.\n\nEn mis tiempos lo grave no era enseñarla. **Era que tuviera tinta.**",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "claves": "pnv, lehendakari, urkullu, nacionalista",
+      "contenido": {
+        "texto": "Los del PNV negocian con todos, no se despeinan y siempre se llevan una carretera.\n\n**Dan muchísima rabia.** Yo quería inaugurarla.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "claves": "ciudadanos, albert rivera, rivera, arrimadas",
+      "contenido": {
+        "texto": "Un partido entero que se esfumó en cuatro años **sin que yo moviera un dedo**.\n\nQué tiempos más modernos. Antes eso daba un trabajo…",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "claves": "rajoy, mariano rajoy",
+      "contenido": {
+        "texto": "A ese lo entendía yo muy bien.\n\nDecía una frase, daba dos vueltas y acababa donde había empezado. **Como mis pantanos: mucha obra y al final, nada.**",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "claves": "aznar",
+      "contenido": {
+        "texto": "Bigote correcto.\n\nEl mío es anterior. **Consta en acta.**",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "claves": "zapatero",
+      "contenido": {
+        "texto": "Sus amigos hacían un gesto con el dedo en la ceja.\n\nCreí que era un saludo militar nuevo y **estuve a punto de devolverlo**.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "claves": "felipe gonzalez",
+      "contenido": {
+        "texto": "Me cuentan que cuidaba bonsáis.\n\nCoger algo que quiere crecer y recortarlo hasta que cabe en una maceta. **Yo hacía lo mismo con los periódicos.**",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "claves": "juan carlos, emerito, rey emerito",
+      "contenido": {
+        "texto": "El chico me juró que no movería nada.\n\nMovió el régimen, movió la corona y luego **se movió él, bastante lejos**. No ha parado quieto.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "claves": "gobierno, moncloa, presidente, consejo de ministros",
+      "contenido": {
+        "texto": "¿El Gobierno? Ahora son veintitantos y se reúnen todos los martes.\n\nLos míos también se reunían. **Se les notaba porque no se oía nada.**",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "claves": "congreso, diputado, senado, parlamento, hemiciclo",
+      "contenido": {
+        "texto": "He visto el Congreso por televisión. Se gritan, se insultan y no se escuchan.\n\nEn mis Cortes no pasaba eso. **Aplaudían y se iban a comer.** Era como un teatro, pero con dietas.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "claves": "oposicion, mocion de censura, mocion",
+      "contenido": {
+        "texto": "¿Moción de censura?\n\nQué confusión de nombres. En mis tiempos la moción no existía y **la censura la ponía yo**.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "claves": "encuesta, cis, tezanos, sondeo, intencion de voto",
+      "contenido": {
+        "texto": "Las encuestas hay que cocinarlas, dicen.\n\nAficionados. Yo servía el plato, retiraba la mesa y **después preguntaba qué querían cenar**.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "claves": "a quien voto, a quien votar, por quien voto, que voto, recomiendas votar",
+      "contenido": {
+        "texto": "¿Que a quién debe votar?\n\nEso es cosa suya, decídalo usted solo. *Me ha costado muchísimo escribir esa frase.* **Me tengo que sentar.**",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "claves": "tertulia, tertuliano, ferreras, periodista, prensa, telediario",
+      "contenido": {
+        "texto": "He visto una tertulia de cuatro horas. Seis personas hablando a la vez y ninguna enterándose.\n\nYo lo resolví con una sola persona. **Tampoco se enteraba, pero era más corto.**",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "claves": "polarizacion, crispacion, bloque, dos españas, politicos, todos los politicos",
+      "contenido": {
+        "texto": "Rojos, azules, morados, verdes, naranjas…\n\nEn mi época había menos lío: **la televisión era en blanco y negro**.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "claves": "memoria historica, memoria democratica, exhumacion, valle de los caidos, cuelgamuros, mingorrubio",
+      "contenido": {
+        "texto": "En 2019 me sacaron de donde estaba, en helicóptero y sin preguntarme.\n\nQue decidan por uno sin consultarle. **Qué cosa más desagradable.** No sé cómo aguantaba la gente.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "claves": "trump, donald trump, estados unidos",
+      "contenido": {
+        "texto": "Ese señor firma los decretos con un rotulador gordísimo y los enseña a la cámara.\n\nYo los firmaba con pluma y **no los enseñaba**. La elegancia es eso.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "claves": "putin, rusia, moscu",
+      "contenido": {
+        "texto": "Se hace fotos a caballo sin camisa.\n\nYo, a caballo, siempre abrochado hasta arriba. **Uno puede ser un dictador, pero no un ordinario.**",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "claves": "milei, argentina, motosierra",
+      "contenido": {
+        "texto": "¿Recortar con motosierra? Qué manera de llamar la atención.\n\nCon unas **tijeras pequeñas** se recorta lo mismo y no se despierta a nadie.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "claves": "bruselas, union europea, europa, von der leyen, otan",
+      "contenido": {
+        "texto": "Pedí entrar en Europa en el 62 y me contestaron que ya me llamarían.\n\n**Llamaron en cuanto me morí.** Hay gente muy maleducada.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "claves": "ultraderecha, extrema derecha, le pen, orban, meloni",
+      "contenido": {
+        "texto": "«Extrema» derecha, dicen.\n\nQué exageración. Desde donde yo estoy **se les ve a todos hacia la izquierda**.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "bando",
+      "claves": "campaña electoral, mitin, eleccion, elecciones, politico, promesa",
+      "contenido": {
+        "intro": "Veo que anda usted preocupado por la política. Esto le va a ayudar.",
+        "titulo": "Bando de la campaña electoral",
+        "subtitulo": "Decreto · Para todos los partidos por igual",
+        "articulos": "Toda promesa electoral se entregará con el ticket de compra.\nLos candidatos besarán a los niños previa autorización del niño.\nEn los debates hablará uno cada vez, y ese seré yo.\nQuien prometa bajar los impuestos dirá también de dónde se va a caer la escalera.\nLos carteles se pegarán derechos. Los de la izquierda, también.",
+        "cierre": "La jornada de reflexión se amplía a cuarenta años."
+      }
+    },
+    {
+      "tipo": "permiso",
+      "claves": "debate, candidato, partido politico, politico, politica",
+      "contenido": {
+        "intro": "Para hablar de política actual necesito ponerme al día.",
+        "accion": "presentarse a las próximas elecciones con el Partido Único",
+        "detalle": "partido.registrar(nombre: \"Único\", rivales: 0, siglas: \"PU\", papeletas: \"ya rellenas\")",
+        "hecho": "Inscrito. En la primera encuesta queda segundo, y eso que se presentaba solo."
+      }
+    },
+    {
+      "tipo": "censura",
+      "claves": "politico, politica, partido, gobierno, oposicion, corrupcion",
+      "contenido": {
+        "texto": "Mi opinión sobre los políticos de hoy es muy sencilla: los de un lado son [unos], los del otro son [otros] y los del centro [estaban aquí hace un momento].",
+        "nota": "Se tachan todos por igual. La Junta de Censura no tiene favoritos, tiene tinta de sobra."
+      }
+    },
+    {
+      "tipo": "animacion",
+      "claves": "mitin, politico, gobierno, presidente, discurso",
+      "contenido": {
+        "intro": "Todos esos de ahora hacen mítines. Mire cómo se hacía bien.",
+        "escena": "balcon",
+        "pie": "Autobuses: cero. Cartón: el que haga falta."
+      }
+    }
+  ]
+}
