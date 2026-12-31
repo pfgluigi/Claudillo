@@ -232,6 +232,29 @@ button > svg:not(.mascota), .nuevo-mas svg { width: 20px; height: 20px; fill: no
 @keyframes paso { 50% { transform: translateY(-1px); } }
 @keyframes llanto { to { transform: translateY(4px); opacity: 0; } }
 
+/* ---------- Compartir como imagen ---------- */
+.foto { position: fixed; left: -10000px; top: 0; min-height: 540px; display: flex; flex-direction: column; justify-content: center; padding: 34px 32px 26px; background: var(--fondo); overflow: visible; }
+.foto *, .foto *::before { animation: none !important; transition: none !important; }
+.foto .pregunta { margin: 0 0 26px auto; font-size: 17px; }
+.foto .cuerpo { font-size: 20px; }
+.foto pre { white-space: pre-wrap; overflow-wrap: anywhere; padding-top: 16px; }
+.foto pre::before { content: none; }
+.foto .hoja { margin: 18px 0 0; }
+.foto .nodo-rayas { display: none; }
+.foto-pie { display: flex; align-items: center; gap: 12px; margin-top: 30px; color: var(--tenue); font-size: 14px; }
+.foto-pie .mascota { width: 44px; }
+.foto-pie strong { flex: 1; color: var(--tinta); font: 600 19px/1 var(--serif); letter-spacing: -.01em; }
+.revelado { max-width: min(460px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: 16px; border: 1px solid var(--raya); border-radius: 18px; background: var(--caja); color: var(--tinta); }
+.revelado[open] { display: flex; flex-direction: column; }
+.revelado::backdrop { background: rgb(0 0 0 / .5); }
+.revelado img { display: block; min-height: 0; max-width: 100%; object-fit: contain; border: 1px solid var(--raya); border-radius: 10px; }
+.revelado-botones { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.revelado-botones button { height: 40px; padding: 0 16px; border-radius: 10px; font-weight: 500; background: var(--pasa); }
+.revelado-botones button:first-child { background: var(--acento); color: light-dark(#fff, #1F1E1D); }
+.revelado-botones button:last-child { background: none; color: var(--tenue); margin-left: auto; }
+.revelado-aviso { font-size: 13.5px; color: var(--tenue); }
+.revelado-aviso:not(:empty) { margin-top: 10px; }
+
 /* ---------- Móvil ---------- */
 @media (max-width: 1100px) {
   .documento { position: fixed; inset: 0 0 0 auto; width: min(480px, 100%); z-index: 20; }

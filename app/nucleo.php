@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 const CLAUDILLO = true;
 const RAIZ = __DIR__ . '/..';
+const WEB = 'https://claudillo.com'; // la miniatura al compartir necesita la dirección completa
 
 /** Datos de config.php, o null si no existe o está mal escrito. */
 function config(): ?array

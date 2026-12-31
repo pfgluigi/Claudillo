@@ -10,6 +10,7 @@ $seccion = $nombre === 'respuesta' ? 'respuestas' : $nombre;
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title><?= e($titulo) ?> · Claudillo</title>
+<link rel="icon" type="image/svg+xml" href="<?= recurso('assets/img/icono.svg') ?>">
 <link rel="stylesheet" href="<?= recurso('assets/css/claudillo.css') ?>">
 <link rel="stylesheet" href="<?= recurso('assets/css/escenas.css') ?>">
 <link rel="stylesheet" href="<?= recurso('assets/css/admin.css') ?>">

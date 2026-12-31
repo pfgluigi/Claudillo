@@ -80,14 +80,20 @@
 
   const sacaNoticiario = creaBolsa(RESPUESTAS.filter(deTipo('nodo')));
 
-  // El vídeo que acompaña a un texto. Sin vídeos en la lista, hace sus veces un noticiario animado
+  // Elige el vídeo que acompaña a un texto y devuelve cómo dibujarlo, o nada.
+  // Sin vídeos en la lista, hace sus veces un noticiario animado
   function videoPara(r) {
-    if (r.tipo !== 'texto' || r.video === 'nunca') return [];
+    if (r.tipo !== 'texto' || r.video === 'nunca') return null;
     const elSuyo = DATOS.videos.find((v) => v.id === r.video);
-    if (elSuyo) return [Nodo.video(elSuyo)];
-    if (!siempreConVideo(r) && (!HAY_VIDEOS || Math.random() * 100 >= DATOS.probVideo)) return [];
-    if (HAY_VIDEOS) return [Nodo.video(sacaVideo())];
-    return RESPUESTAS.some(deTipo('nodo')) ? [Nodo.crear(sacaNoticiario())] : [];
+    if (elSuyo) return () => Nodo.video(elSuyo);
+    if (!siempreConVideo(r) && (!HAY_VIDEOS || Math.random() * 100 >= DATOS.probVideo)) return null;
+    if (HAY_VIDEOS) {
+      const v = sacaVideo();
+      return () => Nodo.video(v);
+    }
+    if (!RESPUESTAS.some(deTipo('nodo'))) return null;
+    const n = sacaNoticiario();
+    return () => Nodo.crear(n);
   }
 
   /* ---------- Escritura palabra a palabra ---------- */
@@ -173,11 +179,19 @@
       abreDocumento,
       alPermitir(hecho) { ui.anuncio.textContent = hecho; alFondo(); },
     });
-    nodos.push(...videoPara(r));
+    const video = videoPara(r);
+    if (video) nodos.push(video());
     await escribe(cuerpo, nodos, vigente);
     if (!vigente()) return interrumpe(msg);
 
-    msg.append(acciones(chat, cuerpo, pregunta, msg));
+    // Para la foto se dibuja todo de nuevo: del bando sale la hoja, y del vídeo, la carátula
+    const paraFoto = () => {
+      const copia = Pintor.crear(r);
+      if (r.tipo === 'bando') copia.splice(1, 1, Pintor.hoja(r));
+      if (video) copia.push(video());
+      return copia;
+    };
+    msg.append(acciones(chat, cuerpo, pregunta, msg, paraFoto));
     const remate = el('div', 'remate');
     remate.innerHTML = Mascota.dibujar();
     remate.append(el('span', '', '1.975 tokens, atados y bien atados'));
@@ -193,7 +207,7 @@
     alFondo();
   }
 
-  function acciones(chat, cuerpo, pregunta, msg) {
+  function acciones(chat, cuerpo, pregunta, msg, paraFoto) {
     const barra = el('div', 'acciones');
     const boton = (ico, nombre, hacer) => {
       const b = el('button', `icono ico-${ico}`);
@@ -214,6 +228,18 @@
       } catch {
         nota.textContent = 'El navegador no deja copiar aquí.';
       }
+    });
+    boton('comparte', 'Compartir como imagen', async (b) => {
+      b.disabled = true;
+      nota.textContent = 'Revelando la foto…';
+      try {
+        Foto.ensena(await Foto.haz(pregunta, paraFoto()));
+        nota.textContent = '';
+      } catch (e) {
+        console.error(e);
+        nota.textContent = 'La foto ha salido movida. Inténtelo otra vez.';
+      }
+      b.disabled = false;
     });
     if ('speechSynthesis' in window) {
       boton('voz', 'Leer con voz aflautada', () => {

@@ -10,6 +10,21 @@ header('X-Content-Type-Options: nosniff');
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Claudillo</title>
+<link rel="icon" type="image/svg+xml" href="<?= recurso('assets/img/icono.svg') ?>">
+<link rel="apple-touch-icon" href="<?= recurso('assets/img/icono-180.png') ?>">
+<link rel="canonical" href="<?= WEB ?>/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Claudillo">
+<meta property="og:url" content="<?= WEB ?>/">
+<meta property="og:title" content="Claudillo, la IA que manda">
+<meta property="og:description" content="Pregúntele lo que quiera. Contestará lo que le dé la gana. Parodia.">
+<meta property="og:image" content="<?= WEB . recurso('assets/img/compartir.png') ?>">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="La mascota de Claudillo, con gorrillo y bigote, saluda sobre una caja de texto">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="La única inteligencia artificial que ya sabe lo que usted debería haber preguntado. Parodia.">
 <link rel="stylesheet" href="<?= recurso('assets/css/claudillo.css') ?>">
 <link rel="stylesheet" href="<?= recurso('assets/css/escenas.css') ?>">
@@ -28,6 +43,7 @@ header('X-Content-Type-Options: nosniff');
     <g id="i-para"><rect x="6" y="6" width="8" height="8" rx="1.500" fill="currentColor"/></g>
     <g id="i-baja"><path d="m6 8 4 4 4-4"/></g>
     <g id="i-copia"><rect x="7" y="7" width="9" height="9" rx="2"/><path d="M13 7V5.500A1.500 1.500 0 0 0 11.500 4h-6A1.500 1.500 0 0 0 4 5.500v6A1.500 1.500 0 0 0 5.500 13H7"/></g>
+    <g id="i-comparte"><path d="M10 12.500V3.500M6.500 7 10 3.500 13.500 7M5 10H4v6.500h12V10h-1"/></g>
     <g id="i-voz"><path d="M4 8v4h2.500L10 15V5L6.500 8zM13 7.500a3.500 3.500 0 0 1 0 5M15 5.500a6.500 6.500 0 0 1 0 9"/></g>
     <g id="i-bien"><path d="M4 9.500h2.500V16H4zM6.500 9.500 9.500 4c1.300 0 2 .9 1.700 2.200L10.700 8.500h4c1 0 1.600.9 1.300 1.800l-1.400 4.500c-.2.700-.8 1.200-1.500 1.200H6.500"/></g>
     <g id="i-otra"><path d="M15.500 8A6 6 0 1 0 16 11.500M16 4.500V8h-3.500"/></g>
@@ -102,6 +118,7 @@ header('X-Content-Type-Options: nosniff');
 <script src="<?= recurso('assets/js/escenas.js') ?>"></script>
 <script src="<?= recurso('assets/js/nodo.js') ?>"></script>
 <script src="<?= recurso('assets/js/pintor.js') ?>"></script>
+<script src="<?= recurso('assets/js/foto.js') ?>"></script>
 <script src="<?= recurso('assets/js/app.js') ?>"></script>
 </body>
 </html>
