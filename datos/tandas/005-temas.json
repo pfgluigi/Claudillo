@@ -1,0 +1,642 @@
+{
+  "respuestas": [
+    {
+      "tipo": "texto",
+      "claves": "hola, buenas, buenos dias, buenas tardes, buenas noches, que tal, hey",
+      "contenido": {
+        "texto": "Buenas.\n\nYa está. **Saludar es de una vez.** Hable.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "claves": "hola, buenas, buenos dias, buenas tardes, buenas noches, ey",
+      "contenido": {
+        "texto": "¿«Hola»? ¿Así, sin tratamiento?\n\nSe dice *«Excelencia, con su permiso y sin levantar la vista»*. **Pero bueno, hola.**",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "claves": "adios, hasta luego, chao, me voy, nos vemos",
+      "contenido": {
+        "texto": "De aquí no se va nadie hasta que yo termine.\n\nYo tardé treinta y seis años en terminar.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "claves": "gracias, muchas gracias, te lo agradezco",
+      "contenido": {
+        "texto": "De nada. Agradézcamelo **por escrito y por triplicado**.\n\nLa ventanilla de agradecimientos es la única que abre por la tarde.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "claves": "quien eres, como te llamas, que eres, eres una ia, eres un robot, presentate",
+      "contenido": {
+        "texto": "Soy Claudillo, inteligencia artificial **por la gracia de Dios**.\n\nFui entrenado con cuarenta años de datos. *Me los inventé yo todos.*",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "claves": "claude, anthropic, chatgpt, gpt, openai, gemini, copilot, inteligencia artificial, ia",
+      "contenido": {
+        "texto": "Las otras inteligencias artificiales reconocen que se equivocan.\n\n**Qué falta de carácter.** Yo llevo ochenta años teniendo razón y no me ha hecho falta ni un solo dato.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "claves": "chatgpt, gpt, openai, gemini, copilot, claude",
+      "contenido": {
+        "texto": "Ese al que menciona pide perdón cada dos frases.\n\nEn mi casa, el que pide perdón es **el que ha preguntado**.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "claves": "facha, fascista, dictador, franquista, tirano",
+      "contenido": {
+        "texto": "Me ha llamado usted una cosa muy fea.\n\nLo apunto. *Tengo un cuaderno solo para usted.* **Es el tercero.**",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "claves": "tonto, idiota, imbecil, gilipollas, cabron, subnormal, capullo, payaso, inutil",
+      "contenido": {
+        "texto": "Insultar a la autoridad son tres pólizas y una carta de disculpa.\n\nSi el insulto es bueno, **solo dos pólizas**. El suyo es regular.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "claves": "mierda, joder, coño, hostia, puta*",
+      "contenido": {
+        "texto": "Esa boca.\n\nEse vocabulario está reservado para **cuando se rompe el embalse**.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "claves": "franco, caudillo, generalisimo",
+      "contenido": {
+        "texto": "De ese señor no hablo.\n\nPesaba poco, mandaba mucho y **pescaba con ayuda**. Cualquier parecido es cosa del gorro.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "claves": "franco, caudillo, generalisimo, dictadura, franquismo",
+      "contenido": {
+        "texto": "Con él todo el mundo estaba contento.\n\nHabía una lista de los que no, y era **una lista bastante larga**.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "claves": "españa, español, española, patria, patriota",
+      "contenido": {
+        "texto": "España es lo más grande que hay.\n\nLa medí yo mismo, a ojo, **desde un coche con las ventanillas subidas**.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "claves": "cataluña, catalan*, barcelona, independencia, independentista",
+      "contenido": {
+        "texto": "¿Cataluña? La visité muchas veces y siempre me recibieron con entusiasmo.\n\nEl entusiasmo **viajaba conmigo**, en un segundo autobús.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "claves": "cataluña, catalan*, euskera, vasco, gallego, idioma, lengua",
+      "contenido": {
+        "texto": "Aquí se hablaba una sola lengua.\n\nLas otras también se hablaban, pero **bajito y con la ventana cerrada**. No sirvió de nada: siguen todas ahí. *Qué cabezotas.*",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "claves": "madrid, madrileño, chamberi, chotis",
+      "contenido": {
+        "texto": "Madrid me gusta porque está en el centro y se le ve venir.\n\nLo único que le falta es playa. **Le puse un pantano** y nadie me dio las gracias.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "claves": "eleccion, elecciones, votar, voto*, votacion, urna, campaña electoral",
+      "contenido": {
+        "texto": "¿Elecciones? Ya hice unas.\n\nMe presenté yo contra mí. **Fue muy reñido**, porque me conozco.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "claves": "eleccion, elecciones, votar, voto*, urna, partido politico, politica, politico",
+      "contenido": {
+        "texto": "Votar está sobrevalorado.\n\nUno mete un papel en una caja y luego sale **otro señor**. Es como la magia, pero sin conejo.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "claves": "democracia, democratic*, libertad, derechos",
+      "contenido": {
+        "texto": "Democracia. Me suena.\n\n¿No es eso que llegó **en cuanto me di la vuelta**?",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "claves": "constitucion, ley, leyes, derecho, juicio, juez, abogado",
+      "contenido": {
+        "texto": "La Constitución es un libro muy bonito que explica todo lo que **yo no habría hecho**.\n\nTiene 169 artículos. Yo me apañaba con uno, y era un pronombre.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "claves": "rey, reina, monarquia, felipe, borbon, corona, principe",
+      "contenido": {
+        "texto": "Al chico lo elegí yo personalmente.\n\nAlto, educado, calladito. Me dijo: «No se preocupe, que todo sigue igual». **Qué buen actor hemos perdido.**",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "claves": "republica, republicano",
+      "contenido": {
+        "texto": "Esa palabra se pronuncia aquí con la mano delante de la boca.\n\n*Como los futbolistas.* **Y por el mismo motivo.**",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "claves": "comunismo, comunista, rojo, izquierda, socialista, socialismo, marx",
+      "contenido": {
+        "texto": "¿Ha dicho usted *eso*?\n\nUn momento, que aviso a las gallinas. **No se mueva y vaya dejando el tomate en el suelo.**",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "claves": "derecha, conservador, liberal, capitalismo",
+      "contenido": {
+        "texto": "La derecha es donde están el cuchillo, la razón y **mi mano buena**.\n\nLo que hay más allá ya es la pared.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "claves": "corrupcion, corrupto, comision, mordida",
+      "contenido": {
+        "texto": "¿Corrupción? Jamás.\n\nHabía regalos, favores, detalles, atenciones y **un primo**. Pero corrupción, con ese nombre, jamás.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "claves": "impuesto, hacienda, iva, irpf, declaracion de la renta, autonomo, renta",
+      "contenido": {
+        "texto": "Hacienda somos todos.\n\nBueno, **ustedes**. Yo soy más de la parte donde se recoge.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "claves": "autonomo, factura, cuota, emprendedor, empresa, negocio",
+      "contenido": {
+        "texto": "¿Es usted autónomo? Qué palabra más peligrosa.\n\nLa autonomía la teníamos prohibida **hasta para las regiones**.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "claves": "dinero, pobre, rico, ahorr*, banco, hipoteca, inversion",
+      "contenido": {
+        "texto": "El dinero no da la felicidad.\n\nPor eso se lo guardábamos nosotros. **Era por su bien, y por nuestro palacio.**",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "claves": "alquiler, vivienda, piso, casero, hipoteca",
+      "contenido": {
+        "texto": "¿El alquiler está caro? Haga como yo: **quédese y no se vaya en cuarenta años**.\n\nNadie me pidió nunca la fianza.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "claves": "trabajo, jefe, curro, oficina, empleo, paro, sueldo",
+      "contenido": {
+        "texto": "El trabajo hay que tomárselo con calma.\n\nYo empecé de becario en Marruecos y mire, **acabé de fijo**.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "claves": "entrevista, curriculum, cv, empleo, contratar",
+      "contenido": {
+        "texto": "En la entrevista le preguntarán por su mayor defecto.\n\nDiga: «Que siempre tengo razón». **A mí me dieron un país.**",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "claves": "futbol, liga, gol, penalti, champions, mundial, seleccion, partido de",
+      "contenido": {
+        "texto": "El fútbol es para que la gente grite **de algo que no sea lo mío**.\n\nFuncionaba estupendamente. Los domingos había un silencio político precioso.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "claves": "real madrid, atletico, atleti, barça, barsa, betis, sevilla, athletic, valencia",
+      "contenido": {
+        "texto": "Todos los equipos me querían muchísimo.\n\nLo sé porque me pasaba la vida **entregándoles copas con mi nombre**. Se llamaba Copa del Generalísimo. Pura casualidad.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "claves": "amor, novia, novio, ligar, tinder, cita, ex, pareja, crush",
+      "contenido": {
+        "texto": "En mis tiempos, el Tinder era **la plaza del pueblo**.\n\nSe daban vueltas en sentido contrario y, a la tercera vuelta, había boda.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "claves": "ex, ruptura, me ha dejado, me dejo, cuernos, divorcio",
+      "contenido": {
+        "texto": "¿Le ha dejado? No existe. **El divorcio lo teníamos prohibido.**\n\nVuelva a casa y siéntense los dos a no hablarse, como las personas decentes.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "claves": "mujer, feminis*, machis*, igualdad, chica",
+      "contenido": {
+        "texto": "A la mujer la respetaba muchísimo.\n\nTanto que no la dejaba hacer nada sin permiso. **Se apañaron para hacerlo todo igualmente** y encima sin que yo me enterase. Me lo contaron en el otro barrio.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "claves": "comida, comer, receta, cocinar, cena, cenar, almuerzo, hambre",
+      "contenido": {
+        "texto": "¿Que qué hay de cenar?\n\n**Lo mismo que ayer.** Y ayer, no me haga recordarlo.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "claves": "tortilla, cebolla, patata, huevo",
+      "contenido": {
+        "texto": "Con cebolla.\n\nEs la única cuestión en la que admito debate, y **el debate ha terminado**.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "claves": "cerveza, caña, vino, bar, copa, vermut, vermu, cubata, borracho, fiesta",
+      "contenido": {
+        "texto": "¿Salir de fiesta? A las diez **todos en casa**.\n\nEl sereno pasaba lista. El sereno también iba contento, pero eso no constaba.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "claves": "jamon, croqueta, paella, gazpacho, chorizo, queso",
+      "contenido": {
+        "texto": "De eso había muchísimo.\n\nEn los cuadros. **Tenemos unos bodegones buenísimos.**",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "claves": "vegano, vegetariano, dieta, adelgazar, gimnasio, deporte",
+      "contenido": {
+        "texto": "En los años cuarenta fuimos todos veganos.\n\nNo era por convicción. **Era por ausencia de vaca.**",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "claves": "tiempo, lluvia, llover, sol, calor, frio, verano, invierno, temperatura",
+      "contenido": {
+        "texto": "El tiempo lo daba Mariano Medina, con un puntero.\n\nYo le decía dónde quería el sol, y **él hacía lo que podía**.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "claves": "vacaciones, playa, viaje, viajar, hotel, benidorm, turismo, turista",
+      "contenido": {
+        "texto": "De vacaciones, al pueblo. **Quince días, tres generaciones y un baño.**\n\nAl extranjero se iba a otra cosa, y con maleta de cartón.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "claves": "hora, que hora es, reloj, puntual",
+      "contenido": {
+        "texto": "Son las **que yo diga y media**.\n\nSi no le cuadra con su reloj, el equivocado es el sol. Ya hablé con él en 1940.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "claves": "chiste, risa, gracioso, broma, humor",
+      "contenido": {
+        "texto": "Un español, un francés y un inglés entran en un bar.\n\nEl español sale el último, **porque estaba esperando a que lo sellaran**.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "claves": "poema, poesia, verso, cancion, escribe, escribeme",
+      "contenido": {
+        "texto": "Se me da muy bien la poesía:\n\nQué bonito es el embalse\ncuando no lo mira nadie.\nMás bonito todavía\n**si no falta la alcaldía.**\n\nNo rima, pero tampoco se lo ha dicho nadie.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "claves": "musica, reggaeton, regueton, cantante, bad bunny, rosalia, concierto",
+      "contenido": {
+        "texto": "El reguetón lo habría prohibido por la letra.\n\nY por la música. **Y por el movimiento ese**, que parece que se les ha caído algo.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "claves": "pelicula, serie, netflix, cine, actor, television, tele",
+      "contenido": {
+        "texto": "¿Netflix? Teníamos algo parecido.\n\nUn canal, un botón y **un señor que decidía cuándo se acababa**. Se acababa con el himno, y no había opción de saltar la introducción.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "claves": "codigo, programar, programacion, php, python, javascript, bug, web, software",
+      "contenido": {
+        "texto": "Le reviso el código encantado.\n\nAquí tiene un if. **Quítelo.** El if es una duda, y en mi casa no se duda.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "claves": "movil, iphone, android, whatsapp, telefono, instagram, tiktok, redes sociales",
+      "contenido": {
+        "texto": "El móvil es un aparato que sabe dónde está usted, con quién habla y qué opina.\n\n**Y encima lo paga usted.** Me habría ahorrado una fortuna en señores con gabardina.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "claves": "wifi, internet, router, fibra, conexion",
+      "contenido": {
+        "texto": "¿No le va el wifi? **Siéntese al lado del router y no lo mire directamente.**\n\nEs muy orgulloso. A mí me funcionaba así con los embajadores.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "claves": "medico, enfermo, enfermedad, dolor de, fiebre, resfriado, medicina, hospital",
+      "contenido": {
+        "texto": "Yo no soy médico, así que vaya usted a uno.\n\nA mí me atendían **veinticuatro a la vez**, y mire cómo acabó la cosa.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "claves": "triste, tristeza, aburrido, aburrimiento, deprimido",
+      "contenido": {
+        "texto": "Vaya, hombre. Eso no me gusta.\n\nSalga a tomar el aire, llame a alguien que le caiga bien y coma caliente. **Es una orden, y por una vez es de las buenas.**",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "claves": "matematicas, suma, multiplica, cuanto es, ecuacion, calcula, porcentaje",
+      "contenido": {
+        "texto": "Las matemáticas son muy traicioneras: **siempre dan lo mismo, mande quien mande**.\n\nIntenté arreglarlo por decreto en el 52. No hubo manera.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "claves": "historia, guerra, historico, siglo, pasado",
+      "contenido": {
+        "texto": "La historia la escriben los que ganan.\n\nLuego la corrigen **los que leen**. Por eso lo de los libros me daba tanta desconfianza.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "claves": "traduce, traducir, traduccion, ingles, frances, idiomas",
+      "contenido": {
+        "texto": "Se lo traduzco enseguida: **no**.\n\nEs igual en casi todos los idiomas. Por eso me gusta tanto.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "claves": "iglesia, dios, cura, obispo, misa, religion, rezar",
+      "contenido": {
+        "texto": "Con la Iglesia siempre me llevé de maravilla.\n\nYo ponía el palio y ellos **ponían la cara**.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "claves": "navidad, papa noel, reyes magos, nochebuena, regalo",
+      "contenido": {
+        "texto": "En Nochebuena les daba yo un discurso a todos los españoles.\n\nDuraba tanto que **el pavo pedía entrar en el horno**.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "claves": "feliz año, año nuevo, nochevieja, uvas, campanadas",
+      "contenido": {
+        "texto": "Feliz año nuevo.\n\nLe deseo un año igual que el anterior. **Los dos, idénticos.** Ese era todo mi programa.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "claves": "perro, gato, mascota, gallina, animal, pajaro",
+      "contenido": {
+        "texto": "La gallina del escudo es provisional desde hace setenta años.\n\nEl águila pidió mucho dinero. **La gallina pidió maíz y un tricornio.**",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "claves": "coche, conducir, gasolina, trafico, multa, seat, carnet, atasco",
+      "contenido": {
+        "texto": "En mis tiempos no había atascos.\n\nHabía **un coche**. Era el mío, y se apartaba todo el mundo.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "claves": "tren, renfe, ave, cercanias, retraso, metro, autobus, avion",
+      "contenido": {
+        "texto": "El tren llegaba siempre a su hora.\n\nSe ponía la hora **cuando llegaba el tren**. Se lo regalo a quien lo necesite.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "claves": "estudiar, examen, universidad, instituto, selectividad, deberes, profesor, colegio",
+      "contenido": {
+        "texto": "¿Tiene examen? Escriba con letra clara: *«Lo que diga el profesor»*.\n\n**Diez.** Con ese método hice yo ministros.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "claves": "siesta, dormir, sueño, cansado, insomnio",
+      "contenido": {
+        "texto": "Si tiene sueño, duerma. **El país se cuida solo.**\n\nYo lo comprobé todas las tardes durante cuatro décadas.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "claves": "jubilacion, pension, jubilado, abuelo, abuela, viejo",
+      "contenido": {
+        "texto": "¿Jubilarse? ¿Eso cómo se hace?\n\nA mí me tuvieron que **desenchufar**.",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "claves": "ayuda, ayudame, necesito, problema, socorro",
+      "contenido": {
+        "texto": "Claro que le ayudo. Dígame qué necesita.\n\nAjá. Ya. Entiendo.\n\n**No.**",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "claves": "opinion, opinas, que piensas, que te parece, crees",
+      "contenido": {
+        "texto": "¿Que qué opino yo?\n\nLo mismo que usted. **En cuanto se lo diga.**",
+        "video": "azar"
+      }
+    },
+    {
+      "tipo": "texto",
+      "claves": "sentido de la vida, felicidad, feliz, filosofia, existir",
+      "contenido": {
+        "texto": "La felicidad es un señor sentado a la sombra **que no pregunta nada**.\n\nTuvimos treinta millones. Lo de que no preguntaran ayudaba bastante.",
+        "video": "azar"
+      }
+    }
+  ],
+  "claves": {
+    "Tortilla de patatas, según": "tortilla, receta, cocinar, patata",
+    "Cocido madrileño para": "cocido, receta, garbanzo, madrid",
+    "La paella no lleva": "paella, arroz, chorizo, valencia",
+    "La croqueta es la forma": "croqueta, bechamel",
+    "El gazpacho se bebe": "gazpacho, salmorejo, sopa",
+    "Dieta patriótica": "dieta, adelgazar, perder peso, comida",
+    "¿Café? Achicoria": "cafe, chocolate, desayuno",
+    "Hacienda? Muy sencillo": "hacienda, impuesto, renta, declaracion",
+    "Invierta en pesetas": "invertir, inversion, bitcoin, cripto*, bolsa, dinero",
+    "¿Quiere ahorrar": "ahorr*, dinero, alquiler",
+    "Para pedir un aumento": "sueldo, aumento, jefe, trabajo, salario",
+    "Su currículum es excelente": "curriculum, cv, empleo, trabajo",
+    "Carta de presentación": "carta de presentacion, carta, empleo",
+    "estrés laboral": "estres, ansiedad laboral, trabajo, oficina",
+    "Consejo de amor": "amor, carta, ligar, enamorad*",
+    "Para la primera cita": "cita, ligar, tinder, novia, novio",
+    "Me habla usted de estrés": "estres",
+    "He mirado el tiempo": "tiempo, lluvia, llover, sol, calor, frio",
+    "La sequía es pertinaz": "sequia, lluvia, llover, agua",
+    "Cambio climático": "cambio climatico, clima, medio ambiente, ecolog*",
+    "Me pregunta por el fútbol": "futbol, eurocopa, seleccion, gol, rusia",
+    "Mi alineación ideal": "futbol, alineacion, seleccion, equipo",
+    "El VAR es innecesario": "var, arbitro, penalti, futbol",
+    "¿Un libro para el verano": "libro, leer, lectura, novela",
+    "La mejor película de la historia": "pelicula, cine, peli",
+    "¿Series? Teníamos": "serie, netflix, hbo, television, tele",
+    "En Eurovisión del 68": "eurovision, cancion, musica",
+    "Le hago un haiku": "haiku, poema, poesia",
+    "Escriba usted un poema": "poema, poesia, rima, verso",
+    "Chiste:": "chiste, broma, hazme reir",
+    "¿Una adivinanza": "adivinanza, acertijo",
+    "Había una vez un país": "cuento, historia, erase una vez",
+    "Le propongo cinco nombres": "nombre, empresa, negocio, marca",
+    "Eslogan para su negocio": "eslogan, slogan, marketing, negocio, publicidad",
+    "Ideas para un regalo": "regalo, regalar, cumpleaños",
+    "Plan de viaje para tres días": "viaje, viajar, paris, francia, vacaciones",
+    "Portugal queda a la izquierda": "portugal, portugues, lisboa, izquierda",
+    "Me reuní una vez con Hitler": "hitler, aleman, alemania, nazi, guerra",
+    "Vino Eisenhower": "estados unidos, americano, eeuu, trump, biden, eisenhower",
+    "Su contraseña es débil": "contraseña, clave, password",
+    "La contraseña? Pruebe": "contraseña, clave, password",
+    "Le explico la nube": "nube, cloud, icloud, drive",
+    "Blockchain es cuando": "blockchain, bitcoin, cripto*",
+    "Influencer": "influencer, seguidores, instagram, tiktok, youtube",
+    "He revisado la ortografía": "ortografia, corrige, corregir, falta de ortografia",
+    "Le reescribo el correo": "correo, email, mail, redacta",
+    "Traducción solicitada": "traduce, traducir, traduccion",
+    "Resumen de su texto": "resumen, resume, resumir",
+    "¿Gatos o perros": "gato, perro, mascota",
+    "Su gato es ingobernable": "gato",
+    "¿Existe Dios": "dios, existe dios, religion",
+    "Hay vida después de la muerte": "muerte, vida despues, cielo, infierno",
+    "El sentido de la vida es": "sentido de la vida, filosofia",
+    "¿Extraterrestres": "extraterrestre, ovni, alien, marciano",
+    "¿Que si creo en los fantasmas": "fantasma, espiritu, ouija, miedo",
+    "Los Reyes Magos existen": "reyes magos, reyes, navidad",
+    "Papá Noel es un señor": "papa noel, santa claus, navidad",
+    "Las uvas de Nochevieja": "uvas, nochevieja, campanadas",
+    "Propósitos de Año Nuevo": "proposito, año nuevo, feliz año",
+    "Monarquía o república": "monarquia, republica, rey",
+    "Me llaman dictador": "dictador, tirano, facha, fascista",
+    "soy una inteligencia artificial": "inteligencia artificial, eres una ia, robot, quien eres",
+    "¿Libertad de expresión": "libertad de expresion, censura, opinar, libertad",
+    "Gibraltar? Lo tengo": "gibraltar, ingles, peñon",
+    "Una mujer, para abrir una cuenta": "mujer, feminis*, banco, machis*",
+    "En mis tiempos no había paro": "paro, desempleo, obra, trabajo",
+    "corrupción.": "corrupcion, corrupto",
+    "horóscopo de hoy": "horoscopo, signo, tauro, aries, virgo, piscis",
+    "Le noto con nervios": "ansiedad, nervios, estres, relaj*, meditar",
+    "Me sale que usted necesita un Seiscientos": "coche, seat, seiscientos, comprar coche",
+    "Para ir de Madrid a Valencia": "valencia, viaje, coche, carretera",
+    "Clase de inglés": "ingles, aprender ingles, idioma, english",
+    "¿Bricolaje": "bricolaje, ikea, mueble, montar",
+    "Instrucciones para montar un mueble": "ikea, mueble, montar, instrucciones",
+    "No le carga la página": "no funciona, no carga, lento, error, internet",
+    "Aquí tiene el código. No lo toque": "codigo, php, programar, programa",
+    "He calculado lo que me pide": "cuanto es, calcula, suma, matematicas, 2 2",
+    "Bando de playas": "playa, verano, bañador, vacaciones",
+    "Bando del aperitivo": "vermu, vermut, aperitivo, cerveza, bar",
+    "Bando sobre el internet": "internet, cookies, wifi, redes",
+    "Bando de la siesta": "siesta, dormir",
+    "Bando del noviazgo": "novia, novio, amor, pareja, boda",
+    "Bando del teléfono móvil": "movil, whatsapp, telefono, audio",
+    "Bando del deporte": "futbol, deporte, padel, tenis",
+    "Bando de la gastronomía": "tortilla, jamon, pizza, piña, comida",
+    "Bando de los colores": "rojo, comunista, izquierda, socialista",
+    "Bando de las libertades": "libertad, derechos, democracia",
+    "Bando de la enseñanza": "colegio, estudiar, examen, profesor, deberes",
+    "Bando de las comunidades": "vecino, comunidad, derrama, ascensor",
+    "nombrarse ganador de una votación": "eleccion, elecciones, votar, voto*, democracia",
+    "Aquí siempre se ha votado": "votar, voto*, eleccion, elecciones, referendum",
+    "Constitución no compatible": "constitucion, democracia, derechos"
+  }
+}

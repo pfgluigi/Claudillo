@@ -52,6 +52,10 @@ defined('CLAUDILLO') || exit;
         </details>
       <?php endif ?>
     <?php endforeach ?>
+    <label>Palabras clave
+      <input name="claves" value="<?= e($r['claves']) ?>" placeholder="fútbol, liga, penalti*">
+      <small>Opcional, separadas por comas. Si alguien escribe una, esta respuesta tiene más papeletas. Dan igual las mayúsculas, las tildes y los plurales; con un asterisco vale cualquier final: «vot*» sirve para voto, votar y votación.</small>
+    </label>
     <label class="marca-casilla"><input type="checkbox" name="activa" value="1" <?= $r['activa'] ? 'checked' : '' ?>> Puede salir en el chat</label>
     <?php if ($fallo): ?><p class="fallo" role="alert"><?= e($fallo) ?></p><?php endif ?>
     <div class="botonera">

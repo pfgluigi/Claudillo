@@ -22,12 +22,14 @@ te dejará crear el usuario otra vez, sin perder las respuestas.
 
 Cada archivo de `datos/tandas/` entra solo en la base de datos tras desplegarse, una única vez.
 Para añadir más, crea otro archivo (`002-….json`); cambiar uno que ya entró no hace nada.
+Cada respuesta puede llevar `claves`, las palabras que la hacen más probable.
 
 ## Dónde está cada cosa
 
 - `index.php`: el chat.
 - `admin/index.php` y `app/vistas/`: el panel.
 - `app/tipos.php`: los tipos de respuesta y sus campos.
+- `app/enlaces.php` e `imagen.php`: el enlace de cada respuesta (`/?r=123`) y su miniatura. Usa GD; sin él, sale la general.
 - `app/videos.php`: qué enlaces de vídeo se aceptan.
 - `assets/js/app.js`: el motor del chat. `pintor.js` dibuja las respuestas, `nodo.js` los vídeos y el noticiario, `escenas.js` las animaciones, `foto.js` la imagen para compartir y `mascota.js` la mascota.
 - `assets/fonts/`: Source Serif 4 e Instrument Sans, con licencia OFL.

@@ -30,7 +30,7 @@
     </form>
     <a class="fila" href="/admin/?p=respuesta&amp;id=<?= $r['id'] ?>">
       <span><?= e(resumen($r['contenido'])) ?></span>
-      <small><?= TIPOS[$r['tipo']][0] ?? e($r['tipo']) ?><?= lleva_video($r['contenido']) ? ', siempre con vídeo' : '' ?></small>
+      <small><?= TIPOS[$r['tipo']][0] ?? e($r['tipo']) ?><?= lleva_video($r['contenido']) ? ', siempre con vídeo' : '' ?><?= $r['claves'] !== '' ? '. Si dicen: ' . e($r['claves']) : '' ?></small>
     </a>
     <form method="post" action="/admin/" data-confirma="¿Borrar esta respuesta? No se puede deshacer. Si solo quieres que no salga, apágala.">
       <?= csrf() ?><input type="hidden" name="id" value="<?= $r['id'] ?>">

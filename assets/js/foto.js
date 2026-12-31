@@ -22,7 +22,8 @@ const Foto = (() => {
     const pie = el('div', 'foto-pie');
     pie.innerHTML = Mascota.dibujar();
     pie.append(el('strong', '', 'claudillo.com'), el('span', '', 'Parodia'));
-    hoja.append(el('div', 'pregunta', corta), cuerpo, pie);
+    if (corta) hoja.append(el('div', 'pregunta', corta));
+    hoja.append(cuerpo, pie);
     return hoja;
   }
 
@@ -184,12 +185,12 @@ const Foto = (() => {
     }
   }
 
-  /** Enseña la foto con los botones que este navegador admita. */
-  function ensena(blob) {
+  /** Enseña la foto con los botones que este navegador admita, y el enlace de la respuesta si lo tiene. */
+  function ensena(blob, enlace) {
     const archivo = new File([blob], 'claudillo.png', { type: 'image/png' });
     const url = URL.createObjectURL(blob);
     const ventana = el('dialog', 'revelado');
-    ventana.setAttribute('aria-label', 'Compartir como imagen');
+    ventana.setAttribute('aria-label', 'Compartir la respuesta');
     const img = el('img', '');
     img.src = url;
     img.alt = 'La pregunta y la respuesta, listas para compartir';
@@ -202,7 +203,8 @@ const Foto = (() => {
       b.onclick = hacer;
       botones.append(b);
     };
-    if (navigator.canShare?.({ files: [archivo] })) {
+    const compartible = navigator.canShare?.({ files: [archivo] });
+    if (compartible) {
       boton('Compartir', () => navigator.share({ files: [archivo] }).catch((e) => {
         if (e.name !== 'AbortError') aviso.textContent = 'No se ha podido compartir. Prueba a descargarla.';
       }));
@@ -213,8 +215,14 @@ const Foto = (() => {
       a.download = archivo.name;
       a.click();
     });
-    if (window.ClipboardItem && navigator.clipboard?.write) {
-      boton('Copiar', () => navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })])
+    if (enlace && navigator.clipboard) {
+      boton('Copiar enlace', () => navigator.clipboard.writeText(enlace)
+        .then(() => (aviso.textContent = `Copiado: ${enlace}`))
+        .catch(() => (aviso.textContent = enlace)));
+    }
+    // En el móvil sobra: para eso está Compartir
+    if (!compartible && window.ClipboardItem && navigator.clipboard?.write) {
+      boton('Copiar imagen', () => navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })])
         .then(() => (aviso.textContent = 'Copiada. Ya la puedes pegar.'))
         .catch(() => (aviso.textContent = 'Este navegador no deja copiar imágenes.')));
     }

@@ -59,6 +59,7 @@ function crea_tablas(): void
         tipo VARCHAR(20) NOT NULL,
         contenido MEDIUMTEXT NOT NULL,
         activa TINYINT NOT NULL DEFAULT 1,
+        claves VARCHAR(500) NOT NULL DEFAULT \'\',
         creada TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP)' . $fin);
     bd()->exec('CREATE TABLE IF NOT EXISTS videos (
         id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
@@ -81,6 +82,22 @@ function crea_tablas(): void
         ip VARCHAR(45) NOT NULL,
         momento TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
         KEY por_ip (ip, momento))' . $fin);
+}
+
+/** Pone al día las tablas creadas con una versión anterior. */
+function actualiza_tablas(array $ajustes): void
+{
+    if (($ajustes['esquema'] ?? 1) >= 2) {
+        return;
+    }
+    try {
+        bd()->exec("ALTER TABLE respuestas ADD claves VARCHAR(500) NOT NULL DEFAULT ''");
+    } catch (PDOException $e) {
+        if (($e->errorInfo[1] ?? 0) !== 1060) { // 1060: la columna ya estaba
+            throw $e;
+        }
+    }
+    guarda_ajuste('esquema', '2');
 }
 
 function semilla(): array
@@ -131,7 +148,11 @@ function importa_tandas(array $ajustes): void
                         $id = consulta('SELECT id FROM videos WHERE url = ?', [$r['contenido']['video']])->fetchColumn();
                         $r['contenido']['video'] = $id ? "v$id" : 'siempre';
                     }
-                    consulta('INSERT INTO respuestas (tipo, contenido) VALUES (?, ?)', [$r['tipo'], a_json($r['contenido'])]);
+                    consulta('INSERT INTO respuestas (tipo, contenido, claves) VALUES (?, ?, ?)', [$r['tipo'], a_json($r['contenido']), $r['claves'] ?? '']);
+                }
+                // Palabras clave para respuestas que ya estaban, reconocidas por un trozo de su texto
+                foreach ($tanda['claves'] ?? [] as $trozo => $claves) {
+                    consulta("UPDATE respuestas SET claves = ? WHERE claves = '' AND INSTR(contenido, ?) > 0", [$claves, $trozo]);
                 }
             }
             bd()->commit();
@@ -186,9 +207,10 @@ function datos_publicos(): array
     $videos = [];
     try {
         $ajustes = ajustes();
+        actualiza_tablas($ajustes);
         importa_tandas($ajustes);
-        $filas = consulta('SELECT tipo, contenido FROM respuestas WHERE activa = 1')->fetchAll();
-        $respuestas = array_map(fn ($f) => ['tipo' => $f['tipo'], 'contenido' => json_decode($f['contenido'], true)], $filas);
+        $filas = consulta('SELECT id, tipo, contenido, claves FROM respuestas WHERE activa = 1')->fetchAll();
+        $respuestas = array_map(fn ($f) => ['id' => (int) $f['id'], 'claves' => $f['claves'], 'contenido' => json_decode($f['contenido'], true)] + $f, $filas);
         foreach (consulta('SELECT id, titulo, embed, directo, vertical FROM videos WHERE activo = 1') as $v) {
             $videos[] = ['id' => 'v' . $v['id'], 'titulo' => $v['titulo'], 'embed' => $v['embed'], 'directo' => (bool) $v['directo'], 'vertical' => (bool) $v['vertical']];
         }
@@ -199,13 +221,28 @@ function datos_publicos(): array
         ['ajustes' => $ajustes, 'respuestas' => $respuestas] = semilla();
     }
     return [
-        'respuestas' => array_map(fn ($r) => ['tipo' => $r['tipo']] + $r['contenido'], $respuestas),
+        'respuestas' => array_map(fn ($r) => array_filter(['id' => $r['id'] ?? null, 'claves' => $r['claves'] ?? '']) + ['tipo' => $r['tipo']] + $r['contenido'], $respuestas),
         'videos' => $videos,
         'pensando' => lineas($ajustes['pensando']),
         'pensamientos' => lineas($ajustes['pensamientos']),
         'saludos' => lineas($ajustes['saludos']),
         'probVideo' => (int) $ajustes['prob_video'],
+        'probTema' => (int) $ajustes['prob_tema'],
     ];
+}
+
+/** Una respuesta encendida, por su número. Null si no existe, está apagada o no hay base de datos. */
+function respuesta_publica(mixed $id): ?array
+{
+    if (!is_string($id) || !ctype_digit($id)) {
+        return null;
+    }
+    try {
+        $f = consulta('SELECT id, tipo, contenido FROM respuestas WHERE id = ? AND activa = 1', [$id])->fetch();
+    } catch (PDOException) {
+        return null;
+    }
+    return $f ? ['id' => (int) $f['id'], 'tipo' => $f['tipo']] + json_decode($f['contenido'], true) : null;
 }
 
 function e(?string $texto): string

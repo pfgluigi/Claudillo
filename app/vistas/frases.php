@@ -12,5 +12,8 @@ $bloques = [
   <?php foreach ($bloques as $clave => [$etiqueta, $ayuda, $filas]): ?>
     <label><?= $etiqueta ?><small><?= e($ayuda) ?></small><textarea name="<?= $clave ?>" rows="<?= $filas ?>"><?= "\n" . e($ajustes[$clave]) ?></textarea></label>
   <?php endforeach ?>
+  <label>Cuándo hace caso<small>Si alguien escribe una palabra clave, cuántas veces contesta con una respuesta sobre ese tema. El resto, al azar.</small>
+    <span class="frecuencia"><output id="tema"><?= (int) $ajustes['prob_tema'] ?></output> % de las veces</span>
+    <input type="range" name="prob_tema" min="0" max="100" step="5" value="<?= (int) $ajustes['prob_tema'] ?>" data-muestra="tema"></label>
   <div class="botonera"><button class="principal-boton" name="accion" value="frases_guardar">Guardar frases</button></div>
 </form>

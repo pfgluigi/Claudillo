@@ -1,6 +1,23 @@
 <?php
 require __DIR__ . '/app/nucleo.php';
+require __DIR__ . '/app/enlaces.php';
 $datos = datos_publicos();
+// Con /?r=123 se abre esa respuesta y la miniatura lleva su texto
+$abre = respuesta_publica($_GET['r'] ?? null);
+$datos['abre'] = $abre['id'] ?? null;
+$mini = $abre ? [
+    'url' => WEB . '/?r=' . $abre['id'],
+    'titulo' => titular($abre),
+    'texto' => 'Lo ha dicho Claudillo. Ahora pregúntele usted lo suyo. Parodia.',
+    'imagen' => WEB . '/imagen.php?r=' . $abre['id'] . '&v=' . crc32(a_json($abre)),
+    'alt' => 'Una respuesta de Claudillo',
+] : [
+    'url' => WEB . '/',
+    'titulo' => 'Claudillo, la IA que manda',
+    'texto' => 'Pregúntele lo que quiera. Contestará lo que le dé la gana. Parodia.',
+    'imagen' => WEB . recurso('assets/img/compartir.png'),
+    'alt' => 'La mascota de Claudillo, con gorrillo y bigote, saluda sobre una caja de texto',
+];
 header('Cache-Control: no-cache');
 header('X-Content-Type-Options: nosniff');
 ?>
@@ -16,16 +33,17 @@ header('X-Content-Type-Options: nosniff');
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
 <meta property="og:site_name" content="Claudillo">
-<meta property="og:url" content="<?= WEB ?>/">
-<meta property="og:title" content="Claudillo, la IA que manda">
-<meta property="og:description" content="Pregúntele lo que quiera. Contestará lo que le dé la gana. Parodia.">
-<meta property="og:image" content="<?= WEB . recurso('assets/img/compartir.png') ?>">
+<meta property="og:url" content="<?= e($mini['url']) ?>">
+<meta property="og:title" content="<?= e($mini['titulo']) ?>">
+<meta property="og:description" content="<?= e($mini['texto']) ?>">
+<meta property="og:image" content="<?= e($mini['imagen']) ?>">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="La mascota de Claudillo, con gorrillo y bigote, saluda sobre una caja de texto">
+<meta property="og:image:alt" content="<?= e($mini['alt']) ?>">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="La única inteligencia artificial que ya sabe lo que usted debería haber preguntado. Parodia.">
+<script>try { document.documentElement.style.colorScheme = localStorage.getItem('claudillo-tema') || ''; } catch {}</script>
 <link rel="stylesheet" href="<?= recurso('assets/css/claudillo.css') ?>">
 <link rel="stylesheet" href="<?= recurso('assets/css/escenas.css') ?>">
 </head>
@@ -66,6 +84,7 @@ header('X-Content-Type-Options: nosniff');
   </nav>
   <h2 class="lateral-tit">Expedientes recientes</h2>
   <div class="recientes" id="recientes"></div>
+  <button class="quema" id="quema" data-accion="quemar" hidden>Quemar los expedientes</button>
   <div class="ficha">
     <span class="avatar" aria-hidden="true">E</span>
     <span class="ficha-txt"><b>Español de a pie</b><small>Plan de Estabilización</small></span>

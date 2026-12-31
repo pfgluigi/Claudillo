@@ -50,6 +50,8 @@ button > svg:not(.mascota), .nuevo-mas svg { width: 20px; height: 20px; fill: no
 .recientes button { display: block; width: 100%; padding: 6px 8px; border-radius: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .recientes button:focus-visible { outline-offset: -2px; }
 .recientes .activo { background: var(--pasa); font-weight: 500; }
+.quema { align-self: flex-start; margin-top: 6px; padding: 6px 8px; border-radius: 8px; font-size: 13px; color: var(--tenue); }
+.quema:hover { color: var(--sello); }
 .ficha { display: flex; align-items: center; gap: 10px; border-top: 1px solid var(--raya); margin: 8px -10px -12px; padding: 12px; }
 .avatar { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--tinta); color: var(--fondo); font-weight: 600; }
 .ficha-txt { flex: 1; line-height: 1.3; }
@@ -128,6 +130,7 @@ button > svg:not(.mascota), .nuevo-mas svg { width: 20px; height: 20px; fill: no
 .pensando .mascota { width: 38px; }
 .pensando-frase { font: italic 400 17px/1.3 var(--serif); }
 .pensando-cuenta { font: 12.5px/1 var(--mono); color: var(--tenue); font-variant-numeric: tabular-nums; }
+.recado { margin-bottom: 16px; color: var(--tenue); font-size: 14.5px; }
 .idea { margin-bottom: 14px; color: var(--tenue); font-size: 14.5px; }
 .idea summary { cursor: pointer; width: fit-content; }
 .idea summary:hover { color: var(--tinta); }

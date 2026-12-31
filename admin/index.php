@@ -143,6 +143,7 @@ if (!isset($_SESSION['id'])) {
     vista('entrar', ['titulo' => 'Entrar', 'fallo' => $fallo ?? '']);
 }
 
+actualiza_tablas(ajustes());
 importa_tandas(ajustes());
 
 /* ---------- Acciones ---------- */
@@ -160,13 +161,17 @@ switch ($accion) {
         }
         [$contenido, $fallo] = lee_contenido($tipo, $_POST);
         $activa = (int) (campo('activa') === '1');
+        $claves = implode(', ', array_filter(array_map('trim', preg_split('/[,\n]/', campo('claves')))));
+        if (mb_strlen($claves) > 500) {
+            $fallo ??= 'Demasiadas palabras clave: caben 500 letras.';
+        }
         if ($fallo) {
-            vista('respuesta', ['titulo' => 'Respuesta', 'r' => compact('id', 'tipo', 'contenido', 'activa'), 'fallo' => $fallo]);
+            vista('respuesta', ['titulo' => 'Respuesta', 'r' => compact('id', 'tipo', 'contenido', 'activa', 'claves'), 'fallo' => $fallo]);
         }
         if ($id) {
-            consulta('UPDATE respuestas SET contenido = ?, activa = ? WHERE id = ? AND tipo = ?', [a_json($contenido), $activa, $id, $tipo]);
+            consulta('UPDATE respuestas SET contenido = ?, activa = ?, claves = ? WHERE id = ? AND tipo = ?', [a_json($contenido), $activa, $claves, $id, $tipo]);
         } else {
-            consulta('INSERT INTO respuestas (tipo, contenido, activa) VALUES (?, ?, ?)', [$tipo, a_json($contenido), $activa]);
+            consulta('INSERT INTO respuestas (tipo, contenido, activa, claves) VALUES (?, ?, ?, ?)', [$tipo, a_json($contenido), $activa, $claves]);
         }
         vuelve('', $activa ? 'Guardada. Ya puede salir en el chat.' : 'Guardada, pero apagada: no sale en el chat.');
 
@@ -205,6 +210,7 @@ switch ($accion) {
         foreach (['pensando', 'pensamientos', 'saludos'] as $clave) {
             guarda_ajuste($clave, implode("\n", lineas(campo($clave))));
         }
+        guarda_ajuste('prob_tema', (string) max(0, min(100, (int) campo('prob_tema'))));
         vuelve('?p=frases', 'Frases guardadas.');
 
     case 'clave_cambiar':
@@ -225,13 +231,13 @@ $pide = fn (string $n) => is_string($_GET[$n] ?? null) ? $_GET[$n] : '';
 switch ($pide('p')) {
     case 'respuesta':
         if ($pide('id') !== '') {
-            $r = consulta('SELECT id, tipo, contenido, activa FROM respuestas WHERE id = ?', [(int) $pide('id')])->fetch()
+            $r = consulta('SELECT id, tipo, contenido, activa, claves FROM respuestas WHERE id = ?', [(int) $pide('id')])->fetch()
                 ?: vuelve('', 'Esa respuesta ya no existe.', true);
             $r['contenido'] = json_decode($r['contenido'], true);
             vista('respuesta', ['titulo' => 'Editar respuesta', 'r' => $r, 'fallo' => '']);
         }
         $tipo = isset(TIPOS[$pide('tipo')]) ? $pide('tipo') : 'texto';
-        vista('respuesta', ['titulo' => 'Nueva respuesta', 'r' => ['id' => 0, 'tipo' => $tipo, 'contenido' => [], 'activa' => 1], 'fallo' => '']);
+        vista('respuesta', ['titulo' => 'Nueva respuesta', 'r' => ['id' => 0, 'tipo' => $tipo, 'contenido' => [], 'activa' => 1, 'claves' => ''], 'fallo' => '']);
 
     case 'videos':
         $v = $pide('id') === '' ? null : consulta('SELECT id, titulo, url FROM videos WHERE id = ?', [(int) $pide('id')])->fetch();
@@ -246,11 +252,11 @@ switch ($pide('p')) {
     default:
         $q = trim($pide('q'));
         $tipo = isset(TIPOS[$pide('tipo')]) ? $pide('tipo') : '';
-        $todas = consulta('SELECT id, tipo, contenido, activa FROM respuestas ORDER BY id DESC')->fetchAll();
+        $todas = consulta('SELECT id, tipo, contenido, activa, claves FROM respuestas ORDER BY id DESC')->fetchAll();
         $lista = [];
         foreach ($todas as $r) {
             $r['contenido'] = json_decode($r['contenido'], true);
-            if (($tipo === '' || $r['tipo'] === $tipo) && ($q === '' || mb_stripos(implode("\n", $r['contenido']), $q) !== false)) {
+            if (($tipo === '' || $r['tipo'] === $tipo) && ($q === '' || mb_stripos(implode("\n", $r['contenido']) . "\n" . $r['claves'], $q) !== false)) {
                 $lista[] = $r;
             }
         }
