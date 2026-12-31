@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Claudillo</title>
+<meta name="description" content="La única inteligencia artificial que ya sabe lo que usted debería haber preguntado. Parodia.">
+<link rel="stylesheet" href="assets/css/claudillo.css">
+</head>
+<body class="en-portada">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="i-mas"><path d="M10 4v12M4 10h12"/></g>
+    <g id="i-panel"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M8 4v12"/></g>
+    <g id="i-chats"><path d="M3.5 13.5V6A2 2 0 0 1 5.500 4h9a2 2 0 0 1 2 2v5.500a2 2 0 0 1-2 2H7.500l-4 3z"/></g>
+    <g id="i-presa"><path d="M4 4h12M5.500 4 4 16h12L14.500 4M7 8h6M6.500 12h7"/></g>
+    <g id="i-cine"><rect x="3" y="5" width="14" height="10" rx="1.500"/><path d="m8.500 8 3.500 2-3.500 2z"/></g>
+    <g id="i-doc"><path d="M5 3h7l3.500 3.500V17H5zM12 3v4h3.500M8 10.500h5M8 13.500h5"/></g>
+    <g id="i-sube"><path d="M10 16V4.500M5 9.500l5-5 5 5"/></g>
+    <g id="i-para"><rect x="6" y="6" width="8" height="8" rx="1.500" fill="currentColor"/></g>
+    <g id="i-baja"><path d="m6 8 4 4 4-4"/></g>
+    <g id="i-copia"><rect x="7" y="7" width="9" height="9" rx="2"/><path d="M13 7V5.500A1.500 1.500 0 0 0 11.500 4h-6A1.500 1.500 0 0 0 4 5.500v6A1.500 1.500 0 0 0 5.500 13H7"/></g>
+    <g id="i-voz"><path d="M4 8v4h2.500L10 15V5L6.500 8zM13 7.500a3.500 3.500 0 0 1 0 5M15 5.500a6.500 6.500 0 0 1 0 9"/></g>
+    <g id="i-bien"><path d="M4 9.500h2.500V16H4zM6.500 9.500 9.500 4c1.300 0 2 .9 1.700 2.200L10.700 8.500h4c1 0 1.600.9 1.300 1.800l-1.400 4.500c-.2.700-.8 1.200-1.500 1.200H6.500"/></g>
+    <g id="i-otra"><path d="M15.500 8A6 6 0 1 0 16 11.500M16 4.500V8h-3.500"/></g>
+    <g id="i-cierra"><path d="m5 5 10 10M15 5 5 15"/></g>
+    <g id="i-tema"><circle cx="10" cy="10" r="6"/><path d="M10 4a6 6 0 0 1 0 12z" fill="currentColor"/></g>
+    <g id="i-tabla"><rect x="3.500" y="4" width="13" height="12" rx="1.500"/><path d="M3.500 8h13M10 8v8"/></g>
+  </defs>
+</svg>
+
+<aside class="lateral" id="lateral" aria-label="Conversaciones">
+  <div class="lateral-cab">
+    <span class="marca">Claudillo</span>
+    <button class="icono" data-accion="lateral" aria-label="Cerrar la barra lateral"><svg viewBox="0 0 20 20"><use href="#i-panel"/></svg></button>
+  </div>
+  <nav class="menu">
+    <button class="nuevo" data-accion="nuevo"><span class="nuevo-mas"><svg viewBox="0 0 20 20"><use href="#i-mas"/></svg></span>Nueva audiencia</button>
+    <button data-pide="permiso"><svg viewBox="0 0 20 20"><use href="#i-presa"/></svg>Pantanos</button>
+    <button data-pide="nodo"><svg viewBox="0 0 20 20"><use href="#i-cine"/></svg>Noticiario</button>
+    <button data-pide="bando"><svg viewBox="0 0 20 20"><use href="#i-doc"/></svg>Bandos</button>
+  </nav>
+  <h2 class="lateral-tit">Expedientes recientes</h2>
+  <div class="recientes" id="recientes"></div>
+  <div class="ficha">
+    <span class="avatar" aria-hidden="true">E</span>
+    <span class="ficha-txt"><b>Español de a pie</b><small>Plan de Estabilización</small></span>
+    <button class="icono" data-accion="tema" aria-label="Cambiar entre tema claro y oscuro"><svg viewBox="0 0 20 20"><use href="#i-tema"/></svg></button>
+  </div>
+</aside>
+<div class="velo" data-accion="lateral"></div>
+
+<main class="principal">
+  <header class="barra">
+    <button class="icono abre-lateral" data-accion="lateral" aria-label="Abrir la barra lateral"><svg viewBox="0 0 20 20"><use href="#i-panel"/></svg></button>
+    <h1 class="titulo-chat" id="titulo-chat"></h1>
+  </header>
+
+  <div class="rollo" id="rollo">
+    <div class="hilo-hueco" id="hilo"></div>
+  </div>
+
+  <div class="zona-caja">
+    <p class="saludo" id="saludo"></p>
+    <form class="caja" id="caja">
+      <button type="button" class="percha" id="percha" aria-label="Saludar a Claudillo"></button>
+      <label class="sr" for="texto">Mensaje para Claudillo</label>
+      <textarea id="texto" rows="1" placeholder="Escriba su instancia…" autocomplete="off"></textarea>
+      <div class="caja-pie">
+        <button type="button" class="icono" data-accion="adjuntar" aria-label="Adjuntar póliza"><svg viewBox="0 0 20 20"><use href="#i-mas"/></svg></button>
+        <span class="aviso-caja" id="aviso-caja" role="status"></span>
+        <div class="modelo-caja">
+          <button type="button" class="modelo" id="modelo" aria-haspopup="true" aria-expanded="false"><span id="modelo-nombre">Opus Dei 4.7</span><svg viewBox="0 0 20 20"><use href="#i-baja"/></svg></button>
+          <div class="modelos" id="modelos" hidden></div>
+        </div>
+        <button class="enviar" id="enviar" aria-label="Enviar" disabled><svg viewBox="0 0 20 20"><use href="#i-sube"/></svg></button>
+      </div>
+    </form>
+    <div class="fichas-rapidas">
+      <button data-pide="permiso"><svg viewBox="0 0 20 20"><use href="#i-presa"/></svg>Inaugurar algo</button>
+      <button data-pide="nodo"><svg viewBox="0 0 20 20"><use href="#i-cine"/></svg>Ver el noticiario</button>
+      <button data-pide="bando"><svg viewBox="0 0 20 20"><use href="#i-doc"/></svg>Redactar un bando</button>
+      <button data-pide="comparativa"><svg viewBox="0 0 20 20"><use href="#i-tabla"/></svg>Comparar regímenes</button>
+    </div>
+    <p class="letra-pequena">Claudillo no se equivoca nunca. Si se equivoca, se ha equivocado usted. <span>Web de parodia, sin relación con Anthropic.</span></p>
+  </div>
+</main>
+
+<aside class="documento" id="documento" aria-label="Documento" hidden></aside>
+<div class="sr" id="anuncio" aria-live="polite"></div>
+
+<script src="assets/js/mascota.js"></script>
+<script src="assets/js/respuestas.js"></script>
+<script src="assets/js/nodo.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
