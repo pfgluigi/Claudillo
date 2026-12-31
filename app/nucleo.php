@@ -226,6 +226,7 @@ function datos_publicos(): array
         'pensando' => lineas($ajustes['pensando']),
         'pensamientos' => lineas($ajustes['pensamientos']),
         'saludos' => lineas($ajustes['saludos']),
+        'cargos' => lineas($ajustes['cargos']),
         'probVideo' => (int) $ajustes['prob_video'],
         'probTema' => (int) $ajustes['prob_tema'],
     ];

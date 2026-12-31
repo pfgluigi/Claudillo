@@ -207,7 +207,7 @@ switch ($accion) {
         vuelve('?p=videos', 'Frecuencia guardada.');
 
     case 'frases_guardar':
-        foreach (['pensando', 'pensamientos', 'saludos'] as $clave) {
+        foreach (['pensando', 'pensamientos', 'saludos', 'cargos'] as $clave) {
             guarda_ajuste($clave, implode("\n", lineas(campo($clave))));
         }
         guarda_ajuste('prob_tema', (string) max(0, min(100, (int) campo('prob_tema'))));

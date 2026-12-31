@@ -12,6 +12,9 @@ const Mascota = (() => {
     B: '#6B4430', // botas de cuero
     W: '#FFFDF6',
     A: '#C4E8FF', // lágrima
+    N: '#4A443A', // barrotes
+    V: '#4C7A2E', // verde
+    Z: '#3B5F7D', // gorro de dormir
   };
 
   const CAPAS = {
@@ -137,16 +140,39 @@ const Mascota = (() => {
     '.......GG.GG......',
   ];
 
+  /* Retratos del carné. S: camisa, H: pelo y P: piel cambian con cada persona */
+  const CUERPO = ['', '', '', '', '', '',
+    '....PPPPPPPPPPPPPP....', '....PPPPPPPPPPPPPP....', '....PPPPPPPPPPPPPP....', '....PPPPPPPPPPPPPP....',
+    '....PPPPPPPPPPPPPP....', '....PPPPPPPPPPPPPP....', '....PPPPPPPPPPPPPP....',
+    '...SSSSSSSSSSSSSSSS...', '..SSSSSSSWWWWSSSSSSS..', '..SSSSSSSSWWSSSSSSSS..', '..SSSSSSSSSSSSSSSSSS..', '..SSSSSSSSSSSSSSSSSS..'];
+  const OJOS = ['', '', '', '', '', '', '', '', '.......DD....DD.......', '.......DD....DD.......'];
+  const BOCA = ['', '', '', '', '', '', '', '', '', '', '', '.........DDDD.........'];
+  const PELO = ['', '', '', '', '......HHHHHHHHHH......', '....HHHHHHHHHHHHHH....', '....HHHH......HHHH....', '....H............H....'];
+  const RETRATOS = {
+    pantano: [CUERPO, OJOS, BOCA, ['', '', '.......GGGGGGGG.......', '.....GGGGGWWGGGGG.....', '....GGGGGGWWGGGGGG....', '...GGGGGGGGGGGGGGGG...']],
+    siesta: [CUERPO, BOCA, ['', '', '', '', '', '', '', '', '', '......DDDD..DDDD......'],
+      ['.......ZZZZZZ.........', '......ZZZZZZZZZZ......', '.....ZZWWZZZZZZZZZ....', '....ZZZZZZZWWZZZZZZ...', '....ZZZZZZZZZZZZ.ZZZ..', '....WWWWWWWWWWWWWW.WW.', '..................WWW.']],
+    'cuñado': [CUERPO, PELO, ['', '', '', '', '', '', '', '', '....DDDDDDDDDDDDDD....', '.....DDDDD..DDDDD.....', '.....DDDD....DDDD.....', '........DDDDDD........', '............GGGGG.....']],
+    tijeras: [CUERPO, OJOS, BOCA, ['', '', '', '', '....VVVVVVVVVVVVVV....', '...VVVVVVVVVVVVVVVV...', '', '.....DDDDDDDDDDDD.....', '.....DWWWDDDDWWWD.....', '.....DWDWD..DWDWD.....', '.....DDDDD..DDDDD.....']],
+    tomate: [['', '', '..........VV..........', '..........VV..........', '......VVVVVVVVVV......', '.....RRVVRRRRVVRR.....', '....RRRRRRRRRRRRRR....', '...RRRRRRRRRRRRRRRR...',
+      '...RRRWWWRRRRWWWRRR...', '...RRRWDWRRRRWDWRRR...', '...RRRRRRRRRRRRRRRR...', '...RRRRRRDDDDRRRRRR...', '...RRRRRDRRRRDRRRRR...', '...RRRRRRRRRRRRRRRR...', '....RRRRRRRRRRRRRR....', '......RRRRRRRRRR......', '......DD......DD......', '.....DDD......DDD.....'],
+      Array(18).fill('.N....N....N....N....N')],
+  };
+  const PIELES = ['#E0A27A', '#C98B5E', '#8A5A3C', '#F0C09A', '#D2694A', '#A8704C'];
+  const PELOS = ['#231B17', '#5A3A28', '#8C8676', '#B8893F', '#7A2E1C'];
+  const CAMISAS = ['#3B5F7D', '#6E7F4E', '#7A4B5B', '#4F6B66', '#A65A1E'];
+
   const TRICORNIO = '<path d="M2 0h9v-2h-1v-2h-7v2h-1z" fill="#231B17"/>';
 
   // Une los píxeles seguidos del mismo color en un solo rectángulo
-  const pixeles = (filas) => filas.map((fila, y) => {
+  const pixeles = (filas, extra = {}) => filas.map((fila, y) => {
     let out = '';
     for (let x = 0; x < fila.length;) {
       const c = fila[x];
       let ancho = 1;
       while (fila[x + ancho] === c) ancho++;
-      if (COLOR[c]) out += `<rect x="${x}" y="${y}" width="${ancho}" height="1" fill="${COLOR[c]}"/>`;
+      const color = extra[c] || COLOR[c];
+      if (color) out += `<rect x="${x}" y="${y}" width="${ancho}" height="1" fill="${color}"/>`;
       x += ancho;
     }
     return out;
@@ -161,6 +187,13 @@ const Mascota = (() => {
       const capas = Object.entries(CAPAS)
         .map(([nombre, filas]) => `<g class="m-${nombre}">${pixeles(filas)}</g>`).join('');
       return svg('0 0 22 18', capas, `mascota ${pose}`);
+    },
+    /** Cara para el carné. La semilla decide piel, pelo y camisa. */
+    retrato(rasgo, semilla) {
+      if (!RETRATOS[rasgo]) return svg('-2 -5 22 19', pixeles(GALLINA) + TRICORNIO, 'retrato');
+      const de = (lista, salto) => lista[Math.floor(semilla / salto) % lista.length];
+      const suyos = { P: de(PIELES, 1), H: de(PELOS, 7), S: de(CAMISAS, 41) };
+      return svg('0 0 22 18', RETRATOS[rasgo].map((filas) => pixeles(filas, suyos)).join(''), 'retrato');
     },
     /** Con tricornio, si está de guardia. */
     gallina: (guardia = false) => svg('0 0 18 14', pixeles(GALLINA) + (guardia ? TRICORNIO : ''), 'gallina'),

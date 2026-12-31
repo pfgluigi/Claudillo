@@ -5,7 +5,17 @@ $datos = datos_publicos();
 // Con /?r=123 se abre esa respuesta y la miniatura lleva su texto
 $abre = respuesta_publica($_GET['r'] ?? null);
 $datos['abre'] = $abre['id'] ?? null;
-$mini = $abre ? [
+$carne = isset($_GET['carne']);
+if ($carne) {
+    $datos['abre'] = 'carne';
+}
+$mini = $carne ? [
+    'url' => WEB . '/?carne',
+    'titulo' => 'Sáquese el carné de Claudillo',
+    'texto' => '¿Subsecretaría de Pantanos o Sospechoso de Tomate? Tres preguntas y lo sabrá. Parodia.',
+    'imagen' => WEB . recurso('assets/img/compartir-carne.png'),
+    'alt' => 'Un carné de adhesión con retrato en pixel art, cargo y sello',
+] : ($abre ? [
     'url' => WEB . '/?r=' . $abre['id'],
     'titulo' => titular($abre),
     'texto' => 'Lo ha dicho Claudillo. Ahora pregúntele usted lo suyo. Parodia.',
@@ -17,7 +27,7 @@ $mini = $abre ? [
     'texto' => 'Pregúntele lo que quiera. Contestará lo que le dé la gana. Parodia.',
     'imagen' => WEB . recurso('assets/img/compartir.png'),
     'alt' => 'La mascota de Claudillo, con gorrillo y bigote, saluda sobre una caja de texto',
-];
+]);
 header('Cache-Control: no-cache');
 header('X-Content-Type-Options: nosniff');
 ?>
@@ -46,6 +56,7 @@ header('X-Content-Type-Options: nosniff');
 <script>try { document.documentElement.style.colorScheme = localStorage.getItem('claudillo-tema') || ''; } catch {}</script>
 <link rel="stylesheet" href="<?= recurso('assets/css/claudillo.css') ?>">
 <link rel="stylesheet" href="<?= recurso('assets/css/escenas.css') ?>">
+<link rel="stylesheet" href="<?= recurso('assets/css/carne.css') ?>">
 </head>
 <body class="en-portada">
 
@@ -57,6 +68,7 @@ header('X-Content-Type-Options: nosniff');
     <g id="i-presa"><path d="M4 4h12M5.500 4 4 16h12L14.500 4M7 8h6M6.500 12h7"/></g>
     <g id="i-cine"><rect x="3" y="5" width="14" height="10" rx="1.500"/><path d="m8.500 8 3.500 2-3.500 2z"/></g>
     <g id="i-doc"><path d="M5 3h7l3.500 3.500V17H5zM12 3v4h3.500M8 10.500h5M8 13.500h5"/></g>
+    <g id="i-carne"><rect x="3" y="5" width="14" height="10.500" rx="1.500"/><circle cx="7.500" cy="9.300" r="1.600"/><path d="M5 13c.4-1.300 4.600-1.300 5 0M12 8.500h3M12 11h3"/></g>
     <g id="i-sube"><path d="M10 16V4.500M5 9.500l5-5 5 5"/></g>
     <g id="i-para"><rect x="6" y="6" width="8" height="8" rx="1.500" fill="currentColor"/></g>
     <g id="i-baja"><path d="m6 8 4 4 4-4"/></g>
@@ -81,6 +93,7 @@ header('X-Content-Type-Options: nosniff');
     <button data-pide="permiso"><svg viewBox="0 0 20 20"><use href="#i-presa"/></svg>Pantanos</button>
     <button data-pide="nodo"><svg viewBox="0 0 20 20"><use href="#i-cine"/></svg>Noticiario</button>
     <button data-pide="bando"><svg viewBox="0 0 20 20"><use href="#i-doc"/></svg>Bandos</button>
+    <button data-accion="carne"><svg viewBox="0 0 20 20"><use href="#i-carne"/></svg>Sacarse el carné</button>
   </nav>
   <h2 class="lateral-tit">Expedientes recientes</h2>
   <div class="recientes" id="recientes"></div>
@@ -120,6 +133,7 @@ header('X-Content-Type-Options: nosniff');
       </div>
     </form>
     <div class="fichas-rapidas">
+      <button data-accion="carne"><svg viewBox="0 0 20 20"><use href="#i-carne"/></svg>Sacarme el carné</button>
       <button data-pide="permiso"><svg viewBox="0 0 20 20"><use href="#i-presa"/></svg>Inaugurar algo</button>
       <button data-pide="nodo"><svg viewBox="0 0 20 20"><use href="#i-cine"/></svg>Ver el noticiario</button>
       <button data-pide="bando"><svg viewBox="0 0 20 20"><use href="#i-doc"/></svg>Redactar un bando</button>
@@ -138,6 +152,7 @@ header('X-Content-Type-Options: nosniff');
 <script src="<?= recurso('assets/js/nodo.js') ?>"></script>
 <script src="<?= recurso('assets/js/pintor.js') ?>"></script>
 <script src="<?= recurso('assets/js/foto.js') ?>"></script>
+<script src="<?= recurso('assets/js/carne.js') ?>"></script>
 <script src="<?= recurso('assets/js/app.js') ?>"></script>
 </body>
 </html>

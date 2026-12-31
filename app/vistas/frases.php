@@ -4,6 +4,7 @@ $bloques = [
     'pensando' => ['Mientras piensa', 'Van saliendo junto al contador de tokens. Los puntos suspensivos se ponen solos.', 14],
     'pensamientos' => ['Lo que ha reflexionado', 'Sale al desplegar «Ha reflexionado durante 36 años». Donde pongas {q} aparece lo que escribió la persona.', 8],
     'saludos' => ['Titulares de la portada', 'Sale uno al azar en cada visita.', 5],
+    'cargos' => ['Cargos del carné', 'Así: «rasgo: Cargo | frase». Los rasgos salen del examen y son pantano, siesta, cuñado, tomate, tijeras y gallina. Sin rasgo, le puede tocar a cualquiera.', 14],
 ];
 ?>
 <div class="titular"><h1>Frases</h1><p>Una por línea.</p></div>

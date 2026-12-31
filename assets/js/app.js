@@ -498,6 +498,14 @@ Si estás en otro país, busca su teléfono de ayuda. Y si puedes, cuéntaselo h
   const ACCIONES = {
     lateral: () => document.body.classList.toggle(estrecha.matches ? 'cajon' : 'sin-lateral'),
     nuevo: () => { muestra(null); cierraCajon(); if (!estrecha.matches) ui.texto.focus(); },
+    carne() {
+      cierraCajon();
+      Carne.abre({
+        cargos: DATOS.cargos,
+        enlace: `${location.origin}/?carne`,
+        alCerrar: () => { if (location.search) history.replaceState(null, '', '/'); },
+      });
+    },
     adjuntar: () => avisa('Falta la póliza de tres pesetas.'),
     tema() {
       const oscuro = getComputedStyle(document.documentElement).colorScheme === 'dark'
@@ -538,6 +546,8 @@ Si estás en otro país, busca su teléfono de ayuda. Y si puedes, cuéntaselo h
     ui.texto.placeholder = 'Ahora pregúntele usted lo suyo…';
     ui.rollo.scrollTop = 0;
   } else {
+    const vaPorCarne = DATOS.abre === 'carne';
     muestra(null);
+    if (vaPorCarne) ACCIONES.carne();
   }
 })();

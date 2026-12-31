@@ -1,0 +1,48 @@
+/* La ventanilla donde se saca el carné */
+.ventanilla { width: min(560px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); padding: 34px 40px 36px; border: 1px solid var(--raya); border-radius: 20px; background: var(--fondo); color: var(--tinta); overflow-y: auto; }
+.ventanilla::backdrop { background: rgb(0 0 0 / .5); }
+.ventanilla-cierra { position: absolute; top: 14px; right: 14px; }
+.ventanilla-arriba { color: var(--tenue); font-size: 14px; }
+.ventanilla h2 { font: 400 clamp(28px, 6vw, 38px)/1.12 var(--serif); letter-spacing: -.025em; text-wrap: balance; margin: 6px 0 26px; padding-right: 20px; outline: none; }
+.ventanilla input { width: 100%; height: 52px; padding: 0 16px; border: 1px solid var(--raya); border-radius: 13px; background: var(--caja); color: inherit; font: 400 18px/1 var(--sans); }
+.ventanilla input::placeholder { color: var(--tenue); opacity: 1; }
+.ventanilla-boton { width: 100%; height: 48px; margin-top: 12px; border-radius: 13px; background: var(--acento); color: light-dark(#fff, #1F1E1D); font-weight: 600; text-align: center; }
+.ventanilla-nota { margin-top: 14px; font-size: 13.5px; color: var(--tenue); }
+.ventanilla-opciones { display: grid; gap: 9px; }
+.ventanilla-opciones button { min-height: 54px; padding: 12px 18px; border: 1px solid var(--raya); border-radius: 13px; background: var(--caja); font-size: 17px; }
+.ventanilla-opciones button:hover { border-color: var(--acento); }
+.ventanilla-carne { animation: expide .5s cubic-bezier(.2, .9, .3, 1); }
+.ventanilla-carne .sello { animation: sella .28s .55s ease-in backwards; }
+.ventanilla .revelado-botones button:last-child { margin-left: 0; }
+@keyframes expide { from { transform: translateY(40px) rotate(-3deg); opacity: 0; } }
+@keyframes sella { from { transform: rotate(-14deg) scale(2.4); opacity: 0; } }
+
+/* El carné. Es de cartón: no cambia con el tema oscuro */
+.carne { display: grid; grid-template-columns: 124px minmax(0, 1fr); gap: 16px 18px; padding: 18px 20px 20px; border: 1px solid #C9BC98; border-radius: 12px; background: #F3EACF; color: #1C1A16; font: 15px/1.35 var(--sans); }
+.carne-cab { grid-column: 1 / -1; display: flex; align-items: center; gap: 13px; padding-bottom: 12px; border-bottom: 3px solid #B3261E; }
+.carne-cab .gallina { width: 50px; flex: none; }
+.carne-cab strong { display: block; font: 700 25px/1.05 var(--serif); letter-spacing: -.02em; }
+.carne-cab span { display: block; margin-top: 4px; font: italic 14px/1.2 var(--serif); color: #6A604A; }
+.carne-foto { position: relative; align-self: start; height: 126px; border: 4px solid #FFFDF6; }
+.carne-foto svg { position: absolute; left: 0; bottom: 0; width: 116px; }
+.carne-grapa { position: absolute; top: -9px; left: 14px; width: 24px; height: 4px; border-radius: 2px; background: #8A8F94; transform: rotate(-8deg); }
+.carne-datos { display: grid; grid-template-columns: 1fr 1fr; gap: 9px 12px; align-content: start; }
+.carne-campo { grid-column: 1 / -1; min-width: 0; }
+.carne-campo.medio { grid-column: auto; }
+.carne-campo span { display: block; font-size: 12px; line-height: 1.3; color: #6A604A; }
+.carne-campo b { display: block; font-weight: 600; font-size: 14px; overflow-wrap: anywhere; }
+.carne-campo:first-child b { font: 600 21px/1.15 var(--serif); }
+.carne-campo.largo:first-child b { font-size: 17px; }
+.carne-campo.cargo b { font: 700 19px/1.15 var(--serif); color: #B3261E; }
+.carne-pie { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.carne-pie p { font: italic 15.5px/1.35 var(--serif); }
+.carne .sello { flex: none; color: #B3261E; font-size: 15px; white-space: nowrap; }
+.foto .carne { font-size: 15px; }
+
+@media (max-width: 520px) {
+  .ventanilla { padding: 28px 18px 24px; }
+  .ventanilla .carne { grid-template-columns: 96px minmax(0, 1fr); padding: 14px 14px 18px; gap: 14px; }
+  .ventanilla .carne-foto { height: 98px; }
+  .ventanilla .carne-foto svg { width: 88px; }
+  .ventanilla .carne-cab strong { font-size: 21px; }
+}
