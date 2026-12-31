@@ -1,0 +1,13 @@
+/* Aviso legal: texto corrido y nada más */
+html:has(.legal) { height: auto; }
+.legal { display: block; height: auto; overflow: visible; }
+.legal main { max-width: 680px; margin: 0 auto; padding: 32px 24px 90px; font: 400 17.5px/1.62 var(--serif); }
+.legal-vuelve { font: 600 21px/1 var(--serif); letter-spacing: -.02em; color: inherit; text-decoration: none; }
+.legal h1 { font: 400 clamp(34px, 6vw, 52px)/1.08 var(--serif); letter-spacing: -.03em; text-wrap: balance; margin: 56px 0 20px; }
+.legal-resumen { font-size: 21px; line-height: 1.45; color: var(--tenue); text-wrap: pretty; }
+.legal h2 { font: 600 17px/1.3 var(--sans); margin: 44px 0 10px; }
+.legal p + p { margin-top: 13px; }
+.legal ul { margin: 0 0 13px; padding-left: 20px; }
+.legal li + li { margin-top: 10px; }
+.legal main a:not(.legal-vuelve) { color: var(--acento); text-underline-offset: 2px; }
+.legal-fecha { margin-top: 48px !important; color: var(--tenue); font: 400 14px/1.5 var(--sans); }

@@ -1,5 +1,6 @@
 <?php defined('CLAUDILLO') || exit ?>
 <div class="titular"><h1>Cuenta</h1><p>Has entrado como <?= e($_SESSION['usuario']) ?>.</p></div>
+<div class="editor">
 <form method="post" action="/admin/" class="formulario">
   <h2>Cambiar la contraseña</h2>
   <?= csrf() ?>
@@ -8,3 +9,11 @@
   <label>Contraseña nueva<input type="password" name="nueva" autocomplete="new-password" minlength="<?= CLAVE_MINIMA ?>" required><small>Al menos <?= CLAVE_MINIMA ?> caracteres.</small></label>
   <div class="botonera"><button class="principal-boton" name="accion" value="clave_cambiar">Cambiar contraseña</button></div>
 </form>
+<form method="post" action="/admin/" class="formulario">
+  <h2>Quién sale en el aviso legal</h2>
+  <?= csrf() ?>
+  <label>Nombre o alias<input name="legal_titular" maxlength="100" value="<?= e($ajustes['legal_titular'] ?? '') ?>"></label>
+  <label>Correo de contacto<input type="email" name="legal_correo" maxlength="150" value="<?= e($ajustes['legal_correo'] ?? '') ?>"><small>Será público en <a class="enlace" href="/legal.php" target="_blank">la página</a>. Mejor uno que no sea el tuyo personal.</small></label>
+  <div class="botonera"><button class="principal-boton" name="accion" value="legal_guardar">Guardar</button></div>
+</form>
+</div>

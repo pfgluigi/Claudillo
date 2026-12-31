@@ -110,6 +110,8 @@ button > svg:not(.mascota), .nuevo-mas svg { width: 20px; height: 20px; fill: no
 .bando-hoy b + span { display: block; font: 400 17px/1.35 var(--serif); }
 .documento-comparte { margin-left: auto; height: 32px; padding: 0 14px; border-radius: 9px; background: var(--acento); color: light-dark(#fff, #1F1E1D); font-size: 14px; font-weight: 600; }
 .letra-pequena { text-align: center; color: var(--tenue); font-size: 12.5px; margin-top: 10px; text-wrap: balance; }
+.letra-pequena a { color: inherit; text-underline-offset: 2px; }
+.letra-pequena a:hover { color: var(--tinta); }
 .en-portada .letra-pequena { text-align: left; margin-top: 30px; }
 
 /* ---------- Mensajes ---------- */

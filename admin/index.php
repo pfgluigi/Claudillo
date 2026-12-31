@@ -353,6 +353,15 @@ switch ($accion) {
         consulta("DELETE FROM ajustes WHERE clave IN ('gemini_clave', 'gemini_modelos', 'gemini_estado', 'gemini_espera')");
         vuelve('?p=bando', 'Clave quitada. Los bandos salen del generador.');
 
+    case 'legal_guardar':
+        $correo = trim(campo('legal_correo'));
+        if ($correo !== '' && !filter_var($correo, FILTER_VALIDATE_EMAIL)) {
+            vuelve('?p=cuenta', 'Ese correo no es válido.', true);
+        }
+        guarda_ajuste('legal_titular', mb_substr(trim(campo('legal_titular')), 0, 100));
+        guarda_ajuste('legal_correo', $correo);
+        vuelve('?p=cuenta', 'Guardado. Ya sale en el aviso legal.');
+
     case 'clave_cambiar':
         $hash = consulta('SELECT clave FROM usuarios WHERE id = ?', [$_SESSION['id']])->fetchColumn();
         if (!password_verify(campo('actual'), $hash)) {
@@ -416,7 +425,7 @@ switch ($pide('p')) {
         vista('estadisticas', ['titulo' => 'Estadísticas', 'periodo' => (int) $pide('dias')]);
 
     case 'cuenta':
-        vista('cuenta', ['titulo' => 'Cuenta']);
+        vista('cuenta', ['titulo' => 'Cuenta', 'ajustes' => ajustes()]);
 
     default:
         $q = trim($pide('q'));

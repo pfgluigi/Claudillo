@@ -35,6 +35,9 @@ $seccion = ['respuesta' => 'respuestas', 'cargo' => 'carne', 'pregunta' => 'carn
 <?php if ($aviso): ?>
   <p class="aviso <?= $aviso[1] ? 'mal' : '' ?>" role="status"><?= e($aviso[0]) ?></p>
 <?php endif ?>
+<?php if ($dentro && $seccion !== 'cuenta' && (ajustes()['legal_correo'] ?? '') === ''): ?>
+  <p class="aviso">Falta tu contacto en el aviso legal. <a class="enlace" href="/admin/?p=cuenta">Ponerlo</a></p>
+<?php endif ?>
 <?php require __DIR__ . "/$nombre.php" ?>
 </main>
 <script src="<?= recurso('assets/js/mascota.js') ?>"></script>
