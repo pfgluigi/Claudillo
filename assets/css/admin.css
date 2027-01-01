@@ -109,6 +109,11 @@ input[type=range] { width: 100%; margin: 6px 0; }
 .propuestas .campos { display: grid; gap: 8px; }
 .propuestas .cuerpo { padding: 6px 0 0 16px; }
 .propuestas li:not(:has(:checked)) :is(.campos, .cuerpo) { opacity: .5; }
+/* En los referendos no hay vista previa: son tres campos cortos */
+.propuestas-referendo { gap: 22px; max-width: 820px; }
+.admin .propuestas-referendo li { grid-template-columns: 24px minmax(0, 1fr); }
+.propuestas-referendo .opcion { grid-template-columns: 1fr 1fr; gap: 8px; }
+.guion-corto { grid-template-columns: minmax(0, 520px) auto; margin-bottom: 30px; justify-content: start; }
 .barra-fija { position: sticky; bottom: 0; display: flex; align-items: center; gap: 20px; padding: 16px 0; background: var(--fondo); border-top: 1px solid var(--raya); }
 
 /* Estadísticas */

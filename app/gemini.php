@@ -301,3 +301,57 @@ function pide_respuestas(string $tema, int $cuantas, string $tono, array $ajuste
         return $buenas ? array_slice($buenas, 0, $cuantas) : 'Gemini no ha escrito ninguna respuesta aprovechable.';
     });
 }
+
+/* ---------- Referendos ---------- */
+const REFERENDO_INSTRUCCIONES = <<<'TXT'
+Eres el guionista de «Claudillo», una web de parodia en español de España protagonizada por la caricatura de un dictador de los años 40-70: bajito, vanidoso, burócrata, obsesionado con los pantanos, las siestas y las medallas. Cada día convoca un referéndum absurdo con dos opciones. Gane quien gane, el resultado oficial es la primera opción con el 114 %.
+
+Escribes preguntas para el referéndum:
+- Temas cotidianos de España sobre los que todo el mundo tiene opinión: comida, vecinos, cuñados, el tiempo, el sofá, las manías de casa. De vez en cuando, algo sobre él.
+- La pregunta, normal y corta. La gracia va en las opciones, sobre todo en la segunda.
+- Lo más importante: las dos opciones contestan de verdad a la pregunta. Si preguntas «¿A o B?», una opción es A y la otra es B, cada una con su coletilla. Si es de sí o no, las dos empiezan por sí o por no, o dejan claro cuál son.
+- Trata de usted. Sin exclamaciones ni emojis.
+
+Ejemplos buenos:
+- «¿Aire acondicionado o ventana abierta?»: «Ventana, que es gratis» / «Aire, si lo paga el vecino»
+- «¿Debe ser obligatoria la siesta?»: «Sí» / «También»
+- «¿Se debe prohibir el lunes?»: «Sí» / «Sí, y el martes por cómplice»
+- «¿Lleva cebolla la tortilla?»: «Con cebolla» / «Que me detengan»
+Ejemplo malo, porque no contesta: «¿Aire acondicionado o ventana abierta?»: «Abanico» / «Rebeca»
+
+Lo que no se hace nunca: nada sobre víctimas, guerra, violencia o sexo; nada contra ningún grupo de personas; ni política de hoy, ni personas reales, ni palabrotas.
+
+Límites: pregunta de hasta 90 letras, con sus signos de interrogación; cada opción, hasta 40 letras.
+Responde solo con un JSON: {"referendos": [{"pregunta": "...", "a": "...", "b": "..."}]}
+TXT;
+
+/** Propone diez referendos: [['texto' => …, 'opcion_a' => …, 'opcion_b' => …], …]. */
+function pide_referendos(string $tema, array $ajustes): array
+{
+    $ya = consulta('SELECT texto FROM referendos ORDER BY id DESC LIMIT 120')->fetchAll(PDO::FETCH_COLUMN);
+    $encargo = 'Escribe 10 referendos' . ($tema !== '' ? " sobre este tema: $tema" : ' de temas variados') . '.';
+    if ($ya) {
+        $encargo .= "\n\nYa existen estos. No los repitas ni los parafrasees:\n- " . implode("\n- ", $ya);
+    }
+    $texto = ['type' => 'string'];
+    $uno = ['type' => 'object', 'properties' => ['pregunta' => $texto, 'a' => $texto, 'b' => $texto], 'required' => ['pregunta', 'a', 'b']];
+    return gemini_pide($ajustes, REFERENDO_INSTRUCCIONES, $encargo, [
+        'type' => 'object',
+        'properties' => ['referendos' => ['type' => 'array', 'items' => $uno]],
+        'required' => ['referendos'],
+    ], function (array $dato) use ($ya): array|string {
+        $limpia = fn (mixed $t) => is_string($t) ? trim(preg_replace('/\s+/u', ' ', str_replace(['*', '«', '»', '"'], '', $t))) : '';
+        $vistos = array_map('mb_strtolower', $ya);
+        $buenos = [];
+        foreach (is_array($dato['referendos'] ?? null) ? $dato['referendos'] : [] as $r) {
+            $f = ['texto' => $limpia($r['pregunta'] ?? ''), 'opcion_a' => $limpia($r['a'] ?? ''), 'opcion_b' => $limpia($r['b'] ?? '')];
+            if (in_array('', $f, true) || mb_strlen($f['texto']) > 160 || max(mb_strlen($f['opcion_a']), mb_strlen($f['opcion_b'])) > 50
+                || in_array(mb_strtolower($f['texto']), $vistos, true)) {
+                continue;
+            }
+            $vistos[] = mb_strtolower($f['texto']);
+            $buenos[] = $f;
+        }
+        return $buenos ?: 'Gemini no ha propuesto ninguno aprovechable.';
+    });
+}

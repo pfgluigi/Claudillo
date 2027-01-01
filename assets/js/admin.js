@@ -96,6 +96,7 @@
   /* ---------- Guionista: cada propuesta, como se verá ---------- */
   document.querySelectorAll('.propuestas li').forEach((li) => {
     const texto = li.querySelector('textarea');
+    if (!texto) return; // los referendos no llevan vista previa
     const pintaTexto = () => li.querySelector('.cuerpo').replaceChildren(...Pintor.crear({ tipo: 'texto', texto: texto.value }));
     texto.addEventListener('input', pintaTexto);
     pintaTexto();

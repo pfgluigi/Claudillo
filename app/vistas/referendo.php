@@ -2,10 +2,39 @@
 defined('CLAUDILLO') || exit;
 $hoy_iso = hoy()->format('Y-m-d');
 $lista = consulta('SELECT * FROM referendos ORDER BY ultimo = ? DESC, ultimo IS NULL, ultimo DESC, id DESC', [$hoy_iso])->fetchAll();
+$guion = $_SESSION['referendos'] ?? ['tema' => '', 'propuestas' => []];
+$sin_estrenar = count(array_filter($lista, fn ($r) => $r['activo'] && !$r['ultimo']));
 ?>
-<div class="titular"><h1>Referéndum</h1><p>Cada día sale uno, empezando por los que nunca han salido. Se comparte en <a class="enlace" href="/?referendum" target="_blank">claudillo.com/?referendum</a></p></div>
+<div class="titular"><h1>Referéndum</h1><p>Cada día sale uno, empezando por los que nunca han salido: quedan <?= $sin_estrenar ?>. Se comparte en <a class="enlace" href="/?referendum" target="_blank">claudillo.com/?referendum</a></p></div>
+<?php if (!$f['id']): ?>
+<section class="bloque">
+  <h2>Pedírselos a Gemini</h2>
+  <?php if (empty($ajustes['gemini_clave'])): ?>
+  <p class="nota">Hace falta la clave de Gemini. Ponla en <a class="enlace" href="/admin/?p=bando">Bando</a>.</p>
+  <?php else: ?>
+  <form method="post" action="/admin/" class="guion-pide guion-corto">
+    <?= csrf() ?>
+    <label>Tema (opcional)<input name="tema" maxlength="200" value="<?= e($guion['tema']) ?>" placeholder="comida, vecinos, el verano…"></label>
+    <button class="principal-boton" name="accion" value="referendo_pedir" data-espera="Escribiendo…"><?= $guion['propuestas'] ? 'Pedir otros diez' : 'Proponer diez' ?></button>
+  </form>
+  <?php endif ?>
+  <?php if ($guion['propuestas']): ?>
+  <form method="post" action="/admin/" id="propuestas">
+    <?= csrf() ?>
+    <ul class="propuestas propuestas-referendo">
+    <?php foreach ($guion['propuestas'] as $i => $p): ?>
+      <li><input type="checkbox" name="elegida[<?= $i ?>]" value="1" aria-label="Añadir la propuesta <?= $i + 1 ?>">
+        <div class="campos"><input name="texto[<?= $i ?>]" maxlength="160" value="<?= e($p['texto']) ?>" aria-label="Pregunta">
+          <div class="opcion"><input name="opcion_a[<?= $i ?>]" maxlength="50" value="<?= e($p['opcion_a']) ?>" aria-label="La que gana"><input name="opcion_b[<?= $i ?>]" maxlength="50" value="<?= e($p['opcion_b']) ?>" aria-label="La otra"></div></div></li>
+    <?php endforeach ?>
+    </ul>
+    <div class="barra-fija"><button class="principal-boton" name="accion" value="referendo_elegir">Añadir los marcados</button><button class="borrar" name="accion" value="referendo_descartar" data-seguro="¿Descartar todas las propuestas?">Descartar todas</button></div>
+  </form>
+  <?php endif ?>
+</section>
+<?php endif ?>
 <form method="post" action="/admin/" class="formulario ancho">
-  <h2><?= $f['id'] ? 'Editar' : 'Añadir uno' ?></h2>
+  <h2><?= $f['id'] ? 'Editar' : 'Escribir uno' ?></h2>
   <?= csrf() ?><input type="hidden" name="id" value="<?= (int) $f['id'] ?>">
   <label>Pregunta<input name="texto" maxlength="160" required value="<?= e($f['texto']) ?>" placeholder="¿Debe ser obligatoria la siesta?"></label>
   <div class="opcion" style="grid-template-columns:1fr 1fr">

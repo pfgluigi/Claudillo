@@ -400,7 +400,7 @@ switch ($accion) {
     case 'referendo_guardar':
         $f = ['id' => $id, 'texto' => trim(campo('texto')), 'opcion_a' => trim(campo('opcion_a')), 'opcion_b' => trim(campo('opcion_b'))];
         if (in_array('', $f, true) || mb_strlen($f['texto']) > 160 || mb_strlen($f['opcion_a']) > 50 || mb_strlen($f['opcion_b']) > 50) {
-            vista('referendo', ['titulo' => 'Referéndum', 'f' => $f, 'fallo' => 'Hacen falta la pregunta y las dos opciones.']);
+            vista('referendo', ['titulo' => 'Referéndum', 'f' => $f, 'fallo' => 'Hacen falta la pregunta y las dos opciones.', 'ajustes' => ajustes()]);
         }
         if ($id) {
             consulta('UPDATE referendos SET texto = ?, opcion_a = ?, opcion_b = ? WHERE id = ?', [$f['texto'], $f['opcion_a'], $f['opcion_b'], $id]);
@@ -408,6 +408,42 @@ switch ($accion) {
             consulta('INSERT INTO referendos (texto, opcion_a, opcion_b) VALUES (?, ?, ?)', [$f['texto'], $f['opcion_a'], $f['opcion_b']]);
         }
         vuelve('?p=referendo', 'Referéndum guardado.');
+
+    case 'referendo_pedir':
+        $tema = mb_substr(trim(campo('tema')), 0, 200);
+        set_time_limit(150);
+        session_write_close(); // que el resto del panel no se quede esperando
+        try {
+            $propuestas = pide_referendos($tema, ajustes());
+            $fallo = '';
+        } catch (GeminiFallo $e) {
+            $fallo = $e->getMessage();
+        }
+        session_start();
+        if ($fallo !== '') {
+            vuelve('?p=referendo', $fallo, true);
+        }
+        $_SESSION['referendos'] = ['tema' => $tema, 'propuestas' => $propuestas];
+        vuelve('?p=referendo#propuestas');
+
+    case 'referendo_elegir':
+        $n = 0;
+        foreach (is_array($_POST['elegida'] ?? null) ? array_keys($_POST['elegida']) : [] as $i) {
+            $f = array_map(fn ($c) => trim((string) ($_POST[$c][$i] ?? '')), ['texto', 'opcion_a', 'opcion_b']);
+            if (!in_array('', $f, true) && mb_strlen($f[0]) <= 160 && mb_strlen($f[1]) <= 50 && mb_strlen($f[2]) <= 50) {
+                consulta('INSERT INTO referendos (texto, opcion_a, opcion_b) VALUES (?, ?, ?)', $f);
+                $n++;
+            }
+        }
+        if (!$n) {
+            vuelve('?p=referendo#propuestas', 'No has marcado ninguno.', true);
+        }
+        unset($_SESSION['referendos']);
+        vuelve('?p=referendo', $n === 1 ? 'Un referéndum más en la lista.' : "$n referéndums más en la lista.");
+
+    case 'referendo_descartar':
+        unset($_SESSION['referendos']);
+        vuelve('?p=referendo');
 
     case 'referendo_activar':
         consulta('UPDATE referendos SET activo = ? WHERE id = ?', [(int) (campo('valor') === '1'), $id]);
@@ -489,7 +525,7 @@ switch ($pide('p')) {
 
     case 'referendo':
         $f = $pide('id') === '' ? null : consulta('SELECT * FROM referendos WHERE id = ?', [(int) $pide('id')])->fetch();
-        vista('referendo', ['titulo' => 'Referéndum', 'f' => $f ?: ['id' => 0, 'texto' => '', 'opcion_a' => 'Sí', 'opcion_b' => 'También'], 'fallo' => '']);
+        vista('referendo', ['titulo' => 'Referéndum', 'f' => $f ?: ['id' => 0, 'texto' => '', 'opcion_a' => 'Sí', 'opcion_b' => 'También'], 'fallo' => '', 'ajustes' => ajustes()]);
 
     case 'bando':
         vista('bando', ['titulo' => 'Bando del día', 'ajustes' => ajustes()]);
