@@ -14,6 +14,10 @@ const Mascota = (() => {
     A: '#C4E8FF', // lágrima
     N: '#4A443A', // barrotes
     V: '#4C7A2E', // verde
+    g: '#4F6B3A', // gorrillo de la cabra
+    c: '#B8A68C', // pelo de la cabra
+    C: '#93806A',
+    h: '#5B4636', // cuernos y barba
     Z: '#3B5F7D', // gorro de dormir
   };
 
@@ -140,6 +144,28 @@ const Mascota = (() => {
     '.......GG.GG......',
   ];
 
+  // La cabra de la Legión: gorrillo con borla, barba y manta con la bandera
+  const CABRA = [
+    '....g...............',
+    '...gggg.............',
+    '..gggggg............',
+    '..RRRRRRhhh.........',
+    '.R.cccccchh.........',
+    '.R.cDcccc.hh........',
+    '.G.cccccCc.h........',
+    '..Dcccccc..........c',
+    '..ccccccc.........cc',
+    '...hcccccRRRRRRRccc.',
+    '...h.ccccGGGGGGGccc.',
+    '...h.ccccGGGGGGGccc.',
+    '.....ccccRRRRRRRccc.',
+    '.....cccccccccccccc.',
+    '.....cc.cc....cc.cc.',
+    '.....cC.cC....cC.cC.',
+    '.....cC.cC....cC.cC.',
+    '.....DD.DD....DD.DD.',
+  ];
+
   /* Retratos del carné. S: camisa, H: pelo y P: piel cambian con cada persona */
   const CUERPO = ['', '', '', '', '', '',
     '....PPPPPPPPPPPPPP....', '....PPPPPPPPPPPPPP....', '....PPPPPPPPPPPPPP....', '....PPPPPPPPPPPPPP....',
@@ -190,11 +216,14 @@ const Mascota = (() => {
     },
     /** Cara para el carné. La semilla decide piel, pelo y camisa. */
     retrato(rasgo, semilla) {
+      if (rasgo === 'cabra') return svg('0 -1 20 19', pixeles(CABRA), 'retrato');
       if (!RETRATOS[rasgo]) return svg('-2 -5 22 19', pixeles(GALLINA) + TRICORNIO, 'retrato');
       const de = (lista, salto) => lista[Math.floor(semilla / salto) % lista.length];
       const suyos = { P: de(PIELES, 1), H: de(PELOS, 7), S: de(CAMISAS, 41) };
       return svg('0 0 22 18', RETRATOS[rasgo].map((filas) => pixeles(filas, suyos)).join(''), 'retrato');
     },
+    /** El escudo: la cabra, que es lo que dio el presupuesto. */
+    cabra: () => svg('0 0 20 18', pixeles(CABRA), 'cabra'),
     /** Con tricornio, si está de guardia. */
     gallina: (guardia = false) => svg('0 0 18 14', pixeles(GALLINA) + (guardia ? TRICORNIO : ''), 'gallina'),
   };

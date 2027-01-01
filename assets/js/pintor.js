@@ -79,7 +79,7 @@ const Pintor = (() => {
     bando(r, { abreDocumento }) {
       const boton = el('button', 'adjunto');
       boton.type = 'button';
-      boton.innerHTML = `<span class="adjunto-hoja">${Mascota.gallina()}</span><span><b></b><small></small></span>`;
+      boton.innerHTML = `<span class="adjunto-hoja">${Mascota.cabra()}</span><span><b></b><small></small></span>`;
       boton.querySelector('b').textContent = r.titulo;
       boton.querySelector('small').textContent = r.subtitulo;
       boton.onclick = () => abreDocumento?.(r, boton);
@@ -137,7 +137,7 @@ const Pintor = (() => {
     /** La hoja de papel de un bando. */
     hoja(r) {
       const hoja = el('div', 'hoja');
-      hoja.innerHTML = Mascota.gallina();
+      hoja.innerHTML = Mascota.cabra();
       const articulos = el('ol');
       r.articulos.split('\n').filter((a) => a.trim()).forEach((a) => articulos.append(el('li', '', a)));
       hoja.append(

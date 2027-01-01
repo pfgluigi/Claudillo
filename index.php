@@ -164,7 +164,7 @@ header('X-Content-Type-Options: nosniff');
       <button data-pide="bando"><svg viewBox="0 0 20 20"><use href="#i-doc"/></svg>Redactar un bando</button>
       <button data-pide="comparativa"><svg viewBox="0 0 20 20"><use href="#i-tabla"/></svg>Comparar regímenes</button>
     </div>
-    <button class="bando-hoy" id="bando-hoy"><span class="bando-hoy-gallina" id="bando-hoy-gallina"></span><span><b></b><span></span></span></button>
+    <button class="bando-hoy" id="bando-hoy"><span class="bando-hoy-escudo" id="bando-hoy-escudo"></span><span><b></b><span></span></span></button>
     <p class="letra-pequena">Claudillo no se equivoca nunca. Si se equivoca, se ha equivocado usted. <span>Web de parodia, sin relación con Anthropic.</span> <a href="/legal.php">Aviso legal y privacidad</a></p>
   </div>
 </main>

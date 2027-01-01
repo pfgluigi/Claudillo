@@ -22,6 +22,7 @@ te dejará crear el usuario otra vez, sin perder las respuestas.
 
 Cada archivo de `datos/tandas/` entra solo en la base de datos tras desplegarse, una única vez.
 Para añadir más, crea otro archivo (`002-….json`); cambiar uno que ya entró no hace nada.
+Además de `respuestas`, una tanda puede traer `videos`, `cargos`, `preguntas`, `referendos_nuevos` y `cambios` de frases.
 Cada respuesta puede llevar `claves`, las palabras que la hacen más probable.
 
 ## Dónde está cada cosa

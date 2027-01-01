@@ -75,7 +75,7 @@
 @keyframes e-golpe { 0% { opacity: 0; } 70% { opacity: 1; } 78% { opacity: 0; } }
 
 /* El tricornio y la borla se salen un poco de su dibujo */
-.gallina, .escena .mascota { overflow: visible; }
+.gallina, .cabra, .escena .mascota { overflow: visible; }
 
 /* Siesta */
 .e-siesta .m-ojos { animation: e-ojos 9s infinite; }

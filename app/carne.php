@@ -11,6 +11,7 @@ const RASGOS = [
     'tomate' => 'Tomate entre rejas',
     'tijeras' => 'Visera y gafas de censor',
     'gallina' => 'Gallina con tricornio',
+    'cabra' => 'Cabra de la Legión',
 ];
 
 /** Textos del carné: [etiqueta, ayuda]. Se guardan en la tabla de ajustes. */

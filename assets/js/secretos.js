@@ -25,6 +25,12 @@ const Secretos = (() => {
       [0, 500, 900].forEach((t) => Sonidos.toca('gallina', t));
       capa('estampida', [0, 1, 2, 3, 4, 5, 6].map((i) => `<i style="animation-delay:${i * 0.22}s;bottom:${6 + (i * 37) % 26}%">${Mascota.gallina(i % 3 === 0)}</i>`).join(''), 5200);
     }],
+    // Pasa la cabra y se come la pregunta
+    [/ (cabras?|legion|legionarios?) /, () => {
+      Sonidos.toca('balido', 300);
+      Sonidos.toca('papel', 2700);
+      capa('cabra-suelta', `<i>${Mascota.cabra()}</i><p>Se ha comido su instancia.</p>`, 6600);
+    }],
     // Se apaga la luz
     [/ (siesta|dormir|sueno|cansad[oa]) /, () => {
       Sonidos.toca('ronquido', 700);

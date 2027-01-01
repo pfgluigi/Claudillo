@@ -2,7 +2,7 @@
    el nombre no se guarda ni se envía. Todo lo demás se gestiona en /admin, sección Carné. */
 const Carne = (() => {
   // Los mismos que en app/carne.php. Cada respuesta del examen suma un punto a uno
-  const RASGOS = ['pantano', 'siesta', 'cuñado', 'tomate', 'tijeras', 'gallina'];
+  const RASGOS = ['pantano', 'siesta', 'cuñado', 'tomate', 'tijeras', 'gallina', 'cabra'];
 
   const el = (tag, clase, texto) => {
     const n = document.createElement(tag);
@@ -42,7 +42,7 @@ const Carne = (() => {
     const semilla = semillaDe(nombre);
     const c = el('div', 'carne');
     const cab = el('div', 'carne-cab');
-    cab.innerHTML = Mascota.gallina();
+    cab.innerHTML = Mascota.cabra();
     const titulo = el('div');
     titulo.append(el('strong', '', textos.titulo), el('span', '', textos.lema));
     cab.append(titulo);

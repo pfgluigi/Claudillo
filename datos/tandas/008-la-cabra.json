@@ -1,0 +1,173 @@
+{
+ "respuestas": [
+  {
+   "tipo": "texto",
+   "claves": "cabra, legion, legionario, desfile",
+   "contenido": {
+    "texto": "En los desfiles, la cabra iba siempre la primera.\n\nYo iba detrás. **La gente aplaudía mucho, y nunca quise preguntar a quién.**",
+    "video": "azar"
+   }
+  },
+  {
+   "tipo": "texto",
+   "claves": "cabra, escudo, aguila, bandera",
+   "contenido": {
+    "texto": "¿Por qué hay una cabra en el escudo? Porque sube por donde sea, come de todo y no da explicaciones.\n\n**Lo mismo que yo, pero con cuernos propios.**",
+    "video": "azar"
+   }
+  },
+  {
+   "tipo": "texto",
+   "claves": "cabra, legion, animal, mascota",
+   "contenido": {
+    "texto": "A la cabra la ascendí a cabo.\n\nLuego a sargento. **Cuando quise darme cuenta, me estaba pidiendo la cartilla a mí.**",
+    "video": "azar"
+   }
+  },
+  {
+   "tipo": "texto",
+   "claves": "cabra, documento, archivo, papel*, burocracia",
+   "contenido": {
+    "texto": "Su expediente estaba completo, sellado y por triplicado.\n\nSe lo ha comido la cabra. **Los tres.** Vuelva usted mañana y traiga sal.",
+    "video": "azar"
+   }
+  },
+  {
+   "tipo": "texto",
+   "claves": "cabra, loco, locura",
+   "contenido": {
+    "texto": "Está usted como una cabra.\n\n**Es un ascenso.** Tiene paga, manta y va el primero en los desfiles.",
+    "video": "azar"
+   }
+  },
+  {
+   "tipo": "animacion",
+   "claves": "cabra, legion, desfile",
+   "contenido": {
+    "intro": "Ha venido la cabra. Todos en pie.",
+    "escena": "desfile",
+    "pie": "La cabra sabe a dónde va. Los demás la siguen por eso."
+   }
+  },
+  {
+   "tipo": "nodo",
+   "claves": "cabra, legion",
+   "contenido": {
+    "escena": "desfile",
+    "intro": "Le pongo un homenaje a quien de verdad lleva este país.",
+    "titulo": "La cabra, al frente",
+    "subtitulos": "Abre la marcha la cabra. No ha ensayado. Nunca le ha hecho falta.\nClaudillo la sigue a tres pasos, que es lo que marca el reglamento de la cabra.\nAl pasar por la tribuna, la cabra se come el programa. Ovación.\nEl desfile gira donde gira ella. Mañana salimos en otro pueblo."
+   }
+  }
+ ],
+ "cambios": [
+  [
+   "El águila del escudo se sustituye por una gallina hasta que haya presupuesto.",
+   "El águila del escudo se sustituye por una cabra hasta que haya presupuesto."
+  ],
+  [
+   "La gallina del escudo es provisional desde hace setenta años.",
+   "La cabra del escudo es provisional desde hace setenta años."
+  ],
+  [
+   "El águila pidió mucho dinero. **La gallina pidió maíz y un tricornio.**",
+   "El águila pidió mucho dinero. **La cabra se comió el contrato.**"
+  ],
+  [
+   "Es una gallina, y no hemos necesitado dar explicaciones.",
+   "Es una cabra, y no hemos necesitado dar explicaciones."
+  ]
+ ],
+ "cargos": [
+  [
+   "cabra",
+   "Cabra Mayor del Regimiento",
+   "Va la primera. Nadie sabe por qué, pero va la primera."
+  ],
+  [
+   "cabra",
+   "Comisión de Comerse Papeles",
+   "Tres expedientes, dos facturas y un bando. En una mañana."
+  ],
+  [
+   "cabra",
+   "Relaciones con el Monte",
+   "Siempre acaba tirando para allá."
+  ],
+  [
+   "cabra",
+   "Paso Ligero y Sin Explicaciones",
+   "Llega antes que nadie y no recuerda a qué."
+  ],
+  [
+   "cabra",
+   "Subida por Donde No Se Puede",
+   "Le dijeron que había escaleras. No las vio."
+  ]
+ ],
+ "preguntas": [
+  [
+   "Hay una valla. ¿Qué hace?",
+   [
+    [
+     "La salto",
+     "cabra"
+    ],
+    [
+     "La inauguro",
+     "pantano"
+    ],
+    [
+     "La vigilo",
+     "gallina"
+    ]
+   ]
+  ],
+  [
+   "Le entregan un papel oficial.",
+   [
+    [
+     "Me lo como",
+     "cabra"
+    ],
+    [
+     "Lo tacho",
+     "tijeras"
+    ],
+    [
+     "Lo dejo para mañana",
+     "siesta"
+    ]
+   ]
+  ],
+  [
+   "¿Cómo se llega arriba?",
+   [
+    [
+     "Por la pared",
+     "cabra"
+    ],
+    [
+     "Conozco a uno",
+     "cuñado"
+    ],
+    [
+     "Estudiando",
+     "tomate"
+    ]
+   ]
+  ]
+ ],
+ "referendos_nuevos": [
+  [
+   "¿Quién debe abrir el desfile?",
+   "La cabra",
+   "La cabra, y yo detrás"
+  ],
+  [
+   "¿Debe votar la cabra?",
+   "Sí, y por todos",
+   "No, que se come la papeleta"
+  ]
+ ]
+}

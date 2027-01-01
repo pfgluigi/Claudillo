@@ -43,6 +43,7 @@ const Sonidos = (() => {
     triste() { [[311, 0], [294, 0.32], [277, 0.64]].forEach(([h, t]) => nota(h, t, 0.28)); nota(262, 0.96, 0.9, { hasta: 233 }); },
     papel() { ruido(0, 0.16, { hz: 2200, vol: 0.12, q: 0.6 }); ruido(0.1, 0.12, { hz: 3600, vol: 0.08, q: 0.6 }); },
     gallina() { [0, 0.16, 0.32].forEach((t) => nota(620, t, 0.07, { tipo: 'square', vol: 0.03, hasta: 420 })); nota(560, 0.5, 0.26, { tipo: 'square', vol: 0.035, hasta: 900 }); },
+    balido() { [0, 0.5].forEach((t) => { for (let i = 0; i < 7; i++) nota(430 - i * 9, t + i * 0.05, 0.06, { vol: 0.045, hasta: 390 - i * 9 }); }); },
     ronquido() { [0, 1.5].forEach((t) => { nota(70, t, 0.8, { vol: 0.07, hasta: 95 }); ruido(t + 0.85, 0.4, { hz: 1500, vol: 0.05 }); }); },
     agua() { [0, 0.12, 0.27, 0.36, 0.52].forEach((t, i) => nota(380 + i * 70, t, 0.1, { tipo: 'sine', vol: 0.09, hasta: 900 + i * 60 })); },
     golpe() { nota(120, 0, 0.35, { tipo: 'sine', vol: 0.45, hasta: 38 }); ruido(0, 0.2, { hz: 300, vol: 0.4 }); },

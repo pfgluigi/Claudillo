@@ -25,7 +25,7 @@
 /* El carné. Es de cartón: no cambia con el tema oscuro */
 .carne { display: grid; grid-template-columns: 124px minmax(0, 1fr); gap: 16px 18px; padding: 18px 20px 20px; border: 1px solid #C9BC98; border-radius: 12px; background: #F3EACF; color: #1C1A16; font: 15px/1.35 var(--sans); }
 .carne-cab { grid-column: 1 / -1; display: flex; align-items: center; gap: 13px; padding-bottom: 12px; border-bottom: 3px solid #B3261E; }
-.carne-cab .gallina { width: 50px; flex: none; }
+.carne-cab .cabra { width: 50px; flex: none; }
 .carne-cab strong { display: block; font: 700 25px/1.05 var(--serif); letter-spacing: -.02em; }
 .carne-cab span { display: block; margin-top: 4px; font: italic 14px/1.2 var(--serif); color: #6A604A; }
 .carne-foto { position: relative; align-self: start; height: 126px; border: 4px solid #FFFDF6; }

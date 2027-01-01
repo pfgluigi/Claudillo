@@ -7,6 +7,8 @@ const Escenas = (() => {
   const camarera = (x, y, ancho) => Mascota.gallina(true)
     .replace('<svg ', `<svg x="${x}" y="${y}" width="${ancho}" height="${ancho * 14 / 18}" `);
   const guardia = (x, y, ancho = 36) => `<g transform="translate(${2 * x + ancho} 0) scale(-1 1)">${camarera(x, y, ancho)}</g>`;
+  const cabra = (x, y, ancho) => `<g transform="translate(${2 * x + ancho} 0) scale(-1 1)">${Mascota.cabra()
+    .replace('<svg ', `<svg x="${x}" y="${y}" width="${ancho}" height="${ancho * 18 / 20}" `)}</g>`;
   const varios = (lista, f) => lista.map(f).join('');
   const retraso = (i, paso = 0.13) => `style="animation-delay:${(i * -paso).toFixed(2)}s"`;
   const rotulo = (x, y, texto, tam = 9) =>
@@ -68,15 +70,16 @@ const Escenas = (() => {
         <circle class="e-burbuja" cx="58" cy="122" r="3" fill="#D8EEF4"/><circle class="e-burbuja" ${retraso(4, 0.2)} cx="64" cy="124" r="2" fill="#D8EEF4"/>
       </g>`,
 
-    /* Desfile sin fin, con la guardia de gallinas detrás */
+    /* Desfile sin fin: la cabra abre la marcha y la guardia de gallinas la cierra */
     desfile: () => {
       const casa = (x, color, alto) => `<rect x="${x}" y="${150 - alto}" width="72" height="${alto}" fill="${color}"/>
         ${varios([10, 42], (d) => `<rect x="${x + d}" y="${164 - alto}" width="18" height="24" fill="#6F6455"/><rect x="${x + d - 3}" y="${188 - alto}" width="24" height="12" fill="#B3261E"/><rect x="${x + d - 3}" y="${191 - alto}" width="24" height="6" fill="#F0B429"/>`)}`;
       const calle = (d) => casa(d, '#E2C79C', 104) + casa(d + 80, '#D6B0A0', 86) + casa(d + 160, '#C9CDB0', 112) + casa(d + 240, '#DDBF8C', 92);
       return `${cielo()}<g class="e-calle">${calle(0)}${calle(320)}</g>
         <rect y="150" width="320" height="30" fill="#8E8778"/><g class="e-calle"><path d="${varios([...Array(16).keys()], (i) => `M${i * 40} 166h20`)}" stroke="#D9D3C4" stroke-width="3"/></g>
-        ${varios([20, 66, 112, 158], (x, i) => `<g class="e-paso" ${retraso(i, 0.11)}>${guardia(x, 122, 40)}</g>`)}
-        ${claudillo('marcha', 214, 88, 78)}`;
+        ${varios([4, 48, 92], (x, i) => `<g class="e-paso" ${retraso(i, 0.11)}>${guardia(x, 122, 40)}</g>`)}
+        ${claudillo('marcha', 146, 88, 78)}
+        <g class="e-paso" ${retraso(1, 0.17)}>${cabra(248, 96, 62)}</g>`;
     },
 
     /* El público del discurso es de cartón: sopla el viento y se cae entero */

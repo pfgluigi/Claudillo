@@ -192,6 +192,19 @@ function importa_tandas(array $ajustes): void
                     }
                     consulta('INSERT INTO respuestas (tipo, contenido, claves) VALUES (?, ?, ?)', [$r['tipo'], a_json($r['contenido']), $r['claves'] ?? '']);
                 }
+                // Frases retocadas: se cambian donde sigan tal cual
+                foreach ($tanda['cambios'] ?? [] as [$vieja, $nueva]) {
+                    consulta('UPDATE respuestas SET contenido = REPLACE(contenido, ?, ?) WHERE INSTR(contenido, ?) > 0', [$vieja, $nueva, $vieja]);
+                }
+                foreach ($tanda['cargos'] ?? [] as $c) {
+                    consulta('INSERT INTO cargos (rasgo, cargo, frase) VALUES (?, ?, ?)', $c);
+                }
+                foreach ($tanda['preguntas'] ?? [] as [$texto, $opciones]) {
+                    consulta('INSERT INTO preguntas (texto, opciones) VALUES (?, ?)', [$texto, a_json($opciones)]);
+                }
+                foreach ($tanda['referendos_nuevos'] ?? [] as $f) {
+                    consulta('INSERT INTO referendos (texto, opcion_a, opcion_b) VALUES (?, ?, ?)', $f);
+                }
                 // Referendos mejorados: solo si siguen como venían de fábrica
                 foreach ($tanda['referendos'] ?? [] as [$texto, $a, $b, $nueva_a, $nueva_b]) {
                     consulta('UPDATE referendos SET opcion_a = ?, opcion_b = ? WHERE texto = ? AND opcion_a = ? AND opcion_b = ?', [$nueva_a, $nueva_b, $texto, $a, $b]);

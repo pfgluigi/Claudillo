@@ -542,7 +542,7 @@ Si estás en otro país, busca su teléfono de ayuda. Y si puedes, cuéntaselo h
   ui.texto.addEventListener('blur', () => saluda(false));
   percha.onclick = () => {
     saluda(true);
-    avisa(azar(['¡Firmes!', 'Descanse.', 'No me toque las medallas.', 'La gallina es provisional.']));
+    avisa(azar(['¡Firmes!', 'Descanse.', 'No me toque las medallas.', 'La cabra es provisional.']));
     setTimeout(() => saluda(document.activeElement === ui.texto), 1400);
   };
 
@@ -608,7 +608,7 @@ Si estás en otro país, busca su teléfono de ayuda. Y si puedes, cuéntaselo h
 
   /* ---------- El bando del día, en la portada ---------- */
   const papelito = $('#bando-hoy');
-  $('#bando-hoy-gallina').innerHTML = Mascota.gallina();
+  $('#bando-hoy-escudo').innerHTML = Mascota.cabra();
   $('b', papelito).textContent = `Bando de hoy, ${DATOS.hoy.fecha.replace(/ de \d+$/, '')}`;
   papelito.lastElementChild.lastElementChild.textContent = DATOS.hoy.articulos.split('\n')[0];
   papelito.onclick = () => abreDocumento(DATOS.hoy, papelito);
