@@ -339,6 +339,7 @@ switch ($accion) {
             }
         }
         guarda_ajuste('gemini_espera', '0');
+        guarda_ajuste('gemini_espera_referendo', '0');
         guarda_ajuste('gemini_estado', 'bien|' . time() . '|');
         vuelve('?p=bando', 'La clave funciona. Ya puedes pedir un bando.');
 
@@ -350,7 +351,7 @@ switch ($accion) {
         vuelve('?p=bando', 'Guardado.');
 
     case 'gemini_olvida':
-        consulta("DELETE FROM ajustes WHERE clave IN ('gemini_clave', 'gemini_modelos', 'gemini_estado', 'gemini_espera')");
+        consulta("DELETE FROM ajustes WHERE clave IN ('gemini_clave', 'gemini_modelos', 'gemini_estado', 'gemini_espera', 'gemini_estado_referendo', 'gemini_espera_referendo')");
         vuelve('?p=bando', 'Clave quitada. Los bandos salen del generador.');
 
     case 'guion_pedir':
@@ -431,7 +432,7 @@ switch ($accion) {
         foreach (is_array($_POST['elegida'] ?? null) ? array_keys($_POST['elegida']) : [] as $i) {
             $f = array_map(fn ($c) => trim((string) ($_POST[$c][$i] ?? '')), ['texto', 'opcion_a', 'opcion_b']);
             if (!in_array('', $f, true) && mb_strlen($f[0]) <= 160 && mb_strlen($f[1]) <= 50 && mb_strlen($f[2]) <= 50) {
-                consulta('INSERT INTO referendos (texto, opcion_a, opcion_b) VALUES (?, ?, ?)', $f);
+                consulta("INSERT INTO referendos (texto, opcion_a, opcion_b, origen) VALUES (?, ?, ?, 'gemini')", $f);
                 $n++;
             }
         }

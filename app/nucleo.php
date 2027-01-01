@@ -105,7 +105,8 @@ function crea_tablas(): void
         opcion_a VARCHAR(50) NOT NULL,
         opcion_b VARCHAR(50) NOT NULL,
         ultimo DATE NULL,
-        activo TINYINT NOT NULL DEFAULT 1)' . $fin);
+        activo TINYINT NOT NULL DEFAULT 1,
+        origen VARCHAR(12) NOT NULL DEFAULT \'\')' . $fin);
     bd()->exec('CREATE TABLE IF NOT EXISTS contadores (
         dia DATE NOT NULL,
         que VARCHAR(20) NOT NULL,
@@ -122,21 +123,23 @@ function crea_tablas(): void
 /** Pone al día las tablas creadas con una versión anterior. */
 function actualiza_tablas(array $ajustes): void
 {
-    if (($ajustes['esquema'] ?? 1) >= 5) {
+    if (($ajustes['esquema'] ?? 1) >= 6) {
         return;
     }
     crea_tablas(); // las que falten
     siembra_carne($ajustes);
     siembra_fechas();
     siembra_referendos();
-    try {
-        bd()->exec("ALTER TABLE respuestas ADD claves VARCHAR(500) NOT NULL DEFAULT ''");
-    } catch (PDOException $e) {
-        if (($e->errorInfo[1] ?? 0) !== 1060) { // 1060: la columna ya estaba
-            throw $e;
+    foreach (["respuestas ADD claves VARCHAR(500) NOT NULL DEFAULT ''", "referendos ADD origen VARCHAR(12) NOT NULL DEFAULT ''"] as $cambio) {
+        try {
+            bd()->exec("ALTER TABLE $cambio");
+        } catch (PDOException $e) {
+            if (($e->errorInfo[1] ?? 0) !== 1060) { // 1060: la columna ya estaba
+                throw $e;
+            }
         }
     }
-    guarda_ajuste('esquema', '5');
+    guarda_ajuste('esquema', '6');
 }
 
 function semilla(): array

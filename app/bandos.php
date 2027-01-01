@@ -78,33 +78,45 @@ function siembra_fechas(): void
 }
 
 /**
- * Se llama tras servir la portada, cuando la visita ya tiene su página.
- * Si falta el bando de mañana y hay clave, se lo pide a Gemini. Si falla, lo reintenta
- * pasadas dos horas; y si no llega a tiempo, ese día sale el del generador.
+ * Se llama tras servir la portada, cuando la visita ya tiene su página. Si hay clave, le pide
+ * a Gemini lo que falte para mañana: el bando, y referendos cuando no quede ninguno por estrenar.
+ * Si falla, lo reintenta pasadas dos horas; y si no llega a tiempo, sale el bando del generador
+ * o vuelve a salir el referéndum más antiguo.
  */
 function prepara_manana(array $ajustes): void
 {
-    if (empty($ajustes['gemini_clave']) || (int) ($ajustes['gemini_espera'] ?? 0) > time()) {
+    if (empty($ajustes['gemini_clave'])) {
         return;
     }
     $manana = hoy()->modify('+1 day');
-    if (bando_escrito($manana)) {
+    prepara('bando', $ajustes, fn () => !bando_escrito($manana), function () use ($manana, $ajustes) {
+        guarda_bando($manana->format('Y-m-d'), pide_bando($manana, $ajustes));
+    });
+    prepara('referendo', $ajustes, fn () => !quedan_referendos(), function () use ($ajustes) {
+        repone_referendos(pide_referendos('', $ajustes));
+    });
+}
+
+/** Hace $trabajo si $falta, sin que lo hagan dos visitas a la vez ni se insista tras un fallo. */
+function prepara(string $que, array $ajustes, callable $falta, callable $trabajo): void
+{
+    $sufijo = $que === 'bando' ? '' : "_$que";
+    if ((int) ($ajustes["gemini_espera$sufijo"] ?? 0) > time() || !$falta()) {
         return;
     }
-    // Solo una visita a la vez
-    if (!consulta("SELECT GET_LOCK('claudillo-bando', 0)")->fetchColumn()) {
+    if (!consulta('SELECT GET_LOCK(?, 0)', ["claudillo-pide-$que"])->fetchColumn()) {
         return;
     }
     try {
-        if (!bando_escrito($manana)) {
-            guarda_ajuste('gemini_espera', (string) (time() + 7200));
+        if ($falta()) {
+            guarda_ajuste("gemini_espera$sufijo", (string) (time() + 7200));
             require_once __DIR__ . '/gemini.php';
-            guarda_bando($manana->format('Y-m-d'), pide_bando($manana, $ajustes));
-            guarda_ajuste('gemini_estado', 'bien|' . time() . '|');
+            $trabajo();
+            guarda_ajuste("gemini_estado$sufijo", 'bien|' . time() . '|');
         }
     } catch (GeminiFallo $e) {
-        guarda_ajuste('gemini_estado', 'mal|' . time() . '|' . $e->getMessage());
+        guarda_ajuste("gemini_estado$sufijo", 'mal|' . time() . '|' . $e->getMessage());
     } finally {
-        consulta("SELECT RELEASE_LOCK('claudillo-bando')");
+        consulta('SELECT RELEASE_LOCK(?)', ["claudillo-pide-$que"]);
     }
 }

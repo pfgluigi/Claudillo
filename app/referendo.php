@@ -49,3 +49,48 @@ function votos_de(int $id, string $desde, string $hasta): array
     $hay = consulta("SELECT clave, SUM(total) FROM contadores WHERE que = 'voto' AND clave IN (?, ?) AND dia BETWEEN ? AND ? GROUP BY clave", ["$id-0", "$id-1", $desde, $hasta])->fetchAll(PDO::FETCH_KEY_PAIR);
     return [(int) ($hay["$id-0"] ?? 0), (int) ($hay["$id-1"] ?? 0)];
 }
+
+/** Cuántos encendidos no han salido nunca. */
+function quedan_referendos(): int
+{
+    return (int) consulta('SELECT COUNT(*) FROM referendos WHERE activo = 1 AND ultimo IS NULL')->fetchColumn();
+}
+
+/** Añade los de Gemini que pasen el control: estos salen sin que los haya visto nadie. */
+function repone_referendos(array $propuestas): void
+{
+    $buenos = array_filter($propuestas, fn ($f) => !preg_match(GEMINI_VETO, implode(' ', $f)) && contesta_a_lo_que_pregunta($f));
+    if (!$buenos) {
+        throw new GeminiFallo('Ninguna de las preguntas de Gemini pasaba el control.');
+    }
+    foreach ($buenos as $f) {
+        consulta("INSERT INTO referendos (texto, opcion_a, opcion_b, origen) VALUES (?, ?, ?, 'gemini')", [$f['texto'], $f['opcion_a'], $f['opcion_b']]);
+    }
+}
+
+/**
+ * En «¿A o B?», cada opción tiene que nombrar algo de la pregunta, y las dos no pueden ser la misma.
+ * «¿Aire acondicionado o ventana abierta?» con «Abanico» y «Rebeca» no pasa.
+ */
+function contesta_a_lo_que_pregunta(array $f): bool
+{
+    $palabras = function (string $t): array {
+        $t = strtr(mb_strtolower($t), ['á' => 'a', 'é' => 'e', 'í' => 'i', 'ó' => 'o', 'ú' => 'u', 'ü' => 'u']);
+        // Sin la s final, para que valgan los plurales
+        return array_map(fn ($p) => rtrim($p, 's'), array_filter(preg_split('/[^a-zñ]+/u', $t), fn ($p) => mb_strlen($p) > 2 && !in_array($p, ['con', 'sin', 'para', 'por', 'que', 'los', 'las', 'del', 'una', 'uno'], true)));
+    };
+    if (mb_strtolower($f['opcion_a']) === mb_strtolower($f['opcion_b'])) {
+        return false;
+    }
+    if (!preg_match('/\s[oóu]\s/u', $f['texto'])) {
+        return true;
+    }
+    $pregunta = $palabras($f['texto']);
+    $sin = preg_match('/\b(con|sin)\b.*\s[oóu]\s.*\b(con|sin)\b/iu', $f['texto']);
+    foreach ([$f['opcion_a'], $f['opcion_b']] as $opcion) {
+        if (!array_intersect($palabras($opcion), $pregunta) && !($sin && preg_match('/^(con|sin)\b/iu', $opcion))) {
+            return false;
+        }
+    }
+    return true;
+}

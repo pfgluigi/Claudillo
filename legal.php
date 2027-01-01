@@ -60,7 +60,7 @@ header('X-Content-Type-Options: nosniff');
 <li><strong>YouTube</strong> aloja los vídeos. No se carga nada suyo hasta que le das al play. A partir de ahí, Google recibe tu dirección IP y puede guardar datos según <a href="https://policies.google.com/privacy?hl=es" rel="noopener">su política de privacidad</a>.</li>
 <li><strong>El servidor</strong> donde está alojada la web puede guardar durante un tiempo registros técnicos con la dirección IP, por seguridad.</li>
 </ul>
-<p>Los bandos hechos con inteligencia artificial se piden a Google desde el servidor. En esa petición no va ningún dato de quien visita la web.</p>
+<p>Los bandos y los referéndums hechos con inteligencia artificial se piden a Google desde el servidor. En esa petición no va ningún dato de quien visita la web.</p>
 
 <h2>Tus derechos</h2>
 <p>Los datos técnicos se tratan por interés legítimo: mantener la web en marcha y a salvo. Puedes pedir acceso, rectificación, supresión, oposición o limitación a través del contacto de arriba, aunque al no guardar datos que te identifiquen lo más probable es que no haya nada que borrar. Si crees que algo no se ha hecho bien, puedes reclamar ante la <a href="https://www.aepd.es" rel="noopener">Agencia Española de Protección de Datos</a>.</p>
@@ -71,7 +71,7 @@ header('X-Content-Type-Options: nosniff');
 <h2>Si lo estás pasando mal</h2>
 <p>Esto es una web de chistes y no puede ayudarte. En España, el teléfono <strong>024</strong> atiende gratis y a cualquier hora a quien tiene pensamientos suicidas. Para emergencias, el <strong>112</strong>.</p>
 
-<p class="legal-fecha">Última revisión: 31 de diciembre de 2026.</p>
+<p class="legal-fecha">Última revisión: 1 de enero de 2027.</p>
 </main>
 </body>
 </html>
