@@ -181,13 +181,17 @@ function importa_tandas(array $ajustes): void
                 foreach ($tanda['videos'] ?? [] as $v) {
                     guarda_video(0, $v['titulo'], $v['url']) || throw new RuntimeException("Enlace no reconocido: {$v['url']}");
                 }
-                foreach ($tanda['respuestas'] as $r) {
+                foreach ($tanda['respuestas'] ?? [] as $r) {
                     // En una tanda, un vídeo concreto se indica por su enlace
                     if (str_starts_with($r['contenido']['video'] ?? '', 'https://')) {
                         $id = consulta('SELECT id FROM videos WHERE url = ?', [$r['contenido']['video']])->fetchColumn();
                         $r['contenido']['video'] = $id ? "v$id" : 'siempre';
                     }
                     consulta('INSERT INTO respuestas (tipo, contenido, claves) VALUES (?, ?, ?)', [$r['tipo'], a_json($r['contenido']), $r['claves'] ?? '']);
+                }
+                // Referendos mejorados: solo si siguen como venían de fábrica
+                foreach ($tanda['referendos'] ?? [] as [$texto, $a, $b, $nueva_a, $nueva_b]) {
+                    consulta('UPDATE referendos SET opcion_a = ?, opcion_b = ? WHERE texto = ? AND opcion_a = ? AND opcion_b = ?', [$nueva_a, $nueva_b, $texto, $a, $b]);
                 }
                 // Palabras clave para respuestas que ya estaban, reconocidas por un trozo de su texto
                 foreach ($tanda['claves'] ?? [] as $trozo => $claves) {
