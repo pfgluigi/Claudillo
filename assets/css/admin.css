@@ -118,7 +118,7 @@ input[type=range] { width: 100%; margin: 6px 0; }
 .barra-fija { position: sticky; bottom: 0; display: flex; align-items: center; gap: 20px; padding: 16px 0; background: var(--fondo); border-top: 1px solid var(--raya); }
 
 /* Estadísticas */
-.cifras { display: grid; grid-template-columns: repeat(6, auto); justify-content: space-between; gap: 28px 24px; margin: 0 0 52px; }
+.cifras { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 28px 24px; margin: 0 0 52px; }
 .cifras dt { color: var(--tenue); }
 .cifras dd { margin: 4px 0 0; font: 400 42px/1.05 var(--serif); letter-spacing: -.03em; }
 .cifras .previo { font: 400 13.5px/1.4 var(--sans); letter-spacing: 0; color: var(--tenue); margin-top: 6px; }

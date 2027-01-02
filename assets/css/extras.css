@@ -46,3 +46,15 @@ body.sin-color > :not(.secreto) { filter: grayscale(1) contrast(1.05); }
 @keyframes zeta { 0% { opacity: 0; transform: none; } 25% { opacity: 1; } 100% { opacity: 0; transform: translate(90px, -190px); } }
 .riada i { position: absolute; inset: 0; background: #3E86A8; opacity: .72; border-top: 7px solid #8CC3D6; animation: riada 7s ease-in-out forwards; }
 @keyframes riada { 0% { transform: translateY(101%); } 42% { transform: translateY(48%); } 50% { transform: translateY(51%); } 58% { transform: translateY(48%); } 64% { transform: translateY(50%); } 100% { transform: translateY(101%); } }
+
+/* ---------- Los cromos, vistos desde el chat ---------- */
+.menu a { color: inherit; text-decoration: none; }
+#sobres-hay { margin-left: auto; min-width: 21px; padding: 0 6px; border-radius: 11px; background: var(--acento); color: light-dark(#fff, #1F1E1D); font: 600 12.5px/21px var(--sans); text-align: center; }
+.premio { position: fixed; z-index: 30; right: 24px; top: 20px; max-width: min(430px, calc(100vw - 32px)); display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 4px 14px; align-items: center; padding: 14px 12px 14px 16px; border: 1px solid var(--raya); border-radius: 16px; background: var(--caja); box-shadow: 0 8px 30px rgb(0 0 0 / .16); animation: premio .45s cubic-bezier(.2, 1.3, .4, 1); }
+.premio-sobre { grid-row: span 2; width: 46px; height: 66px; background: linear-gradient(#F0B429 0 9px, #8C5B06 9px 10px, transparent 10px 56px, #D9922E 56px), radial-gradient(circle at 50% 54%, #F7D774 0 11px, #B3261E 11.5px 13px, transparent 13.5px), repeating-conic-gradient(from 0deg at 50% 54%, #C8402F 0 15deg, #9C1D1A 15deg 30deg); transform: rotate(-7deg); }
+.premio p { grid-column: 2; font-size: 15px; line-height: 1.4; }
+.premio a { grid-column: 2; justify-self: start; display: inline-flex; align-items: center; min-height: 36px; color: var(--acento); font-weight: 600; }
+.premio .icono { grid-column: 3; grid-row: 1; align-self: start; }
+@keyframes premio { from { transform: translateY(-40px); opacity: 0; } }
+@media (max-width: 600px) { .premio { right: 16px; left: 16px; top: 12px; } }
+@media (prefers-reduced-motion: reduce) { .premio { animation: none; } }

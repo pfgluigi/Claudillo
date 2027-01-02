@@ -34,12 +34,15 @@ Cada respuesta puede llevar `claves`, las palabras que la hacen más probable.
 - `app/bandos.php`: el bando del día. `datos/generador.json` son las piezas del generador y `datos/fechas.json`, los días señalados de fábrica.
 - `app/gemini.php`: la petición a la API de Gemini, las normas de tono y la revisión de lo que contesta, para el bando y para el guionista de respuestas.
 - `app/referendo.php`: el referéndum del día.
+- `cromos/index.php`: los cromos. `cromos/api.php` abre sobres, cambia repetidas y da los secretos; las reglas y las probabilidades están en `app/cromos.php`. El álbum vive en el navegador de cada uno, firmado por el servidor con la clave `cromos_llave` de la tabla `ajustes`: si se pierde, los álbumes dejan de valer.
+- `assets/cromos/`: los dibujos y textos de cada cromo (`cartas.js`, `lote1.js` a `lote4.js`, `negras.js`), la apertura de sobres (`sobre.js`) y el álbum (`album.js`). Al añadir o cambiar cromos hay que pasar `node herramientas/cromos.js`, que rehace `datos/cromos.json` y las miniaturas.
+- `assets/js/premio.js`: los sobres que esperan, para el menú del chat y para los cromos.
 - `legal.php`: aviso legal. Si la web empieza a guardar o enviar algo nuevo, hay que contarlo ahí.
 - `assets/js/sonidos.js` y `secretos.js`: los efectos y las palabras que los disparan.
 - `app/carne.php`: cargos, examen y textos del carné.
 - `app/contadores.php` y `suma.php`: las estadísticas. Solo totales por día, sin datos de nadie.
 - `app/videos.php`: qué enlaces de vídeo se aceptan.
 - `assets/js/app.js`: el motor del chat. `pintor.js` dibuja las respuestas, `nodo.js` los vídeos y el noticiario, `escenas.js` las animaciones, `foto.js` la imagen para compartir, `carne.js` el carné (`/?carne`) y `mascota.js` la mascota.
-- `assets/fonts/`: Source Serif 4 e Instrument Sans, con licencia OFL.
+- `assets/fonts/`: cada letra con su licencia al lado (OFL, y Apache la Special Elite).
 
 Para probar en local: `php -S localhost:8000`

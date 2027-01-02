@@ -1,0 +1,133 @@
+/* Cada subserie, su diseño. Las medidas van en cqw, como en cartas.css */
+.sub { display: block; padding: 0; background: #222; box-shadow: none; }
+.sub footer { position: absolute; z-index: 4; left: 5cqw; right: 5cqw; bottom: 2cqw; font-size: 2.7cqw; }
+.sub .arte { box-shadow: none; }
+.tumba { position: relative; aspect-ratio: 5 / 7; }
+.tumba > .marco-carta { position: absolute; left: 50%; top: 50%; width: 140%; max-width: none; transform: translate(-50%, -50%) rotate(-90deg) !important; }
+
+/* Instantánea: un fotograma */
+.s-instantanea { aspect-ratio: 7 / 5; background: #17120F; border-radius: 3cqw; }
+.s-instantanea .arte { position: absolute; inset: 6.4cqw 3cqw 15.6cqw; border-radius: 1cqw; }
+.dientes { position: absolute; left: 0; right: 0; top: 1.5cqw; height: 3.2cqw; background: repeating-linear-gradient(90deg, transparent 0 1.6cqw, #F3E3B6 1.6cqw 4.4cqw, transparent 4.4cqw 6cqw); }
+.dientes.abajo { display: none; }
+.leyenda { position: absolute; left: 4cqw; right: 4cqw; top: 57cqw; color: #FFF0CF; }
+.s-instantanea h3 { font-size: 4.3cqw; } .leyenda p { font-size: 2.7cqw; line-height: 1.5; }
+.s-instantanea footer { font-size: 2cqw; bottom: 1.1cqw; color: #D8B98A; }
+.grano { position: absolute; inset: 0; background: linear-gradient(180deg, rgb(255 214 140 / .22), rgb(90 30 0 / .22)); mix-blend-mode: multiply; }
+
+/* El Parte: portada de periódico */
+.s-parte { background: #EFE6CF; color: #1E1814; font-family: 'Abril Fatface', Georgia, serif; }
+.cabecera { position: absolute; inset: 4cqw 5cqw auto; text-align: center; border-bottom: .9cqw double #1E1814; padding-bottom: 1.4cqw; display: grid; grid-template-columns: 1fr 1fr; }
+.cabecera b { grid-column: 1 / -1; font: 400 15cqw/1 'Abril Fatface', Georgia, serif; }
+.cabecera span { font: 500 2.9cqw/1.3 'Instrument Sans', sans-serif; text-align: left; } .cabecera span:last-child { text-align: right; }
+.s-parte blockquote { position: absolute; margin: 0; left: 6cqw; right: 6cqw; top: 29cqw; font: 400 var(--t)/1.04 'Abril Fatface', Georgia, serif; text-wrap: balance; }
+.suelto { position: absolute; left: 6cqw; bottom: 12cqw; width: 34cqw; padding-top: 1.6cqw; border-top: .5cqw solid #1E1814; font: 600 4.4cqw/1.2 'Instrument Sans', sans-serif; }
+.suelto.alto { bottom: auto; top: 84cqw; z-index: 2; }
+.orla { position: absolute; right: -4cqw; bottom: 6.4cqw; width: 62cqw; filter: grayscale(1) contrast(1.1); }
+.orla .mascota { width: 100%; }
+.s-parte::after { content: ''; position: absolute; inset: 0; background: radial-gradient(circle, rgb(40 20 0 / .2) 0 .35cqw, transparent .4cqw) 0 0 / 1.3cqw 1.3cqw; pointer-events: none; }
+.s-parte footer { color: #1E1814; border-top: .4cqw solid #1E1814; padding-top: 1cqw; }
+
+/* Expediente: carpeta, foto y nota a mano */
+.s-expediente { background: #C99B58; color: #2A1D12; }
+.pestana { position: absolute; top: 2.4cqw; left: 4cqw; padding: 1.8cqw 4cqw 5cqw; background: #E3BC7E; border-radius: 2cqw 2cqw 0 0; font: 400 3.9cqw/1 'Special Elite', 'Courier New', monospace; }
+.hoja { position: absolute; inset: 8.6cqw 4cqw 27cqw; background: #F7F0DF; padding: 4cqw 5cqw; font-family: 'Special Elite', 'Courier New', monospace; }
+.foto-ex { float: left; width: 45cqw; margin: 0 4cqw 2cqw 0; background: #B9C7C4; border: 1.4cqw solid #fff; box-shadow: 0 .6cqw 1.4cqw rgb(60 30 0 / .4); transform: rotate(-2.5deg); }
+.foto-ex svg { display: block; width: 100%; padding-top: 3cqw; }
+.s-expediente h3 { font: 400 5.1cqw/1.12 'Special Elite', monospace; text-shadow: none; padding-top: 9cqw; }
+.motivo { font-size: 3.4cqw; margin-top: 3cqw; color: #7A5A3A; }
+.hoja blockquote { clear: both; margin: 0; padding-top: 3cqw; font-size: 7.6cqw; line-height: 1.14; text-wrap: balance; }
+.fecha { margin-top: 2cqw; font-size: 3.7cqw; color: #7A5A3A; }
+.nota-c { position: absolute; left: 5cqw; right: 5cqw; bottom: 4cqw; height: 20cqw; display: grid; align-items: center; color: #9C1D1A; font: 600 7.6cqw/1 'Caveat', cursive; transform: rotate(-1.6deg); text-align: center; text-wrap: balance; }
+.tampon { position: absolute; right: 8cqw; top: 98cqw; padding: 1.2cqw 2.6cqw .8cqw; border: .7cqw solid #9C1D1A; border-radius: 1cqw; color: #9C1D1A; font: 400 6.4cqw/1 'Special Elite', monospace; transform: rotate(-9deg); opacity: .85; }
+
+/* Chocolates La Cabra: litografía vieja */
+.s-chocolate { background: #F0DEB4; color: #4A2413; border-radius: 2cqw; text-align: center; }
+.s-chocolate::before { content: ''; position: absolute; inset: 2cqw; border: .7cqw solid #7A3B1C; border-radius: 1.4cqw; box-shadow: inset 0 0 0 .8cqw #F0DEB4, inset 0 0 0 1.1cqw #7A3B1C; }
+.marca { position: absolute; z-index: 3; top: 6cqw; left: 0; right: 0; }
+.marca b { font: 400 8cqw/1 'Lobster', cursive; color: #7A3B1C; }
+.s-chocolate .arte { position: absolute; inset: 17cqw 7cqw 48cqw; border-radius: 50% / 12%; filter: saturate(.62) sepia(.32) contrast(.94); box-shadow: 0 0 0 .8cqw #7A3B1C; }
+.trama { position: absolute; inset: 0; background: radial-gradient(circle, rgb(120 50 10 / .28) 0 .5cqw, transparent .55cqw) 0 0 / 1.7cqw 1.7cqw; }
+.s-chocolate h3 { position: absolute; top: 95cqw; left: 0; right: 0; font: 400 9cqw/1 'Lobster', cursive; text-shadow: none; }
+.s-chocolate > p { position: absolute; top: 106cqw; left: 10cqw; right: 10cqw; font-size: 4.3cqw; line-height: 1.3; text-wrap: balance; }
+.s-chocolate footer { color: #7A3B1C; left: 8cqw; right: 8cqw; bottom: 5cqw; }
+
+/* Cartel de cine */
+.s-cartel { color: #FFF0CF; }
+.s-cartel .arte { position: absolute; inset: 0; border-radius: 0; }
+.s-cartel .arte::after { content: ''; position: absolute; inset: 62% 0 0; background: linear-gradient(transparent, rgb(20 4 10 / .9) 60%); }
+.s-cartel .papel { opacity: calc(.1 + var(--f) * .26); }
+.gancho { position: absolute; z-index: 4; top: 5cqw; left: 8cqw; right: 8cqw; text-align: center; font: italic 600 4.5cqw/1.2 'Instrument Sans', sans-serif; text-wrap: balance; text-shadow: 0 0 1.6cqw rgb(0 0 0 / .6); }
+.s-cartel h3 { position: absolute; z-index: 4; left: 4cqw; right: 4cqw; bottom: 14cqw; text-align: center; font: 400 7.4cqw/1 'Abril Fatface', serif; color: #FFE9A0; text-shadow: 0 .7cqw 0 rgb(0 0 0 / .5); }
+.s-cartel h3 b { display: block; font: 400 17.4cqw/.98 'Alfa Slab One', serif; letter-spacing: -.02em; }
+.s-cartel:has(.ar-croqueta) h3 b { color: #E2301F; font-size: 18cqw; } .s-cartel:has(.ar-croqueta) .gancho { color: #4A1A08; text-shadow: none; }
+.credito { position: absolute; z-index: 4; left: 8cqw; right: 8cqw; bottom: 7.4cqw; text-align: center; font-size: 3.1cqw; }
+
+/* Firmada */
+.s-firmada .familia, .s-firmada .cuerpo-carta { display: none; }
+.s-firmada .arte .capa { top: 7%; }
+.placa { background: #FFFDF6; border-radius: 1.6cqw; }
+.s-firmada .placa { position: absolute; z-index: 5; left: 11cqw; right: 11cqw; bottom: 22cqw; padding: 2.4cqw 5cqw; box-shadow: 0 0 0 .7cqw #F7D774, 0 1.4cqw 2.4cqw rgb(0 0 0 / .4); transform: rotate(-1.5deg); }
+.firma { display: block; width: 100%; overflow: visible; }
+.num { position: absolute; z-index: 5; right: 0; top: 11.5cqw; padding: .8cqw 2.4cqw; background: #231B17; color: #F7D774; border-radius: 1cqw; font: 400 4.6cqw/1.1 'Alfa Slab One', serif; }
+.firmando .firma path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: escribe 1.7s .9s ease-in-out forwards; }
+.firmando .firma path + path { animation-delay: 2.5s; animation-duration: .5s; }
+.firmando .a-mano { animation: aparece 1.5s .9s linear backwards; }
+@keyframes aparece { from { clip-path: inset(-20% 100% -20% 0); } to { clip-path: inset(-20% -5% -20% 0); } }
+.firmando .pezuna { animation: pisa .25s calc(.9s + var(--d) * .45s) backwards; }
+.firmando .firma .tapa { stroke-dasharray: none; animation: pisa .2s 2.9s backwards; }
+@keyframes escribe { to { stroke-dashoffset: 0; } }
+@keyframes pisa { from { opacity: 0; } }
+
+/* Reliquia: con ventana y tela */
+.s-reliquia { background: #1A060E; color: #FFF0CF; text-align: center; box-shadow: inset 0 0 0 1.3cqw #D9A441; }
+.s-reliquia .arte { position: absolute; inset: 1.3cqw 1.3cqw 58cqw; border-radius: 3.4cqw 3.4cqw 0 0; }
+.s-reliquia .capa { height: 150%; }
+.s-reliquia h3 { position: absolute; top: 80cqw; left: 4cqw; right: 4cqw; font-size: 7.2cqw; color: #F7D774; }
+.ventana { border-radius: 2cqw; padding: 1.2cqw; background: linear-gradient(135deg, #FFE9A0, #A86F08 40%, #F7D774 60%, #7A4E00); }
+.s-reliquia .ventana { position: absolute; left: 12cqw; right: 12cqw; top: 91cqw; height: 25cqw; }
+.tela { display: block; height: 100%; border-radius: 1.2cqw; position: relative; overflow: hidden; background: var(--tela); box-shadow: inset 0 1.2cqw 2cqw rgb(0 0 0 / .55), inset 0 -.4cqw 1cqw rgb(0 0 0 / .4); }
+.tela::after { content: ''; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 20%, rgb(255 255 255 / .28) var(--mx), transparent 90%), repeating-linear-gradient(45deg, rgb(0 0 0 / .2) 0 .28cqw, transparent .28cqw .7cqw), repeating-linear-gradient(-45deg, rgb(255 255 255 / .2) 0 .28cqw, transparent .28cqw .7cqw); }
+.s-reliquia > p { position: absolute; top: 118cqw; left: 6cqw; right: 6cqw; font-size: 4.1cqw; line-height: 1.22; text-wrap: balance; }
+.s-reliquia > .certifica { top: 129cqw; font-size: 3cqw; color: #D9A441; }
+.s-reliquia footer { color: #D9A441; bottom: 2.6cqw; }
+
+/* Desplegable */
+.s-tapa { background: #12213A; padding: 5cqw; }
+.s-tapa > div { height: 100%; border: .8cqw solid #D9A441; outline: .4cqw solid #D9A441; outline-offset: -2.4cqw; border-radius: 2cqw; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4cqw; text-align: center; color: #F7D774; padding: 6cqw; }
+.s-tapa b { font: 400 12cqw/1.02 'Alfa Slab One', serif; } .s-tapa small { font-size: 4.6cqw; font-weight: 600; color: #FFF0CF; } .s-tapa .cabra { width: 44cqw; } .s-tapa em { font: 400 7cqw/1 'Alfa Slab One', serif; }
+.hojas-abiertas { display: flex; width: 100%; perspective: 1600px; filter: drop-shadow(0 16px 18px rgb(0 0 0 / .5)); }
+.hojas-abiertas .marco-carta { flex: 1; transform: none; animation: despliega .7s calc(var(--i) * .32s) cubic-bezier(.3, 1, .4, 1) backwards; transform-origin: 0 50%; }
+@keyframes despliega { from { transform: rotateY(-105deg); opacity: 0; } }
+.s-hoja { border-radius: 0; background: #12213A; color: #FFF0CF; text-align: center; box-shadow: inset 0 0 0 1cqw #D9A441, inset -3cqw 0 4cqw rgb(0 0 0 / .3); }
+.s-hoja .arte { position: absolute; inset: 1cqw 1cqw 62cqw; border-radius: 0; }
+.s-hoja .capa { height: 128%; }
+.s-hoja h3 { position: absolute; top: 81cqw; left: 2cqw; right: 2cqw; font-size: 9cqw; color: #F7D774; }
+.s-hoja > p { position: absolute; top: 91cqw; left: 2cqw; right: 2cqw; font-size: 4.6cqw; }
+.s-hoja .placa { position: absolute; left: 12cqw; right: 12cqw; top: 99cqw; height: 20cqw; padding: 1cqw 12cqw; } .s-hoja .firma { height: 18cqw; }
+.s-hoja .ventana { position: absolute; left: 12cqw; right: 12cqw; top: 121cqw; height: 13cqw; }
+@media (max-width: 600px) { .hojas-abiertas { flex-wrap: wrap; } .hojas-abiertas .marco-carta { flex: 0 0 50%; } }
+
+/* Esquela */
+.s-esquela { background: #F4EFE2; color: #1B1714; text-align: center; border-radius: 1.6cqw; box-shadow: inset 0 0 0 3.4cqw #1B1714, inset 0 0 0 4.4cqw #F4EFE2, inset 0 0 0 4.9cqw #1B1714; }
+.rotulo-es { position: absolute; top: 8.4cqw; left: 0; right: 0; font: 400 7cqw/1 'Abril Fatface', Georgia, serif; }
+.lamina { position: absolute; left: 9cqw; right: 9cqw; top: 18cqw; height: 53.5cqw; background: linear-gradient(#DCD5C4, #F4EFE2); overflow: hidden; }
+.lamina svg { display: block; width: 100%; height: 100%; }
+.s-esquela h3 { position: absolute; top: 74cqw; left: 8cqw; right: 8cqw; height: 16cqw; display: grid; place-content: center; font: 400 8cqw/1 'Abril Fatface', Georgia, serif; text-shadow: none; text-wrap: balance; }
+.hecho-es { position: absolute; top: 92cqw; left: 10cqw; right: 10cqw; font-size: 4.9cqw; line-height: 1.24; text-wrap: balance; }
+.coletilla { position: absolute; top: 114cqw; left: 10cqw; right: 10cqw; padding-top: 2cqw; border-top: .5cqw solid #1B1714; font: italic 600 4.9cqw/1.2 'Instrument Sans', sans-serif; text-wrap: balance; }
+.s-esquela footer { color: #1B1714; left: 8cqw; right: 8cqw; bottom: 6.6cqw; }
+
+/* Artista invitado */
+.s-artista { background: radial-gradient(circle at 50% 40%, #167A78, #0B4247 48cqw, #072A30); color: #FFF0CF; text-align: center; }
+.bombillas { position: absolute; inset: 1.6cqw; border: 2.4cqw dotted #F7D774; border-radius: 4cqw; filter: drop-shadow(0 0 1cqw #F0B429); }
+.rotulo-ar { position: absolute; top: 7.4cqw; left: 16cqw; right: 16cqw; padding: 1.4cqw 0; background: #D3385A; font: 400 6cqw/1.1 'Lobster', cursive; transform: rotate(-2deg); z-index: 2; }
+.foco-ar { position: absolute; left: 50%; top: 16cqw; width: 58cqw; height: 52cqw; margin-left: -29cqw; border-radius: 50% 50% 0 0; background: radial-gradient(circle at 50% 46%, #FFF6D0, #F7D774 58%, #D9A441); overflow: hidden; display: grid; place-items: end center; }
+.foco-ar svg { width: 52cqw; overflow: visible; }
+.s-artista h3 { position: absolute; top: 69.5cqw; left: 6cqw; right: 6cqw; font-size: 7cqw; color: #F7D774; text-wrap: balance; }
+.numero { position: absolute; top: 86cqw; left: 9cqw; right: 9cqw; font-size: 4.6cqw; font-weight: 700; line-height: 1.18; text-wrap: balance; }
+.hecho-ar { position: absolute; top: 98cqw; left: 9cqw; right: 9cqw; font-size: 4.1cqw; line-height: 1.24; text-wrap: balance; }
+.critica { position: absolute; left: 7.4cqw; right: 7.4cqw; top: 110.5cqw; padding: 1.6cqw 3cqw; background: rgb(0 0 0 / .34); border-radius: 2cqw; }
+.critica p { font: 600 6cqw/1 'Caveat', cursive; color: #FFD9E0; text-wrap: balance; }
+.estrellas { display: flex; justify-content: center; gap: 1cqw; margin-bottom: .6cqw; } .estrellas svg { width: 4.4cqw; }
+.s-artista footer { left: 8cqw; right: 8cqw; bottom: 5.4cqw; }

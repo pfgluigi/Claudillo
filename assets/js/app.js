@@ -129,6 +129,7 @@
     miVoto = i;
     VOTACION.votos[i]++;
     try { localStorage.setItem('claudillo-voto', `${HOY}|${i}`); } catch { /* modo privado */ }
+    Premio.avisa('v');
     if (VOTACION.id) apunta(['voto', `${VOTACION.id}-${i}`]);
     Sonidos.toca('sello');
     papeletas.forEach((p) => pintaPapeleta(p, VOTACION));
@@ -589,6 +590,7 @@ Si estás en otro país, busca su teléfono de ayuda. Y si puedes, cuéntaselo h
       };
       cab.append(comparte);
       apunta(['bando', '']);
+      Premio.avisa('b');
     }
     const x = el('button', 'icono');
     x.setAttribute('aria-label', 'Cerrar el documento');
@@ -639,6 +641,7 @@ Si estás en otro país, busca su teléfono de ayuda. Y si puedes, cuéntaselo h
         alCerrar: () => { if (location.search) history.replaceState(null, '', '/'); },
       });
     },
+    premio() { $('#premio').hidden = true; },
     sonido() {
       pintaSonido(Sonidos.cambia());
     },

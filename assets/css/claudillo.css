@@ -28,7 +28,7 @@ button:disabled { cursor: not-allowed; }
 :focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
 p, h1, h2, h3, figure { margin: 0; }
 svg { display: block; }
-button > svg:not(.mascota), .nuevo-mas svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+button > svg:not(.mascota), .nuevo-mas svg, .menu a > svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .icono { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; color: var(--tenue); flex: none; }
 .icono:hover { background: var(--pasa); color: var(--tinta); }
@@ -39,9 +39,9 @@ button > svg:not(.mascota), .nuevo-mas svg { width: 20px; height: 20px; fill: no
 .lateral-cab { display: flex; align-items: center; justify-content: space-between; padding: 0 0 14px 8px; }
 .marca { font: 600 21px/1 var(--serif); letter-spacing: -.02em; }
 .menu { display: grid; gap: 1px; }
-.menu button { display: flex; align-items: center; gap: 12px; height: 36px; padding: 0 8px; border-radius: 8px; }
-.menu button:hover, .recientes button:hover { background: var(--pasa); }
-.menu button > svg { color: var(--tenue); margin: 0 2px; }
+.menu :is(button, a) { display: flex; align-items: center; gap: 12px; height: 36px; padding: 0 8px; border-radius: 8px; }
+.menu :is(button, a):hover, .recientes button:hover { background: var(--pasa); }
+.menu :is(button, a) > svg { color: var(--tenue); margin: 0 2px; }
 .menu .nuevo { color: var(--acento); font-weight: 600; }
 .nuevo-mas { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--acento); color: light-dark(#fff, #1F1E1D); }
 .nuevo-mas svg { width: 16px; height: 16px; stroke-width: 2; }
@@ -288,7 +288,7 @@ button > svg:not(.mascota), .nuevo-mas svg { width: 20px; height: 20px; fill: no
   .acciones .icono { width: 36px; }
   .fichas-rapidas button, .enviar { height: 40px; }
   .enviar { width: 40px; }
-  .menu button { height: 42px; }
+  .menu :is(button, a) { height: 42px; }
   .recientes button { padding: 9px 8px; }
   .hoja { margin: 6px 14px 20px; padding: 30px 22px 36px; }
   .luto { flex-direction: column; align-items: flex-start; }

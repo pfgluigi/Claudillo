@@ -1,6 +1,7 @@
 <?php
 require __DIR__ . '/app/nucleo.php';
 require __DIR__ . '/app/enlaces.php';
+require __DIR__ . '/app/cromos.php';
 $datos = datos_publicos();
 // Con /?r=123 se abre esa respuesta y la miniatura lleva su texto
 $abre = respuesta_publica($_GET['r'] ?? null);
@@ -52,7 +53,7 @@ header('Cache-Control: no-cache');
 header('X-Content-Type-Options: nosniff');
 ?>
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-dia="<?= cromos_hoy() ?>">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -91,6 +92,7 @@ header('X-Content-Type-Options: nosniff');
     <g id="i-doc"><path d="M5 3h7l3.500 3.500V17H5zM12 3v4h3.500M8 10.500h5M8 13.500h5"/></g>
     <g id="i-urna"><path d="M3.500 9h13v7h-13zM7 9V3.500h6V9M7.500 12h5M8.800 6.200h2.400"/></g>
     <g id="i-carne"><rect x="3" y="5" width="14" height="10.500" rx="1.500"/><circle cx="7.500" cy="9.300" r="1.600"/><path d="M5 13c.4-1.300 4.600-1.300 5 0M12 8.500h3M12 11h3"/></g>
+    <g id="i-cromos"><rect x="3.500" y="5.500" width="8" height="11" rx="1.500"/><path d="m8.500 3.700 6.300 1.400a1.500 1.500 0 0 1 1.100 1.800l-1.700 7.700M7.500 9.200l.7 1.300 1.400.2-1 1 .2 1.400-1.300-.7-1.300.7.2-1.400-1-1 1.400-.2z"/></g>
     <g id="i-sube"><path d="M10 16V4.500M5 9.500l5-5 5 5"/></g>
     <g id="i-para"><rect x="6" y="6" width="8" height="8" rx="1.500" fill="currentColor"/></g>
     <g id="i-baja"><path d="m6 8 4 4 4-4"/></g>
@@ -118,6 +120,7 @@ header('X-Content-Type-Options: nosniff');
     <button data-pide="bando"><svg viewBox="0 0 20 20"><use href="#i-doc"/></svg>Bandos</button>
     <button data-pide="referendo"><svg viewBox="0 0 20 20"><use href="#i-urna"/></svg>Referéndum</button>
     <button data-accion="carne"><svg viewBox="0 0 20 20"><use href="#i-carne"/></svg>Sacarse el carné</button>
+    <a href="/cromos/"><svg viewBox="0 0 20 20"><use href="#i-cromos"/></svg>Cromos<b id="sobres-hay" role="status" hidden></b></a>
   </nav>
   <h2 class="lateral-tit">Expedientes recientes</h2>
   <div class="recientes" id="recientes"></div>
@@ -170,6 +173,12 @@ header('X-Content-Type-Options: nosniff');
 </main>
 
 <aside class="documento" id="documento" aria-label="Documento" hidden></aside>
+<section class="premio" id="premio" role="status" hidden>
+  <span class="premio-sobre" aria-hidden="true"></span>
+  <p><b>Ha difundido usted la palabra.</b> Tenga un sobre de cromos. No lo agite.</p>
+  <a href="/cromos/">Abrirlo</a>
+  <button class="icono" data-accion="premio" aria-label="Ahora no"><svg viewBox="0 0 20 20"><use href="#i-cierra"/></svg></button>
+</section>
 <div class="sr" id="anuncio" aria-live="polite"></div>
 
 <script type="application/json" id="datos"><?= a_json($datos, JSON_HEX_TAG | JSON_HEX_AMP) ?></script>
@@ -179,6 +188,7 @@ header('X-Content-Type-Options: nosniff');
 <script src="<?= recurso('assets/js/pintor.js') ?>"></script>
 <script src="<?= recurso('assets/js/sonidos.js') ?>"></script>
 <script src="<?= recurso('assets/js/secretos.js') ?>"></script>
+<script src="<?= recurso('assets/js/premio.js') ?>"></script>
 <script src="<?= recurso('assets/js/foto.js') ?>"></script>
 <script src="<?= recurso('assets/js/carne.js') ?>"></script>
 <script src="<?= recurso('assets/js/app.js') ?>"></script>

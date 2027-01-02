@@ -18,6 +18,8 @@ $cifras = [
     ['Carnés expedidos', $ahora['carne'] ?? 0, $antes['carne'] ?? 0],
     ['Bandos leídos', $ahora['bando'] ?? 0, $antes['bando'] ?? 0],
     ['Votos', $ahora['voto'] ?? 0, $antes['voto'] ?? 0],
+    ['Sobres abiertos', $ahora['sobre'] ?? 0, $antes['sobre'] ?? 0],
+    ['Cromos compartidos', $ahora['cromo_comparte'] ?? 0, $antes['cromo_comparte'] ?? 0],
 ];
 
 // Respuestas con sus cuentas, de más a menos según $orden

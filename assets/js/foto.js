@@ -208,7 +208,7 @@ const Foto = (() => {
     };
     const compartible = navigator.canShare?.({ files: [archivo] });
     if (compartible) {
-      boton('Compartir', () => navigator.share({ files: [archivo] }).catch((e) => {
+      boton('Compartir', () => navigator.share({ files: [archivo] }).then(() => Premio.avisa('c')).catch((e) => {
         if (e.name !== 'AbortError') aviso.textContent = 'No se ha podido compartir. Prueba a descargarla.';
       }));
     }
@@ -220,13 +220,13 @@ const Foto = (() => {
     });
     if (enlace && navigator.clipboard) {
       boton('Copiar enlace', () => navigator.clipboard.writeText(enlace)
-        .then(() => (aviso.textContent = `Copiado: ${enlace}`))
+        .then(() => { aviso.textContent = `Copiado: ${enlace}`; Premio.avisa('c'); })
         .catch(() => (aviso.textContent = enlace)));
     }
     // En el móvil sobra: para eso está Compartir
     if (!compartible && window.ClipboardItem && navigator.clipboard?.write) {
       boton('Copiar imagen', () => navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })])
-        .then(() => (aviso.textContent = 'Copiada. Ya la puedes pegar.'))
+        .then(() => { aviso.textContent = 'Copiada. Ya la puedes pegar.'; Premio.avisa('c'); })
         .catch(() => (aviso.textContent = 'Este navegador no deja copiar imágenes.')));
     }
     boton('Cerrar', () => ventana.close());

@@ -28,11 +28,12 @@ header('X-Content-Type-Options: nosniff');
 <main>
 <a class="legal-vuelve" href="/">Claudillo</a>
 <h1>Aviso legal y privacidad</h1>
-<p class="legal-resumen">Aquí hablamos en serio. En resumen: esto es una broma, no te pedimos ningún dato y lo que escribes no sale de tu navegador.</p>
+<p class="legal-resumen">Aquí hablamos en serio. En resumen: esto es una broma, no te pedimos ningún dato y lo que escribes no sale de tu navegador. Tu álbum de cromos tampoco lo guardamos nosotros.</p>
 
 <h2>Qué es esto</h2>
 <p>Claudillo es una web de humor. Es una parodia de los asistentes de inteligencia artificial y una caricatura de un dictador, y el ridículo lo hace siempre él. No defiende la dictadura ni se burla de sus víctimas.</p>
 <p>No tiene relación con Anthropic, creadora de Claude, ni con ningún partido, institución o empresa. Cuando se nombra a personas públicas es en clave de sátira: las frases son de Claudillo y no se les atribuyen a ellas.</p>
+<p>Algunos cromos hablan de personas reales de la época. Lo que cuentan de ellas está documentado, o es una leyenda y se dice. La nota que va debajo es un chiste de Claudillo, no algo que dijeran ellas.</p>
 <p>Las respuestas son chistes elegidos al azar. No sirven como información ni como consejo de ningún tipo. Algunos textos, como el bando del día, pueden estar escritos con ayuda de inteligencia artificial.</p>
 
 <h2>Quién la hace</h2>
@@ -48,11 +49,17 @@ header('X-Content-Type-Options: nosniff');
 <p>Tus preguntas no se envían al servidor: la respuesta se elige en tu propio navegador. Las conversaciones se guardan solo en tu dispositivo, para que no se pierdan al cerrar, y las borras cuando quieras con el botón «Quemar los expedientes».</p>
 <p>El nombre que pones en el carné tampoco se envía ni se guarda. Si le mandas a alguien un carné con su nombre, ese nombre viaja dentro del enlace que tú compartes, sin pasar por nuestro servidor.</p>
 
+<h2>Los cromos</h2>
+<p>Tu álbum se guarda solo en tu navegador. Lleva un número al azar, los cromos que tienes y los datos del juego: qué sobres has abierto estos días, tu racha y cuántos días has votado, compartido o leído el bando. No lleva tu nombre, ni tu correo, ni nada que diga quién eres.</p>
+<p>Al abrir un sobre, cambiar repetidas o recoger un secreto, tu navegador envía ese álbum a nuestro servidor. El servidor decide qué toca, lo firma para que no se puedan inventar cromos y te lo devuelve. No se queda ninguna copia.</p>
+<p>Con «Llevarme el álbum» se crea un enlace que lo contiene entero. Quien tenga ese enlace podrá ver y usar tu álbum, así que mándaselo solo a quien quieras. Con «Borrarlo» desaparece de tu navegador.</p>
+<p>Los sobres son gratis, no se compran ni se cambian por dinero, y lo que puede tocar en cada uno está publicado en la propia página. Si algún día hay cuentas para guardar el álbum, aquí se explicará antes qué datos piden y para qué.</p>
+
 <h2>Lo que contamos</h2>
-<p>Llevamos la cuenta de cuántas veces pasa cada cosa al día: preguntas, respuestas compartidas, votos o qué temas salen, según una lista cerrada de palabras. Son totales anónimos. No guardamos quién lo hace, ni su dirección IP, ni el texto que escribe.</p>
+<p>Llevamos la cuenta de cuántas veces pasa cada cosa al día: preguntas, respuestas compartidas, votos, sobres abiertos o qué temas salen, según una lista cerrada de palabras. Son totales anónimos. No guardamos quién lo hace, ni su dirección IP, ni el texto que escribe.</p>
 
 <h2>Cookies</h2>
-<p>Esta web no usa cookies propias para las visitas ni de publicidad. En tu navegador se guardan, sin enviarse, tus conversaciones, si prefieres el tema claro u oscuro, si quieres sonido y si ya has votado hoy.</p>
+<p>Esta web no usa cookies propias para las visitas ni de publicidad. En tu navegador se guardan, sin enviarse, tus conversaciones, si prefieres el tema claro u oscuro, si quieres sonido y si ya has votado hoy. También tu álbum de cromos, que solo se envía para lo que se explica arriba.</p>
 
 <h2>Otros servicios</h2>
 <ul>
@@ -71,7 +78,7 @@ header('X-Content-Type-Options: nosniff');
 <h2>Si lo estás pasando mal</h2>
 <p>Esto es una web de chistes y no puede ayudarte. En España, el teléfono <strong>024</strong> atiende gratis y a cualquier hora a quien tiene pensamientos suicidas. Para emergencias, el <strong>112</strong>.</p>
 
-<p class="legal-fecha">Última revisión: 1 de enero de 2027.</p>
+<p class="legal-fecha">Última revisión: 2 de enero de 2027.</p>
 </main>
 </body>
 </html>

@@ -195,9 +195,12 @@ const Carne = (() => {
         boton('Enviárselo', async () => {
           alCompartir?.(datos);
           try {
-            if (navigator.share) return await navigator.share({ text: `${datos.nombre}, le han denunciado. Aquí tiene su carné:`, url });
-            await navigator.clipboard.writeText(url);
-            aviso.textContent = 'Enlace copiado. Péguelo donde más duela.';
+            if (navigator.share) await navigator.share({ text: `${datos.nombre}, le han denunciado. Aquí tiene su carné:`, url });
+            else {
+              await navigator.clipboard.writeText(url);
+              aviso.textContent = 'Enlace copiado. Péguelo donde más duela.';
+            }
+            Premio.avisa('c');
           } catch (e) {
             if (e.name !== 'AbortError') aviso.textContent = url;
           }

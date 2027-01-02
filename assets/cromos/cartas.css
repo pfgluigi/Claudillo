@@ -1,0 +1,69 @@
+/* La carta se dibuja en unidades de su propio ancho (cqw): vale igual en miniatura que a pantalla completa */
+.marco-carta { container-type: inline-size; width: 100%; }
+.carta { --rx: 0deg; --ry: 0deg; --mx: 50%; --my: 50%; --f: 0; position: relative; width: 100cqw; aspect-ratio: 5 / 7; border-radius: 4.6cqw; overflow: hidden; background: linear-gradient(160deg, color-mix(in oklab, var(--c) 88%, #fff), var(--co)); color: #231B17; font: 500 3.9cqw/1.28 'Instrument Sans', system-ui, sans-serif; display: grid; grid-template-rows: 11.8cqw 74cqw 6cqw minmax(0, 1fr) auto 6cqw; padding: 3.4cqw 4.4cqw 1.6cqw; box-shadow: inset 0 0 0 1.1cqw #FFF4D6, inset 0 0 0 1.7cqw rgb(0 0 0 / .25); }
+.carta * { margin: 0; }
+.carta header { grid-row: 1; display: flex; align-items: center; justify-content: space-between; gap: 2cqw; color: #FFF7E2; z-index: 2; }
+.carta h3 { font: 400 6.1cqw/1 'Alfa Slab One', 'Rockwell', serif; letter-spacing: .005em; text-shadow: 0 .5cqw 0 rgb(0 0 0 / .35); }
+.carta h3.largo { font-size: 4.9cqw; text-wrap: balance; }
+.mando { flex: none; display: flex; align-items: baseline; gap: 1cqw; font: 400 7.6cqw/1 'Alfa Slab One', serif; text-shadow: 0 .5cqw 0 rgb(0 0 0 / .35); }
+.mando small { font: 600 2.7cqw/1 'Instrument Sans', sans-serif; }
+.arte { grid-row: 2; position: relative; overflow: hidden; border-radius: 1.6cqw; box-shadow: 0 0 0 .9cqw #F0B429, 0 0 0 1.3cqw rgb(0 0 0 / .35); background: #333; }
+.capa { position: absolute; inset: -5%; width: 110%; height: 110%; transform: translate(calc(var(--ry) / 1deg * var(--z) * .13cqw), calc(var(--rx) / 1deg * var(--z) * -.13cqw)); overflow: visible; }
+.carta .mascota, .carta .gallina, .carta .cabra, .carta .retrato { overflow: visible; }
+.escenario { position: absolute; inset: 0; }
+.familia { grid-row: 3; align-self: end; justify-self: start; padding: .5cqw 2.4cqw; border-radius: 0 0 1.6cqw 1.6cqw; color: #FFF4D6; font-size: 3.2cqw; font-weight: 600; }
+.cuerpo-carta { grid-row: 4; background: #FFF4D6; border-radius: 1.6cqw; padding: 1.5cqw 3cqw 1.3cqw; display: flex; flex-direction: column; min-height: 0; z-index: 2; }
+.ataque { display: flex; justify-content: space-between; align-items: baseline; gap: 2cqw; }
+.ataque b { font: 400 4.7cqw/1.1 'Alfa Slab One', serif; }
+.ataque em { font: 400 6.6cqw/1 'Alfa Slab One', serif; color: var(--c); font-style: normal; }
+.cuerpo-carta > p { font-size: 3.5cqw; line-height: 1.22; margin-top: .3cqw; }
+.carta dl { display: flex; gap: 4cqw; margin-top: auto; padding-top: 1.1cqw; border-top: .3cqw solid rgb(0 0 0 / .18); font-size: 2.85cqw; line-height: 1.2; }
+.carta dt { display: inline; color: #6F5E48; } .carta dd { display: inline; font-weight: 700; margin-left: .8cqw; } .carta dl div { flex: 1; }
+.frase { grid-row: 5; color: #FFF0CF; font: italic 500 3.1cqw/1.25 'Instrument Sans', sans-serif; padding: 1.3cqw 1cqw 0; text-align: center; text-wrap: balance; z-index: 2; }
+.carta footer { grid-row: 6; display: flex; justify-content: space-between; align-items: center; color: #FFF0CF; font-size: 2.7cqw; font-weight: 600; z-index: 2; }
+.carta footer span { display: inline-flex; align-items: center; gap: 1cqw; }
+.carta footer svg { width: 3.2cqw; height: 3.2cqw; fill: currentColor; }
+.brillo { position: absolute; inset: 0; z-index: 6; pointer-events: none; opacity: var(--f); background: radial-gradient(farthest-corner circle at var(--mx) var(--my), rgb(255 255 255 / .55), rgb(255 255 255 / .08) 42%, rgb(0 0 0 / .28) 100%); mix-blend-mode: soft-light; }
+
+/* ---------- Papel holográfico ---------- */
+.papel { position: absolute; inset: 0; z-index: 3; pointer-events: none; mix-blend-mode: color-dodge; opacity: calc(.34 + var(--f) * .3);
+  background: repeating-linear-gradient(112deg, #ff4d6d 0 6%, #ffc24d 12%, #f6ff5c 18%, #4dffa6 24%, #4dd2ff 30%, #8a5cff 36%, #ff4d6d 42%), repeating-linear-gradient(20deg, #222 0 1.2%, #999 1.9%, #222 2.8%);
+  background-blend-mode: multiply; background-size: 260% 260%, 180% 180%; background-position: var(--mx) var(--my), calc(var(--mx) * -1) var(--my); }
+.a-holo { background: linear-gradient(160deg, #F7F3EA, #BFC4CC 45%, #F4F1E8 55%, #9FA6B2); }
+.a-holo header, .a-holo .familia, .a-holo .frase, .a-holo footer { color: #231B17; text-shadow: none; }
+.a-holo h3, .a-holo .mando { text-shadow: none; }
+
+/* ---------- Full art ---------- */
+.entera .arte { grid-row: 1 / -1; grid-column: 1; margin: -3.4cqw -4.4cqw -1.6cqw; border-radius: 0; box-shadow: none; }
+.entera > * { grid-column: 1; }
+.entera::after { content: ''; position: absolute; inset: 0; z-index: 5; border-radius: inherit; box-shadow: inset 0 0 0 1.5cqw #F7D774, inset 0 0 0 2cqw rgb(60 20 0 / .5); pointer-events: none; }
+.entera header { align-self: start; height: 12cqw; }
+.entera h3, .entera .mando { text-shadow: 0 0 1.6cqw rgb(0 0 0 / .8), 0 .6cqw 0 rgb(0 0 0 / .6); }
+.entera .cuerpo-carta { background: rgb(28 12 8 / .74); color: #FFF4D6; border: .35cqw solid rgb(247 215 116 / .6); }
+.entera .ataque em { color: #F7D774; } .entera dt { color: #E4CFA2; } .entera dl { border-color: rgb(255 244 214 / .3); }
+.entera .familia { background: var(--c); border-radius: 1.4cqw; align-self: center; z-index: 2; }
+.entera .frase, .entera footer { text-shadow: 0 0 1.2cqw #000, 0 0 .5cqw #000; }
+.entera .escenario { background: linear-gradient(var(--c), var(--co)); }
+.entera .escena { inset: 6% auto auto 50%; width: auto; height: 58%; aspect-ratio: 16/9; transform: translateX(-50%); }
+.entera .arte::after { content: ''; position: absolute; inset: 48% 0 0; z-index: 2; background: linear-gradient(transparent, color-mix(in oklab, var(--co) 92%, transparent) 62%, var(--co)); }
+.a-full .papel { opacity: calc(.22 + var(--f) * .3); -webkit-mask: var(--cabras) 0 0 / 15cqw; mask: var(--cabras) 0 0 / 15cqw; }
+.a-oro { --c: #C98F16; --co: #6E4604; }
+.a-oro .arte > :is(.capa:not(:nth-child(3)), .escenario) { filter: grayscale(1) contrast(1.15) brightness(.78) sepia(1) saturate(3.4) hue-rotate(-12deg); }
+.a-oro .arte .papel { filter: none; opacity: calc(.26 + var(--f) * .3); background: repeating-conic-gradient(from 0deg at 50% 42%, #7a4e00 0 4deg, #ffe9a0 7deg, #a86f08 10deg, #7a4e00 14deg), radial-gradient(circle at var(--mx) var(--my), #fff6cf, #7a5200 60%); background-blend-mode: overlay; }
+.a-oro::after { box-shadow: inset 0 0 0 1.8cqw #FFE9A0, inset 0 0 0 2.5cqw #8C5B06, inset 0 0 0 3.1cqw #F7D774; }
+
+/* ---------- Noticiario ---------- */
+.a-nodo { filter: grayscale(1) contrast(1.18); }
+.a-nodo .papel { opacity: .22; background: repeating-linear-gradient(0deg, #000 0 1px, #888 2px 3px); mix-blend-mode: multiply; }
+.rayas { position: absolute; inset: 0; z-index: 5; pointer-events: none; opacity: .5; background: linear-gradient(90deg, transparent 17%, #fff 17% 17.3%, transparent 17.3% 63%, rgb(0 0 0 / .5) 63% 63.2%, transparent 63.2% 81%, #fff 81% 81.2%, transparent 81.2%), radial-gradient(circle at 30% 22%, #fff 0 .7cqw, transparent .9cqw), radial-gradient(circle at 74% 66%, #000 0 .9cqw, transparent 1.1cqw); }
+
+/* ---------- Censurada ---------- */
+.a-censurada s { text-decoration: none; color: transparent; text-shadow: none; background: #15100D; border-radius: .4cqw; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.a-censurada .papel { mix-blend-mode: normal; opacity: 1; background: linear-gradient(-3deg, transparent 39%, #15100D 39.5% 57%, transparent 57.5%); }
+.sello-carta { position: absolute; z-index: 5; right: 6cqw; top: 54cqw; padding: 1.6cqw 3cqw; border: .9cqw solid #D3281E; border-radius: 1.4cqw; color: #D3281E; background: rgb(255 244 214 / .88); font: 400 6.4cqw/1 'Alfa Slab One', serif; transform: rotate(-11deg); }
+
+/* ---------- Dorso ---------- */
+.dorso { container-type: inline-size; aspect-ratio: 5 / 7; width: 100%; border-radius: 4.6% / 3.3%; background: #8E1B1B; display: grid; padding: 5%; box-shadow: inset 0 0 0 3px #FFF4D6; }
+.dorso > div { border-radius: 3cqw; border: .8cqw solid #F0B429; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5cqw; background: radial-gradient(circle at 50% 45%, #D9402F 0 26cqw, transparent 26.4cqw), repeating-conic-gradient(from 0deg at 50% 45%, #A32420 0 9deg, #7C1414 9deg 18deg); }
+.dorso .cabra { width: 42cqw; }
+.dorso b { font: 400 11cqw/1 'Alfa Slab One', serif; color: #F7D774; text-shadow: 0 .8cqw 0 #5A0D0D; }

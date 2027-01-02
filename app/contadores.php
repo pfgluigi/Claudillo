@@ -6,7 +6,7 @@ defined('CLAUDILLO') || exit;
 
 /** Qué se cuenta y en qué tabla tiene que existir su número, si lo lleva. */
 const SE_CUENTA = [
-    'visita' => ['portada', 'respuesta', 'carne'],
+    'visita' => ['portada', 'respuesta', 'carne', 'cromos'],
     'pregunta' => [''],
     'sale' => 'respuestas',
     'abre' => 'respuestas',
@@ -21,6 +21,10 @@ const SE_CUENTA = [
     'denuncia' => [''],
     'voto' => 'voto',
     'voto_comparte' => [''],
+    'sobre' => ['bienvenida', 'diario', 'compartir', 'racha'],
+    'cambio' => [''],
+    'secreto' => [''],
+    'cromo_comparte' => [''],
 ];
 
 /** Suma uno. Lo que no exista de verdad no se apunta, para que nadie llene la tabla de basura. */

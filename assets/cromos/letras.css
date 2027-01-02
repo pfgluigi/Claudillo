@@ -1,0 +1,27 @@
+/* Letras de los cromos. Cada una con su licencia al lado, en assets/fonts */
+@font-face { font-family: 'Alfa Slab One'; src: url('../fonts/alfa-slab-one.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Abril Fatface'; src: url('../fonts/abril-fatface.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Lobster'; src: url('../fonts/lobster.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Special Elite'; src: url('../fonts/special-elite.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Caveat'; src: url('../fonts/caveat.woff2') format('woff2'); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: 'Instrument Sans'; src: url('../fonts/instrument-sans-latin-wght-normal.woff2') format('woff2'); font-weight: 400 700; font-display: swap; }
+
+/* ---------- Mascota ---------- */
+.mascota { overflow: visible; flex: none; }
+.mascota .m-saludo, .mascota .m-lagrimas { display: none; }
+.mascota.saluda .m-saludo { display: block; }
+.mascota.saluda .m-brazoD { display: none; }
+.mascota.llora .m-lagrimas { display: block; animation: llanto 1.1s steps(4) infinite; }
+.m-ojos { transform-box: fill-box; transform-origin: center; animation: parpadeo 4.6s infinite; }
+.m-borla { transform-origin: 12px 0; animation: borla 2.8s ease-in-out infinite; }
+.m-bigote { animation: bigote 5.2s steps(1) infinite; }
+.marcha .m-botaI { animation: paso .44s steps(1) infinite; }
+.marcha .m-botaD { animation: paso .44s steps(1) -.22s infinite; }
+.marcha { animation: paso .22s steps(1) infinite; }
+.marcha .m-borla { animation-duration: .44s; }
+@keyframes parpadeo { 0%, 95%, 100% { transform: none; } 97% { transform: scaleY(.1); } }
+@keyframes borla { 50% { transform: rotate(-9deg); } }
+@keyframes bigote { 88% { transform: translateX(.5px); } 92% { transform: translateX(-.5px); } 96% { transform: none; } }
+@keyframes paso { 50% { transform: translateY(-1px); } }
+@keyframes llanto { to { transform: translateY(4px); opacity: 0; } }
+
