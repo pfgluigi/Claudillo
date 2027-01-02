@@ -46,9 +46,22 @@
   /* ---------- El teatro ---------- */
   const casa = {
     siguiente: () => Premio.sobres()[0] ?? null,
+    serie: () => sobreDe,
+    // Con más de una serie en la calle, se elige de cuál se quiere el sobre
+    alPoner(hueco) {
+      const hay = Series.LISTA.filter(fuera);
+      if (hay.length < 2) return;
+      const caja = el('div', 'elige-serie');
+      caja.setAttribute('role', 'group');
+      caja.setAttribute('aria-label', 'De qué serie lo quiere');
+      caja.innerHTML = hay.map((s) => `<button aria-pressed="${s === sobreDe}" style="--s:${s.foil[0]}">${Series.simbolo(s)}<span>${s.nombre}</span></button>`).join('');
+      [...caja.children].forEach((b, i) => (b.onclick = () => { if (!Sobre.libre()) return; sobreDe = hay[i]; Sobre.nuevo(); }));
+      hueco.append(caja);
+    },
     async pide(sobre) {
-      const r = await pide('abre', { motivo: sobre.motivo, n: sobre.n });
+      const r = await pide('abre', { motivo: sobre.motivo, n: sobre.n, serie: sobreDe.i });
       guarda(r);
+      serie = sobreDe;
       return enCartas(r.cartas);
     },
     vacio(hueco) {
@@ -56,6 +69,8 @@
       const yaCompartio = Premio.avisos().c.includes(Premio.hoy());
       caja.innerHTML = `<div class="manana-cabra">${Mascota.cabra()}</div>`;
       caja.append(el('h2', '', 'Mañana, más'), el('p', 'faltan'));
+      const viene = Series.LISTA.find((s) => !fuera(s));
+      if (viene) caja.append(el('p', 'viene', `El ${cuando(viene)} sale la Serie ${viene.romano}: ${viene.nombre}.`));
       if (yaCompartio) caja.append(el('p', '', 'Ya ha abierto los dos de hoy. Vicioso.'));
       else {
         caja.append(el('p', '', 'Si quiere otro hoy, comparta algo: un cromo, el bando, el referéndum, su carné o una respuesta.'));
@@ -110,30 +125,47 @@
   }
 
   /* ---------- Las casillas ---------- */
+  const fuera = (s) => s.dia <= Premio.hoy();
+  const FECHA = new Intl.DateTimeFormat('es-ES', { day: 'numeric', month: 'long', timeZone: 'UTC' });
+  const cuando = (s) => FECHA.format(new Date(s.dia * 864e5));
+  const deSerie = (s) => TODAS.filter((c) => Series.de(c.n) === s && c.n !== s.premio);
+  const llevaDe = (s) => s.cartas.filter((n) => tiene(n)).length;
+  const completa = (s) => llevaDe(s) === s.cartas.length;
+  let serie = Series.LISTA.filter(fuera).at(-1) ?? Series.LISTA[0]; // la del álbum
+  let sobreDe = serie; // la del sobre que se abre
   const TANDA = 48;
   let filtro = '', modo = 'todos', busca = '', hasta = TANDA;
   const llano = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   const letraDe = (c) => llano([c.nombre, c.ataque, c.texto, c.frase, c.hecho, c.nota, c.critica, c.coletilla, c.saber, c.pie].filter((x) => typeof x === 'string').join(' '));
   const delGrupo = (k) => (c) => !k || c.fam === k || c.sub === k;
-  const lista = () => TODAS.filter((c) => delGrupo(filtro)(c)
-    && (modo === 'todos' || (modo === 'tengo' ? tiene(c.n) : copias(c.n).some((x) => x > 1)))
-    && (!busca || (tiene(c.n) && letraDe(c).includes(busca))));
+  // Al buscar se mira en todas las series; si no, en la elegida. De una que no ha salido solo se ve lo que ya se tenga
+  const lista = () => TODAS.filter((c) => (busca ? tiene(c.n) && letraDe(c).includes(busca) : Series.de(c.n) === serie && (c.n !== serie.premio || tiene(c.n)))
+    && delGrupo(filtro)(c)
+    && (modo === 'todos' && fuera(serie) ? true : modo === 'repes' ? copias(c.n).some((x) => x > 1) : busca || tiene(c.n)));
   const casilla = (c) => {
-    if (!tiene(c.n)) return `<div class="casilla falta"><b>${c.rareza === 'secreta' ? '?' : c.n}</b><span>${c.sub ? TIPOS[c.sub].nombre : FAMILIAS[c.fam][0]}</span></div>`;
+    if (!tiene(c.n)) return `<div class="casilla falta"><b>${c.rareza === 'secreta' ? '?' : Series.num(c.n)}</b><span>${c.sub ? TIPOS[c.sub].nombre : FAMILIAS[c.fam][0]}</span></div>`;
     const total = cuantos(c.n);
     return `<button class="casilla" data-n="${c.n}" aria-label="Ver ${c.nombre} en grande">${Cromo.hueco(c, mejor(c))}${total > 1 ? `<span class="veces">×${total}</span>` : ''}</button>`;
   };
-  const GRUPOS = [['', 'Todos'], ...Object.entries(FAMILIAS).map(([k, [n]]) => [k, k === 'secreta' ? 'Secretos' : n]), ...Object.entries(TIPOS).map(([k, t]) => [k, t.nombre])];
+  const GRUPOS = [['', 'Toda la serie'], ...Object.entries(FAMILIAS).map(([k, [n]]) => [k, k === 'secreta' ? 'Secretos' : n]), ...Object.entries(TIPOS).filter(([k]) => k !== 'trofeo').map(([k, t]) => [k, t.nombre])];
   function pintaAlbum() {
     const l = lista();
-    const llevo = TODAS.filter((c) => tiene(c.n)).length;
-    $('#llevas').textContent = llevo === TODAS.length ? 'Lo ha completado. La cabra se cuadra ante usted.' : `Lleva ${llevo} de ${TODAS.length}.`;
-    $('#barra').style.width = `${(llevo / TODAS.length) * 100}%`;
-    $('#familias').innerHTML = GRUPOS.map(([k, n]) => { const g = TODAS.filter(delGrupo(k)); return `<button data-f="${k}" aria-pressed="${k === filtro}">${n} <small>${g.filter((c) => tiene(c.n)).length}/${g.length}</small></button>`; }).join('');
+    const llevo = llevaDe(serie);
+    $('#series').innerHTML = Series.LISTA.map((s) => `<button data-s="${s.i}" aria-pressed="${s === serie}" class="${fuera(s) ? '' : 'cerrada'}" style="--s:${s.tinta};--s1:${s.foil[0]}"><span class="series-sobre">${Sobre.frente(s)}</span><span class="series-txt"><small>Serie ${s.romano}</small><b>${Series.simbolo(s)} ${s.nombre}</b><small>${fuera(s) ? `${llevaDe(s)} de ${s.cartas.length}` : `Sale el ${cuando(s)}`}</small><i><u style="width:${(llevaDe(s) / s.cartas.length) * 100}%"></u></i></span></button>`).join('');
+    // En el móvil las series y los filtros van en carril: que se vea lo elegido
+    requestAnimationFrame(() => document.querySelectorAll('#series, #familias').forEach((c) => { const b = $('[aria-pressed=true]', c); if (b && c.scrollWidth > c.clientWidth) c.scrollLeft = b.offsetLeft - c.offsetLeft - (c.clientWidth - b.offsetWidth) / 2; }));
+    $('#llevas').textContent = !fuera(serie) ? `«${serie.lema}» Sale el ${cuando(serie)}.${llevo ? ` Usted ya tiene ${llevo}, por adelantado. No se lo diga a nadie.` : ''}`
+      : completa(serie) ? (tiene(serie.premio) ? 'Serie completa. La cabra se cuadra ante usted.' : 'Ha completado la serie. Le espera un premio que no sale en ningún sobre.')
+        : `«${serie.lema}» Lleva ${llevo} de ${serie.cartas.length}. ${llevo > 60 ? 'Ya casi.' : 'Al completarla hay un premio que no sale en ningún sobre.'}`;
+    $('#premio-serie').hidden = !(fuera(serie) && completa(serie) && !tiene(serie.premio));
+    const suyas = deSerie(serie);
+    const grupos = GRUPOS.map(([k, n]) => [k, n, suyas.filter((c) => (k ? delGrupo(k)(c) : c.rareza !== 'secreta'))]).filter(([k, , g]) => !k || g.length);
+    if (filtro && !grupos.some(([k]) => k === filtro)) { filtro = ''; return pintaAlbum(); }
+    $('#familias').innerHTML = grupos.map(([k, n, g]) => `<button data-f="${k}" aria-pressed="${k === filtro}">${n} <small>${g.filter((c) => tiene(c.n)).length}/${g.length}</small></button>`).join('');
     document.querySelectorAll('#modo button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.m === modo));
     $('#hojas').innerHTML = l.slice(0, hasta).map(casilla).join('');
     $('#nada').hidden = l.length > 0;
-    $('#nada').textContent = busca ? 'Entre los suyos no hay ninguno así. Todavía.' : modo === 'repes' ? 'No tiene repetidas aquí. Enhorabuena, o lástima.' : 'Aquí aún no tiene ninguno. Abra un sobre.';
+    $('#nada').textContent = busca ? 'Entre los suyos no hay ninguno así. Todavía.' : modo === 'repes' ? 'No tiene repetidas aquí. Enhorabuena, o lástima.' : !fuera(serie) ? 'Los sobres están en la imprenta. No se agolpen.' : 'Aquí aún no tiene ninguno. Abra un sobre.';
     pintaMas(l);
   }
   const pintaMas = (l) => { $('#ver-mas').hidden = hasta >= l.length; $('#ver-mas').textContent = `Ver más (quedan ${l.length - hasta})`; };
@@ -145,6 +177,7 @@
   };
   const cambia = (f) => { f(); hasta = TANDA; pintaAlbum(); };
   $('#familias').onclick = (e) => { const b = e.target.closest('button'); if (b) { cambia(() => (filtro = b.dataset.f)); $(`#familias [data-f="${filtro}"]`).focus(); } };
+  $('#series').onclick = (e) => { const b = e.target.closest('button'); if (b) { cambia(() => { serie = Series.LISTA[b.dataset.s]; busca = $('#busca').value = ''; }); $(`#series [data-s="${serie.i}"]`).focus(); } };
   $('#modo').onclick = (e) => { const b = e.target.closest('button'); if (b) cambia(() => (modo = b.dataset.m)); };
   $('#busca').oninput = (e) => cambia(() => (busca = llano(e.target.value.trim())));
   $('#hojas').onclick = (e) => { const b = e.target.closest('button'); if (b) amplia(b.dataset.n, null, lista().filter((c) => tiene(c.n))); };
@@ -202,10 +235,16 @@
     const sobran = repetidas();
     $('#sobran').textContent = sobran === 1 ? 'Tiene 1 repetida.' : `Tiene ${sobran} repetidas.`;
     $('#cambia').disabled = sobran < 5;
+    const faltan = Series.LISTA.filter((s) => fuera(s) && !completa(s));
+    const elegida = $('#cambia-serie').value;
+    $('#cambia-serie').innerHTML = faltan.map((s) => `<option value="${s.i}">${s.nombre}</option>`).join('');
+    if (faltan.some((s) => String(s.i) === elegida)) $('#cambia-serie').value = elegida;
+    $('#cambia-de').hidden = faltan.length < 2;
+    if (!faltan.length) $('#cambia').disabled = true;
     const retos = Premio.album()?.retos ?? DATOS.retos;
     $('#retos').innerHTML = retos.map(([n, que, lleva, meta]) => {
-      const hecho = tiene(n);
-      return `<li class="${hecho ? 'hecho' : ''}"><div><b>${hecho ? Cromo.busca(n).nombre : que}</b><span>${hecho ? 'Conseguido' : `${lleva} de ${meta}`}</span></div>${hecho ? '' : lleva >= meta ? `<button class="fuerte" data-n="${n}">Recoger</button>` : `<i class="carril"><u style="width:${(lleva / meta) * 100}%"></u></i>`}</li>`;
+      const hecho = tiene(n), suya = Series.de(n);
+      return `<li class="${hecho ? 'hecho' : ''}"><div><b>${hecho ? Cromo.busca(n).nombre : que}</b><span>${hecho ? 'Conseguido' : `${lleva} de ${meta}`}</span></div>${hecho ? '' : !fuera(suya) ? `<small>Sale con ${suya.nombre}, el ${cuando(suya)}. Lo que lleve ya cuenta.</small>` : lleva >= meta ? `<button class="fuerte" data-n="${n}">Recoger</button>` : `<i class="carril"><u style="width:${(lleva / meta) * 100}%"></u></i>`}</li>`;
     }).join('');
   }
   async function premia(boton, que, mas) {
@@ -222,7 +261,8 @@
     }
     boton.disabled = false;
   }
-  $('#cambia').onclick = (e) => premia(e.currentTarget, 'cambia');
+  $('#cambia').onclick = (e) => premia(e.currentTarget, 'cambia', { serie: Number($('#cambia-serie').value) || 0 });
+  $('#premio-serie').onclick = (e) => premia(e.currentTarget, 'premio', { serie: serie.i });
   $('#retos').onclick = (e) => { const b = e.target.closest('button'); if (b) premia(b, 'reto', { n: Number(b.dataset.n) }); };
   function pintaTodo() { pintaAlbum(); pintaResto(); }
 

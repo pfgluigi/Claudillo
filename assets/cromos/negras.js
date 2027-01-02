@@ -26,7 +26,7 @@ const Negras = (() => {
   };
   const estrellas = (n) => `<span class="estrellas" aria-label="${n} de 5">${rep(5, (i) => `<svg viewBox="0 0 12 12"><path d="m6 0 1.800 4 4.200.4-3.200 2.900 1 4.300L6 9.400 2.200 11.600l1-4.300L0 4.400 4.200 4z" fill="${i < n ? '#F7D774' : 'none'}" stroke="#F7D774" stroke-width=".8"/></svg>`)}</span>`;
 
-  const pie = (c, x) => `<footer><span>${c.n}</span><span>${x}</span></footer><i class="brillo"></i></article>`;
+  const pie = (c, x) => `<footer>${Series.marca(c.n)}<span>${x}</span></footer><i class="brillo"></i></article>`;
   return {
     TIPOS: {
       artista: { cod: 'AR', nombre: 'Artista invitado', total: 18, pct: '10 % en la cuarta carta', lema: 'Una noche de variedades que nadie pidió', que: 'Otros dictadores, como números de un teatro de mala muerte. Claudillo hace de crítico y les tiene muchísima envidia.', valor: 190 },

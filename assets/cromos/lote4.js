@@ -193,6 +193,15 @@
     [18, 'Fidel, el Monólogo de Siete Horas', ar('p', 'g', `g4,1,14,3;3,4,16,1 R10,2,2,1 ${ojos} e5,10,12,3;6,13,10,1;7,14,8,1 t9,11,4,1 n14,11,7,1 r21,11 c21,7,1,3 j0,8,3,3 X1,11,1,7`, 'Habla hasta que se va el último.', 'Uno de sus discursos pasó de las siete horas.', 'A las tres horas yo ya tenía pis.', 2)],
   ]);
 
+  /* ---------- El premio de cada serie, para quien la completa ---------- */
+  const alto = { suelo: 152 };
+  mas('trofeo', 0, [
+    [1, 'El Pantano Lleno', { frase: 'Ha llovido. Nadie sabe qué hacer ahora, pero queda inaugurado.', figura: o('c1,4,22,14 x1,4,22,2 X3,7,2,2;7,7,2,2;11,7,2,2;15,7,2,2;19,7,2,2 A2,10,20,8 w2,10,20,1;5,13,5,1;14,15,5,1 x0,18,24,2 W9,1,6,3 R9,1,6,1', 112, alto) }],
+    [2, 'La Cabra de Oro', { frase: 'Se ofreció a comérselo todo. Cumplió.', figura: (e) => cabra('', { ancho: 104, suelo: 153 })(e).replace(/#B8A68C/g, '#F0B429').replace(/#93806A/g, '#B9770E').replace(/#5B4636/g, '#8C5B06').replace(/#4F6B3A/g, '#F7D774') }],
+    [3, 'La Croqueta Eterna', { frase: 'Nadie se la ha comido. Ya nadie se atreve.', figura: o('G8,-6,8,2;6,-4,2,1;16,-4,2,1 o4,3,16,12;6,1,12,16;2,6,20,7 O6,4,2,1;16,3,2,1;5,11,2,1;17,12,2,1;11,15,2,1 W6,5,2,2 :8,7,6 c4,18,16,2', 108, alto) }],
+    [4, 'El Censor, Censurado', { frase: 'Le llegó su propio sobre. Dentro, unas tijeras.', figura: cara('tijeras', 90)('D3,6,16,4 R3,-2,16,1;3,-2,1,5;18,-2,1,5;3,2,16,1 W4,-1,14,3 R6,0,2,1;9,0,4,1;14,0,2,1', { ancho: 104, suelo: 153 }) }],
+  ]);
+
   /* ---------- El segundo desplegable ---------- */
   Object.assign(FIRMAS, { abuela: aMano('Come más', 42), suegro: aMano('Eso no fue así', 32), nino: aMano('¿Y el regalo?', 32) });
   mas('desplegable', 0, [[2, 'La Cena de Navidad', { hojas: [

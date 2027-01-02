@@ -24,6 +24,7 @@ const SE_CUENTA = [
     'sobre' => ['bienvenida', 'diario', 'compartir', 'racha'],
     'cambio' => [''],
     'secreto' => [''],
+    'completa' => [''],
     'cromo_comparte' => [''],
 ];
 

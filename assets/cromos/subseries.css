@@ -69,7 +69,7 @@
 .placa { background: #FFFDF6; border-radius: 1.6cqw; }
 .s-firmada .placa { position: absolute; z-index: 5; left: 11cqw; right: 11cqw; bottom: 22cqw; padding: 2.4cqw 5cqw; box-shadow: 0 0 0 .7cqw #F7D774, 0 1.4cqw 2.4cqw rgb(0 0 0 / .4); transform: rotate(-1.5deg); }
 .firma { display: block; width: 100%; overflow: visible; }
-.num { position: absolute; z-index: 5; right: 0; top: 11.5cqw; padding: .8cqw 2.4cqw; background: #231B17; color: #F7D774; border-radius: 1cqw; font: 400 4.6cqw/1.1 'Alfa Slab One', serif; }
+.num { position: absolute; z-index: 5; right: 0; top: 14cqw; padding: .8cqw 2.4cqw; background: #231B17; color: #F7D774; border-radius: 1cqw; font: 400 4.6cqw/1.1 'Alfa Slab One', serif; }
 .firmando .firma path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: escribe 1.7s .9s ease-in-out forwards; }
 .firmando .firma path + path { animation-delay: 2.5s; animation-duration: .5s; }
 .firmando .a-mano { animation: aparece 1.5s .9s linear backwards; }
@@ -131,3 +131,16 @@
 .critica p { font: 600 6cqw/1 'Caveat', cursive; color: #FFD9E0; text-wrap: balance; }
 .estrellas { display: flex; justify-content: center; gap: 1cqw; margin-bottom: .6cqw; } .estrellas svg { width: 4.4cqw; }
 .s-artista footer { left: 8cqw; right: 8cqw; bottom: 5.4cqw; }
+
+/* Premio por completar una serie */
+.s-trofeo { background: radial-gradient(circle at 50% 42%, #FFF6CF, #F0B429 46cqw, #9A5E08 92cqw); color: #3A1A02; text-align: center; box-shadow: inset 0 0 0 2cqw #8C5B06, inset 0 0 0 3cqw #FFF0B0; }
+.rayos-tr { position: absolute; inset: 0; background: repeating-conic-gradient(from 0deg at 50% 42%, rgb(255 255 255 / .34) 0 6deg, transparent 6deg 16deg); }
+.cinta-tr { position: absolute; z-index: 4; top: 8cqw; left: 0; right: 0; padding: 2.2cqw 0; background: #9C1D1A; color: #FFF0CF; font: 400 6.4cqw/1 'Alfa Slab One', serif; }
+.laurel { position: absolute; left: 5cqw; right: 5cqw; top: 20cqw; } .laurel svg { display: block; width: 100%; overflow: visible; }
+.s-trofeo h3 { position: absolute; top: 99cqw; left: 6cqw; right: 6cqw; font-size: 9cqw; text-shadow: none; text-wrap: balance; }
+.frase-tr { position: absolute; top: 118cqw; left: 10cqw; right: 10cqw; font-size: 4.4cqw; font-weight: 600; line-height: 1.25; text-wrap: balance; }
+.s-trofeo .papel { opacity: calc(.18 + var(--f) * .35); }
+.s-trofeo footer { color: #3A1A02; bottom: 4.6cqw; left: 7cqw; right: 7cqw; }
+.marca-serie { display: inline-flex; align-items: center; gap: 1cqw; } .simbolo { fill: currentColor; } .carta .simbolo { width: 3.2cqw; height: 3.2cqw; }
+.s-expediente footer { color: #2A1D12; bottom: 1.4cqw; } .s-expediente .nota-c { bottom: 6cqw; height: 18cqw; }
+.s-tapa footer { color: #F7D774; bottom: 7.6cqw; left: 10cqw; } .s-tapa { position: relative; }

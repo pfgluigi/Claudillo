@@ -3,20 +3,30 @@
 const Sobre = (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const espera = (ms) => new Promise((ok) => setTimeout(ok, Efectos.calma() ? Math.min(ms, 60) : ms));
-  const LUZ = { normal: ['#FFE9A0', '#F0B429'], holo: ['#FF6B8B', '#FFD24D', '#5CFFB0', '#5CC8FF', '#B08CFF'], full: ['#FFF4D6', '#FF8A3D', '#FFD24D'], nodo: ['#FFFFFF', '#9A9A9A'], censurada: ['#FF3B2E', '#2A1512', '#FF3B2E'], oro: ['#FFF6CF', '#FFD24D', '#E39A12'], cartel: ['#FF8A3D', '#FFE9A0', '#B3261E'], firmada: ['#FFFDF6', '#6FA8FF', '#FFD24D'], reliquia: ['#C95A78', '#F7D774', '#7C2438'], desplegable: ['#FFF6CF', '#7FB0FF', '#FFD24D', '#FFFFFF'] };
+  const LUZ = { normal: ['#FFE9A0', '#F0B429'], holo: ['#FF6B8B', '#FFD24D', '#5CFFB0', '#5CC8FF', '#B08CFF'], full: ['#FFF4D6', '#FF8A3D', '#FFD24D'], nodo: ['#FFFFFF', '#9A9A9A'], censurada: ['#FF3B2E', '#2A1512', '#FF3B2E'], oro: ['#FFF6CF', '#FFD24D', '#E39A12'], cartel: ['#FF8A3D', '#FFE9A0', '#B3261E'], firmada: ['#FFFDF6', '#6FA8FF', '#FFD24D'], reliquia: ['#C95A78', '#F7D774', '#7C2438'], trofeo: ['#FFF6CF', '#FFD24D', '#FFFFFF'], desplegable: ['#FFF6CF', '#7FB0FF', '#FFD24D', '#FFFFFF'] };
   const luz = (x) => LUZ[x.c.sub] || LUZ[x.a];
-  const GORDAS = ['cartel', 'firmada', 'reliquia', 'desplegable'];
+  const GORDAS = ['trofeo', 'cartel', 'firmada', 'reliquia', 'desplegable'];
   let fase = 'quieto', caja, escena, hueco, rotulo, pista, casa;
 
   /* ---------- El sobre ---------- */
-  function frente() {
-    return `<svg viewBox="0 0 250 360" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="foil" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D9402F"/><stop offset=".35" stop-color="#9C1D1A"/><stop offset=".55" stop-color="#E2573A"/><stop offset="1" stop-color="#7A1212"/></linearGradient><linearGradient id="oro" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF0B0"/><stop offset=".5" stop-color="#F0B429"/><stop offset="1" stop-color="#B9770E"/></linearGradient></defs>
-      <rect width="250" height="360" fill="url(#foil)"/>${Cartas.rayos(125, 200, '#F6C545', 20, 0.55)}
-      <circle cx="125" cy="200" r="66" fill="url(#oro)"/><circle cx="125" cy="200" r="58" fill="#B3261E"/><circle cx="125" cy="200" r="58" fill="#fff" opacity=".07"/>
-      ${Mascota.dibujar('saluda').replace('<svg ', '<svg x="64" y="142" width="122" height="100" ')}
+  const QUIEN = [
+    () => Mascota.dibujar('saluda').replace('<svg ', '<svg x="64" y="142" width="122" height="100" '),
+    () => Mascota.cabra().replace('<svg ', '<svg x="72" y="146" width="106" height="95" '),
+    () => Cartas.sprite('croqueta', 125, 240, 98),
+    () => Mascota.retrato('tijeras', 90).replace('<svg ', '<svg x="66" y="146" width="118" height="97" '),
+  ];
+  function frente(serie) {
+    const [c1, c2, c3, c4, rayo] = serie.foil;
+    const foil = `foil${serie.i}`;
+    const linea = (t, y, color) => `<text x="125" y="${y}" text-anchor="middle" font-family="'Alfa Slab One', serif" font-size="${Math.min(30, 236 / t.length * 1.5)}" fill="${color}" stroke="${c4}" stroke-width="5" paint-order="stroke" stroke-linejoin="round">${t}</text>`;
+    return `<svg viewBox="0 0 250 360" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="${foil}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset=".35" stop-color="${c2}"/><stop offset=".55" stop-color="${c3}"/><stop offset="1" stop-color="${c4}"/></linearGradient><linearGradient id="oro" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF0B0"/><stop offset=".5" stop-color="#F0B429"/><stop offset="1" stop-color="#B9770E"/></linearGradient></defs>
+      <rect width="250" height="360" fill="url(#${foil})"/>${Cartas.rayos(125, 200, rayo, 20, 0.5)}
+      <circle cx="125" cy="200" r="60" fill="url(#oro)"/><circle cx="125" cy="200" r="53" fill="${c2}"/><circle cx="125" cy="200" r="53" fill="#fff" opacity=".1"/>
+      ${(QUIEN[serie.i] || QUIEN[0])()}
       <rect x="0" y="256" width="250" height="42" fill="#FFF4D6"/><rect x="0" y="256" width="250" height="4" fill="url(#oro)"/><rect x="0" y="294" width="250" height="4" fill="url(#oro)"/>
-      <text x="125" y="285" text-anchor="middle" font-family="'Alfa Slab One', serif" font-size="25" fill="#9C1D1A">Claudillo</text>
-      <text x="125" y="82" text-anchor="middle" font-family="'Alfa Slab One', serif" font-size="27" fill="#FFF4D6">Sobre</text><text x="125" y="107" text-anchor="middle" font-family="'Alfa Slab One', serif" font-size="20" fill="#F7D774">de adhesión</text>
+      <text x="125" y="285" text-anchor="middle" font-family="'Alfa Slab One', serif" font-size="25" fill="${serie.tinta}">Claudillo</text>
+      <svg x="62" y="44" width="15" height="15" viewBox="0 0 12 12" fill="#FFF4D6">${serie.simbolo}</svg><text x="84" y="57" font-family="'Instrument Sans', sans-serif" font-weight="700" font-size="14" fill="#FFF4D6">Serie ${serie.romano}</text>
+      ${linea(serie.titulo[0], 92, '#FFF4D6')}${linea(serie.titulo[1], 124, '#F7D774')}
       <text x="125" y="319" text-anchor="middle" font-family="'Instrument Sans', sans-serif" font-weight="600" font-size="12" fill="#FFF0CF">5 cromos. No se admiten quejas.</text>
       <g fill="url(#oro)"><path d="M0 0h250v30H0zM0 332h250v28H0z"/></g><g stroke="#8C5B06" stroke-width="1.500" opacity=".6">${Array.from({ length: 42 }, (_, i) => `<path d="M${i * 6 + 2} 0v30M${i * 6 + 2} 332v28"/>`).join('')}</g></svg>`;
   }
@@ -35,7 +45,8 @@ const Sobre = (() => {
     fase = 'sobre';
     escena.dataset.fase = 'sobre';
     caja.hidden = true;
-    hueco.innerHTML = `<div class="sobre" tabindex="0" role="button" aria-label="Abrir el sobre"><div class="sobre-cara cuerpo">${frente()}<i></i></div><div class="sobre-cara tira">${frente()}<i></i></div><b class="corte"></b></div>`;
+    hueco.innerHTML = `<div class="sobre" tabindex="0" role="button" aria-label="Abrir el sobre"><div class="sobre-cara cuerpo">${frente(casa.serie())}<i></i></div><div class="sobre-cara tira">${frente(casa.serie())}<i></i></div><b class="corte"></b></div>`;
+    casa.alPoner?.(hueco);
     rotulo.replaceChildren();
     pista.textContent = `${cual.titulo}. Rasgue el precinto dorado, o toque el sobre.`;
     Efectos.apagaRayos();
@@ -190,7 +201,7 @@ const Sobre = (() => {
   // Se apagan las luces, la carta tiembla cada vez más y suben los rayos
   async function redoble(n, x) {
     const [W, H] = Efectos.tam();
-    const oro = x.a === 'oro' || x.c.sub === 'desplegable';
+    const oro = x.a === 'oro' || x.c.sub === 'desplegable' || x.c.sub === 'trofeo';
     const seg = oro ? 2.7 : 1.7;
     pista.textContent = '';
     n.classList.remove('late');
@@ -207,7 +218,7 @@ const Sobre = (() => {
   async function estalla(n, x) {
     const [W, H] = Efectos.tam();
     const { c, a } = x;
-    const oro = a === 'oro' || c.sub === 'desplegable';
+    const oro = a === 'oro' || c.sub === 'desplegable' || c.sub === 'trofeo';
     const f = Cromo.ficha(c, a);
     escena.classList.add('fogonazo');
     setTimeout(() => escena.classList.remove('fogonazo'), 700);
@@ -277,7 +288,7 @@ const Sobre = (() => {
   return {
     /** casa: siguiente(), pide(sobre), vacio(hueco) y alAcabar(cartas). */
     monta(e, c) { escena = e; casa = c; caja = $('.caja', e); hueco = $('.hueco', e); rotulo = $('.rotulo', e); pista = $('.pista', e); Efectos.monta($('canvas', e)); nuevo(); },
-    nuevo, suelta,
+    nuevo, suelta, frente,
     /** Si está a medias, no se le quita de las manos. */
     libre: () => ['sobre', 'vacio', 'resumen'].includes(fase),
   };

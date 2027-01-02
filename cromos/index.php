@@ -21,7 +21,7 @@ $mini = $ver ? [
 ] : [
     'url' => WEB . '/cromos/',
     'titulo' => 'Los cromos de Claudillo',
-    'texto' => '342 cromos, un sobre gratis al día y una cabra. Parodia.',
+    'texto' => 'Un sobre gratis al día, una serie nueva cada mes y una cabra. Parodia.',
     'imagen' => WEB . recurso('assets/img/compartir-cromos.png'),
     'alt' => 'Un abanico de cromos de Claudillo',
 ];
@@ -42,7 +42,7 @@ header('Referrer-Policy: strict-origin-when-cross-origin');
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cromos de Claudillo</title>
-<meta name="description" content="Abra un sobre gratis al día y complete los 342 cromos. Parodia.">
+<meta name="description" content="Abra un sobre gratis al día y complete la serie antes de que salga la siguiente. Parodia.">
 <link rel="icon" type="image/svg+xml" href="<?= recurso('assets/img/icono.svg') ?>">
 <link rel="apple-touch-icon" href="<?= recurso('assets/img/icono-180.png') ?>">
 <link rel="canonical" href="<?= WEB ?>/cromos/">
@@ -82,10 +82,12 @@ header('Referrer-Policy: strict-origin-when-cross-origin');
 
 <section class="banda album" id="album">
   <div class="ancho">
-    <div class="cabeza"><h2>Su álbum</h2><p id="llevas"></p><div class="progreso"><i id="barra"></i></div></div>
+    <div class="cabeza"><h2>Su álbum</h2></div>
+    <div class="series" id="series" role="group" aria-label="Elegir serie"></div>
+    <div class="resumen-serie"><p id="llevas"></p><button class="rojo" id="premio-serie" hidden>Recoger el premio</button></div>
     <div class="barra-album">
       <div class="elige" id="modo" role="group" aria-label="Qué ver"><button data-m="todos">Todo el álbum</button><button data-m="tengo">Los que tengo</button><button data-m="repes">Repetidos</button></div>
-      <label for="busca">Buscar entre los suyos</label><input id="busca" type="search" placeholder="Cabra, pantano, croqueta…" autocomplete="off">
+      <label for="busca">Buscar en todas las series</label><input id="busca" type="search" placeholder="Cabra, pantano, croqueta…" autocomplete="off">
     </div>
     <div class="elige" id="familias" role="group" aria-label="Filtrar por familia"></div>
     <p class="nada" id="nada" hidden></p>
@@ -107,8 +109,9 @@ header('Referrer-Policy: strict-origin-when-cross-origin');
     </div>
     <div class="trato">
       <h2>El estraperlo</h2>
-      <p>Detrás de la cortina le cambian cinco repetidas por un cromo que le falte. Se llevan las menos valiosas y nunca la última que le quede.</p>
+      <p>Detrás de la cortina le cambian cinco repetidas, de la serie que sean, por un cromo que le falte. Se llevan las menos valiosas y nunca la última que le quede.</p>
       <p><strong id="sobran"></strong></p>
+      <p id="cambia-de" hidden><label for="cambia-serie">Que sea de la serie</label> <select id="cambia-serie"></select></p>
       <button id="cambia">Cambiar cinco por uno</button>
       <div id="cabra-trato" aria-hidden="true"></div>
     </div>
@@ -117,7 +120,7 @@ header('Referrer-Policy: strict-origin-when-cross-origin');
 
 <section class="banda secretos" id="secretos">
   <div class="ancho">
-    <div class="cabeza"><h2>Seis secretos</h2><p>No salen en ningún sobre. Se ganan.</p></div>
+    <div class="cabeza"><h2>Seis secretos</h2><p>No salen en ningún sobre y se pasan del total de la serie. Se ganan.</p></div>
     <ol id="retos"></ol>
   </div>
 </section>
@@ -133,7 +136,7 @@ header('Referrer-Policy: strict-origin-when-cross-origin');
         <p>Podrá abrir una cuenta para tener siempre guardados su álbum, sus chats y su graduación, entre desde donde entre. Será gratis y solo servirá para eso. Los cromos que consiga hasta entonces se irán con usted.</p></div>
     </div>
     <details class="odds"><summary>Qué puede tocar en un sobre</summary>
-      <p>Cinco cromos: tres de la serie, comunes o poco comunes; el cuarto, de una subserie; y el quinto, el bueno. El primer sobre de bienvenida y el de los siete días llevan holográfica segura.</p>
+      <p>Cinco cromos de la serie que elija: tres normales, comunes o poco comunes; el cuarto, de una subserie; y el quinto, el bueno. El primer sobre de bienvenida y el de los siete días llevan holográfica segura. Si una serie no trae de algo, como el desplegable, su parte se reparte entre lo demás.</p>
       <div class="dos"><?php $tabla('Cuarto cromo', CROMOS_CUARTA); $tabla('Quinto cromo', CROMOS_QUINTA) ?></div>
     </details>
   </div>
@@ -148,7 +151,7 @@ header('Referrer-Policy: strict-origin-when-cross-origin');
 <dialog id="duda"><h2></h2><p></p><div class="botones"></div></dialog>
 
 <script type="application/json" id="datos"><?= a_json($datos, JSON_HEX_TAG | JSON_HEX_AMP) ?></script>
-<?php foreach (['js/mascota', 'js/escenas', 'js/premio', 'cromos/cartas', 'cromos/arte', 'cromos/lote1', 'cromos/lote2', 'cromos/lote3', 'cromos/negras', 'cromos/subseries', 'cromos/lote4', 'cromos/cromo', 'cromos/efectos', 'cromos/sobre', 'cromos/album'] as $js): ?>
+<?php foreach (['js/mascota', 'js/escenas', 'js/premio', 'cromos/series', 'cromos/cartas', 'cromos/arte', 'cromos/lote1', 'cromos/lote2', 'cromos/lote3', 'cromos/negras', 'cromos/subseries', 'cromos/lote4', 'cromos/cromo', 'cromos/efectos', 'cromos/sobre', 'cromos/album'] as $js): ?>
 <script src="<?= recurso("assets/$js.js") ?>"></script>
 <?php endforeach ?>
 </body>

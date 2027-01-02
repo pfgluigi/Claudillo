@@ -9,7 +9,7 @@ const os = require('os');
 const path = require('path');
 
 const raiz = path.join(__dirname, '..');
-const JS = ['js/mascota', 'js/escenas', 'cromos/cartas', 'cromos/arte', 'cromos/lote1', 'cromos/lote2', 'cromos/lote3', 'cromos/negras', 'cromos/subseries', 'cromos/lote4', 'cromos/cromo'];
+const JS = ['js/mascota', 'js/escenas', 'cromos/series', 'cromos/cartas', 'cromos/arte', 'cromos/lote1', 'cromos/lote2', 'cromos/lote3', 'cromos/negras', 'cromos/subseries', 'cromos/lote4', 'cromos/cromo'];
 const CSS = ['cromos/letras', 'css/escenas', 'cromos/cartas', 'cromos/subseries'];
 const PLAYA = ['Claudillo de Veraneo', 'Botijo de Verano', 'El Hotel Delante de la Playa', 'La Torre de Benidorm', 'La Sombrilla Clavada', 'La Abuela en Bañador'];
 const CABRAS = ['La Cabra', 'La Cabra de Gala', 'La Cabra con Ascenso', 'La Cabra en la Biblioteca', 'La Cabra Suplente'];
@@ -22,17 +22,27 @@ const CABRAS = ['La Cabra', 'La Cabra de Gala', 'La Cabra con Ascenso', 'La Cabr
     const p = await navegador.newPage({ viewport: { width: 1200, height: 630 } });
     await p.goto(`file://${pagina}`);
     const datos = await p.evaluate(([playa, cabras]) => {
-      const serie = (r) => Cartas.SERIE.filter((c) => c.rareza === r).map((c) => c.n);
+      const TIPOS = Object.keys(Subseries.TIPOS).filter((k) => k !== 'trofeo');
       const num = (l) => l.map((t) => Cartas.SERIE.find((c) => c.nombre === t).n);
       return {
-        serie: { comun: serie('comun'), poco: serie('poco'), rara: serie('rara') },
-        sub: Object.fromEntries(Object.keys(Subseries.TIPOS).map((k) => [k, Subseries.LISTA.filter((c) => c.sub === k).map((c) => c.n)])),
+        series: Series.LISTA.map((s) => {
+          const suyas = s.cartas.map((n) => Cromo.busca(n));
+          const de = (f) => suyas.filter(f).map((c) => c.n);
+          return {
+            nombre: s.nombre, romano: s.romano, dia: s.dia,
+            serie: Object.fromEntries(['comun', 'poco', 'rara'].map((r) => [r, de((c) => !c.sub && c.rareza === r)])),
+            sub: Object.fromEntries(TIPOS.map((k) => [k, de((c) => c.sub === k)]).filter(([, l]) => l.length)),
+            secretas: s.secretas, premio: s.premio,
+          };
+        }),
         playa: num(playa), cabras: num(cabras),
-        nombres: Object.fromEntries(Cromo.TODAS.map((c) => [c.n, c.nombre])),
+        nombres: Object.fromEntries([...Cartas.SERIE, ...Subseries.LISTA].map((c) => [c.n, c.nombre])),
       };
     }, [PLAYA, CABRAS]);
     fs.writeFileSync(path.join(raiz, 'datos', 'cromos.json'), JSON.stringify(datos));
-    console.log(Object.keys(datos.nombres).length, 'cromos en el catálogo');
+    const repartidas = datos.series.flatMap((s) => [...Object.values(s.serie), ...Object.values(s.sub), s.secretas, [s.premio]].flat());
+    if (new Set(repartidas).size !== repartidas.length || repartidas.length !== Object.keys(datos.nombres).length) throw new Error('Hay cromos sin serie o repetidos en assets/cromos/series.js');
+    console.log(repartidas.length, 'cromos en', datos.series.length, 'series');
     if (process.argv[2] === 'datos') return;
 
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'cromos-'));
@@ -53,7 +63,7 @@ const CABRAS = ['La Cabra', 'La Cabra de Gala', 'La Cabra con Ascenso', 'La Cabr
     }));
     // La de la portada de /cromos: un abanico
     await p.evaluate(() => {
-      document.body.innerHTML = `<div style="position:relative;width:1200px;height:630px;overflow:hidden;background:radial-gradient(circle at 50% 45%,#C23A26,#4A0E12 70%)">${[['CA-03', 'unica', -24, 60], ['IN-07', 0, 0, 0], [34, 'holo', -12, 250], [1, 'oro', 0, 455], ['AR-01', 'unica', 12, 660], [153, 'full', 24, 850]].filter((x) => x[1]).map(([n, a, g, x]) => `<div style="position:absolute;left:${x}px;top:${96 + Math.abs(g) * 2.4}px;width:290px;transform:rotate(${g}deg);filter:drop-shadow(0 12px 14px rgb(0 0 0 / .5))"><div class="marco-carta">${Cromo.html(Cromo.busca(n), a)}</div></div>`).join('')}<p style="position:absolute;left:0;right:0;bottom:22px;margin:0;text-align:center;font:400 58px/1 'Alfa Slab One';color:#FFE9A0;text-shadow:0 5px 0 #5A0D0D,0 0 30px #000">342 cromos. Y una cabra.</p></div>`;
+      document.body.innerHTML = `<div style="position:relative;width:1200px;height:630px;overflow:hidden;background:radial-gradient(circle at 50% 45%,#C23A26,#4A0E12 70%)">${[['CA-03', 'unica', -24, 60], ['IN-07', 0, 0, 0], [34, 'holo', -12, 250], [1, 'oro', 0, 455], ['AR-01', 'unica', 12, 660], [153, 'full', 24, 850]].filter((x) => x[1]).map(([n, a, g, x]) => `<div style="position:absolute;left:${x}px;top:${96 + Math.abs(g) * 2.4}px;width:290px;transform:rotate(${g}deg);filter:drop-shadow(0 12px 14px rgb(0 0 0 / .5))"><div class="marco-carta">${Cromo.html(Cromo.busca(n), a)}</div></div>`).join('')}<p style="position:absolute;left:0;right:0;bottom:22px;margin:0;text-align:center;font:400 54px/1 'Alfa Slab One';color:#FFE9A0;text-shadow:0 5px 0 #5A0D0D,0 0 30px #000">Un sobre gratis al día. Y una cabra.</p></div>`;
       return document.fonts.ready;
     });
     await p.screenshot({ path: path.join(dir, 'portada.png'), animations: 'disabled' });

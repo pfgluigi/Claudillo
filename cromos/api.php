@@ -34,10 +34,12 @@ try {
     cromos_apunta($album, $dias('votos'), $dias('bandos'));
     $motivo = is_string($pide['motivo'] ?? null) ? $pide['motivo'] : '';
     $numero = is_int($pide['n'] ?? null) ? $pide['n'] : 0;
+    $serie = is_int($pide['serie'] ?? null) ? $pide['serie'] : 0;
     $cartas = match ($que) {
-        'abre' => cromos_abre($album, $motivo, $numero),
-        'cambia' => cromos_cambia($album),
+        'abre' => cromos_abre($album, $motivo, $numero, $serie),
+        'cambia' => cromos_cambia($album, $serie),
         'reto' => cromos_reto($album, $numero),
+        'premio' => cromos_premio($album, $serie),
         'lee' => [],
         default => throw new CromosNo('No se entiende la instancia.'),
     };
@@ -46,7 +48,7 @@ try {
         $cartilla = cromos_firma($album);
     }
     if ($cartas && empty($pide['jefe'])) {
-        apunta(...($que === 'abre' ? ['sobre', ['b' => 'bienvenida', 'd' => 'diario', 'c' => 'compartir', 's' => 'racha'][$motivo]] : [$que === 'cambia' ? 'cambio' : 'secreto', '']));
+        apunta(...($que === 'abre' ? ['sobre', ['b' => 'bienvenida', 'd' => 'diario', 'c' => 'compartir', 's' => 'racha'][$motivo]] : [['cambia' => 'cambio', 'reto' => 'secreto', 'premio' => 'completa'][$que], '']));
     }
     contesta(['album' => $album, 'cartilla' => $cartilla, 'cartas' => $cartas, 'retos' => cromos_retos($album), 'hoy' => cromos_hoy()]);
 } catch (CromosNo $e) {

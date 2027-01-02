@@ -119,7 +119,7 @@ const Cartas = (() => {
         <dl><div><dt>Debilidad</dt><dd>${esc(c.debil)}</dd></div><div><dt>Inmune a</dt><dd>${esc(c.resiste)}</dd></div></dl>
       </div>
       <p class="frase">${t(c.frase, 4)}</p>
-      <footer><span>${acabado === 'oro' ? `N.º ${(c.n * 137) % 1975 + 1} de 1.975` : 'Serie I'}</span><span>${c.n}/180 <svg viewBox="0 0 12 12" aria-hidden="true">${RAREZAS[c.rareza][1]}</svg></span></footer>
+      <footer><span>${acabado === 'oro' ? `N.º ${(c.n * 137) % 1975 + 1} de 1.975` : `Serie ${Series.de(c.n).romano}`}</span><span>${Series.marca(c.n)} <svg viewBox="0 0 12 12" aria-hidden="true">${RAREZAS[c.rareza][1]}</svg></span></footer>
       ${acabado === 'censurada' ? '<span class="sello-carta">Censurado</span>' : ''}${acabado === 'nodo' ? '<i class="rayas"></i>' : ''}<i class="brillo"></i>
     </article>`;
   }

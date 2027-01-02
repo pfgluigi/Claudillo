@@ -51,7 +51,7 @@ header('X-Content-Type-Options: nosniff');
 
 <h2>Los cromos</h2>
 <p>Tu álbum se guarda solo en tu navegador. Lleva un número al azar, los cromos que tienes y los datos del juego: qué sobres has abierto estos días, tu racha y cuántos días has votado, compartido o leído el bando. No lleva tu nombre, ni tu correo, ni nada que diga quién eres.</p>
-<p>Al abrir un sobre, cambiar repetidas o recoger un secreto, tu navegador envía ese álbum a nuestro servidor. El servidor decide qué toca, lo firma para que no se puedan inventar cromos y te lo devuelve. No se queda ninguna copia.</p>
+<p>Al abrir un sobre, cambiar repetidas o recoger un premio, tu navegador envía ese álbum a nuestro servidor. El servidor decide qué toca, lo firma para que no se puedan inventar cromos y te lo devuelve. No se queda ninguna copia.</p>
 <p>Con «Llevarme el álbum» se crea un enlace que lo contiene entero. Quien tenga ese enlace podrá ver y usar tu álbum, así que mándaselo solo a quien quieras. Con «Borrarlo» desaparece de tu navegador.</p>
 <p>Los sobres son gratis, no se compran ni se cambian por dinero, y lo que puede tocar en cada uno está publicado en la propia página. Si algún día hay cuentas para guardar el álbum, aquí se explicará antes qué datos piden y para qué.</p>
 

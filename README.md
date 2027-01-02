@@ -35,7 +35,7 @@ Cada respuesta puede llevar `claves`, las palabras que la hacen más probable.
 - `app/gemini.php`: la petición a la API de Gemini, las normas de tono y la revisión de lo que contesta, para el bando y para el guionista de respuestas.
 - `app/referendo.php`: el referéndum del día.
 - `cromos/index.php`: los cromos. `cromos/api.php` abre sobres, cambia repetidas y da los secretos; las reglas y las probabilidades están en `app/cromos.php`. El álbum vive en el navegador de cada uno, firmado por el servidor con la clave `cromos_llave` de la tabla `ajustes`: si se pierde, los álbumes dejan de valer.
-- `assets/cromos/`: los dibujos y textos de cada cromo (`cartas.js`, `lote1.js` a `lote4.js`, `negras.js`), la apertura de sobres (`sobre.js`) y el álbum (`album.js`). Al añadir o cambiar cromos hay que pasar `node herramientas/cromos.js`, que rehace `datos/cromos.json` y las miniaturas.
+- `assets/cromos/`: los dibujos y textos de cada cromo (`cartas.js`, `lote1.js` a `lote4.js`, `negras.js`), la apertura de sobres (`sobre.js`) y el álbum (`album.js`). `series.js` dice qué cromos lleva cada serie, en qué orden y qué día sale; una serie nueva es otra entrada al final. Al añadir o cambiar cromos o series hay que pasar `node herramientas/cromos.js`, que rehace `datos/cromos.json` y las miniaturas.
 - `assets/js/premio.js`: los sobres que esperan, para el menú del chat y para los cromos.
 - `legal.php`: aviso legal. Si la web empieza a guardar o enviar algo nuevo, hay que contarlo ahí.
 - `assets/js/sonidos.js` y `secretos.js`: los efectos y las palabras que los disparan.

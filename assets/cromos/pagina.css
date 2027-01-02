@@ -121,8 +121,21 @@ input { font: 500 16px/1 'Instrument Sans', sans-serif; height: 44px; width: min
 .album { --oro: #9C1D1A; }
 .album .elige small { font-size: 13px; font-weight: 500; opacity: .75; }
 .album .elige button { padding: 0 13px; }
-.progreso { height: 14px; background: rgb(35 27 23 / .14); max-width: 640px; }
-.progreso i { display: block; height: 100%; background: #9C1D1A; transition: width .6s; }
+.series { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.series button { display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 14px; align-items: center; padding: 12px; text-align: left; background: #FFF9E8; color: var(--tinta); border: 2px solid rgb(35 27 23 / .18); border-radius: 12px; }
+.series button[aria-pressed=true] { background: var(--s); border-color: var(--s); color: #FFF4D6; }
+.series-sobre { display: block; aspect-ratio: 250 / 360; transform: rotate(-3deg); filter: drop-shadow(0 4px 5px rgb(0 0 0 / .3)); } .series-sobre svg { display: block; width: 100%; height: 100%; }
+.cerrada .series-sobre { filter: grayscale(.75) brightness(.72); }
+.series-txt { display: grid; gap: 5px; } .series-txt small { font: 600 14px/1.25 'Instrument Sans', sans-serif; }
+.series-txt b { font: 400 18px/1.1 'Alfa Slab One', serif; } .series-txt .simbolo { width: 15px; height: 15px; vertical-align: -1px; color: var(--s1); } [aria-pressed=true] .simbolo { color: inherit; }
+.series-txt i { display: block; height: 7px; background: rgb(35 27 23 / .16); margin-top: 3px; } [aria-pressed=true] .series-txt i { background: rgb(0 0 0 / .32); } .series-txt u { display: block; height: 100%; background: var(--s1); } [aria-pressed=true] .series-txt u { background: #F7D774; }
+.resumen-serie { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; margin: 20px 0 22px; } .resumen-serie p { font-weight: 600; max-width: 70ch; }
+.rojo { background: #9C1D1A; border-color: #9C1D1A; color: #FFF0CF; }
+.elige-serie { align-self: start; z-index: 6; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 10px; max-width: 78vw; }
+.elige-serie button { display: inline-flex; align-items: center; gap: 8px; padding: 0 14px; } .elige-serie .simbolo { width: 16px; height: 16px; color: var(--s); } .elige-serie [aria-pressed=true] { background: #FFF4D6; border-color: #FFF4D6; color: #231B17; }
+.viene { color: #F7D774; font-weight: 600; }
+.secretos small { font-size: 15px; opacity: .85; }
+.trato select { background: #fff; color: var(--tinta); border-color: rgb(35 27 23 / .4); margin-left: 6px; }
 .nada { padding: 34px 0; }
 
 .dos { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 44px; align-items: start; }
@@ -193,11 +206,15 @@ button:disabled { opacity: .45; cursor: default; }
 .cierra { justify-self: end; }
 #lupa .elige { justify-content: center; }
 
+@media (max-width: 1080px) { .series { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 860px) {
   .dos { grid-template-columns: minmax(0, 1fr); }
   .secretos ol { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 600px) {
+  .series { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 max(-5vw, -16px); padding: 4px max(5vw, 16px) 12px; } .series button { flex: 0 0 236px; scroll-snap-align: center; }
+  #familias { flex-wrap: nowrap; overflow-x: auto; margin: 0 max(-5vw, -16px); padding: 4px max(5vw, 16px) 10px; } #familias button { flex: none; }
+  .elige-serie span { display: none; } .elige-serie [aria-pressed=true] span { display: inline; }
   .barra { padding: 12px 40px 0; } .mandos { position: absolute; right: 40px; top: 8px; } .mandos button { min-height: 38px; padding: 0 12px; font-size: 14px; } .caja { top: 88px; } .tumbada .cara-b { scale: .78; } .despliegue { width: min(84vw, 330px); } .grande.abierta { width: min(80vw, 46dvh); }
   .barra-album label { margin-left: 0; } .casilla { contain-intrinsic-size: 170px 238px; }
   .mazo { height: min(54svh, 440px); } .sobre { height: min(50svh, 400px); }

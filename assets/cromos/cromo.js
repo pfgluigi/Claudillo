@@ -1,7 +1,8 @@
 /* Una sola puerta para pintar cualquier carta, sea de la serie o de una subserie */
 const Cromo = (() => {
-  const ORDEN = Object.keys(Subseries.TIPOS);
-  const TODAS = [...Cartas.SERIE.sort((a, b) => a.n - b.n), ...Subseries.LISTA.sort((a, b) => ORDEN.indexOf(a.sub) - ORDEN.indexOf(b.sub) || a.n.localeCompare(b.n))];
+  // Por series, y dentro de cada una por su número; el premio, al final
+  const suelta = [...Cartas.SERIE, ...Subseries.LISTA];
+  const TODAS = Series.LISTA.flatMap((s) => [...s.cartas, ...s.secretas, s.premio].map((n) => suelta.find((c) => String(c.n) === String(n))));
   const html = (c, a) => (c.sub ? Subseries.PINTA[c.sub](c) : Cartas.html(c, a));
   const tumbada = (c) => Boolean(c.sub && Subseries.TIPOS[c.sub].horizontal);
   const BASE = { normal: { comun: 5, poco: 25, rara: 110 }, holo: 260, full: 620, nodo: 900, censurada: 1400, oro: 25000 };

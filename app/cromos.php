@@ -33,6 +33,18 @@ function cromos_hoy(): int
     return intdiv((int) (new DateTimeImmutable(hoy()->format('Y-m-d'), new DateTimeZone('UTC')))->format('U'), 86400);
 }
 
+/** Las series cuyos sobres ya se pueden abrir. */
+function cromos_fuera(): array
+{
+    return array_filter(cromos_catalogo()['series'], fn ($s) => $s['dia'] <= cromos_hoy());
+}
+
+/** Una serie que ya haya salido, por su puesto: 0 es la primera. */
+function cromos_serie(int $cual): array
+{
+    return cromos_fuera()[$cual] ?? throw new CromosNo('Esa serie todavía no ha salido.');
+}
+
 /* ---------- La firma ---------- */
 function cromos_llave(): string
 {
@@ -107,10 +119,16 @@ final class CromosAzar
     }
 }
 
-/** Las cinco cartas: tres de la serie, una subserie y la buena. Cada una es [número, acabado]. */
-function cromos_sobre(string $id, string $motivo, int $dia): array
+/** Lo que no tiene una serie no puede tocar en sus sobres: por ejemplo, el desplegable. */
+function cromos_pesos(array $pesos, array $sub): array
 {
-    ['serie' => $serie, 'sub' => $sub] = cromos_catalogo();
+    return array_filter($pesos, fn ($k) => isset($sub[$k]) || in_array($k, CROMOS_ACABADOS, true), ARRAY_FILTER_USE_KEY);
+}
+
+/** Las cinco cartas: tres de base, una subserie y la buena. Cada una es [número, acabado]. */
+function cromos_sobre(string $id, string $motivo, int $dia, array $de): array
+{
+    ['serie' => $serie, 'sub' => $sub] = $de;
     $azar = new CromosAzar("$id|$motivo|$dia");
     $cartas = [];
     while (count($cartas) < 3) {
@@ -118,9 +136,9 @@ function cromos_sobre(string $id, string $motivo, int $dia): array
         $cartas[$c] = [$c, 'normal'];
     }
     $cartas = array_values($cartas);
-    $cartas[] = [$azar->elige($sub[$azar->pesa(CROMOS_CUARTA)]), 'unica'];
+    $cartas[] = [$azar->elige($sub[$azar->pesa(cromos_pesos(CROMOS_CUARTA, $sub))]), 'unica'];
     // El primero de bienvenida y el de la racha llevan holográfica segura
-    $que = in_array($motivo, ['b1', 's'], true) ? 'holo' : $azar->pesa(CROMOS_QUINTA);
+    $que = in_array($motivo, ['b1', 's'], true) ? 'holo' : $azar->pesa(cromos_pesos(CROMOS_QUINTA, $sub));
     $cartas[] = match (true) {
         isset($sub[$que]) => [$azar->elige($sub[$que]), 'unica'],
         $que === 'normal' => [(string) $azar->elige($serie['rara']), 'normal'],
@@ -152,8 +170,9 @@ function cromos_pega(array &$album, string $n, string $acabado): bool
 }
 
 /** Abre un sobre. Devuelve [carta, acabado, si es nueva] cinco veces. */
-function cromos_abre(array &$album, string $motivo, int $dia): array
+function cromos_abre(array &$album, string $motivo, int $dia, int $cual = 0): array
 {
+    $serie = cromos_serie($cual);
     $hoy = cromos_hoy();
     if ($motivo === 'b') {
         $album['b'] < CROMOS_BIENVENIDA || throw new CromosNo('Ya ha abierto los sobres de bienvenida.');
@@ -181,7 +200,7 @@ function cromos_abre(array &$album, string $motivo, int $dia): array
         throw new CromosNo('Ese sobre no existe.');
     }
     $album['n']++;
-    $cartas = cromos_sobre($album['i'], $motivo, $dia);
+    $cartas = cromos_sobre($album['i'], $motivo, $dia, $serie);
     foreach ($cartas as &$carta) {
         $carta[] = cromos_pega($album, ...$carta);
     }
@@ -208,7 +227,7 @@ function cromos_repetidas(array $album): array
 {
     $sobran = [];
     $valiosas = ['cartel', 'firmada', 'reliquia', 'desplegable'];
-    $gordas = array_merge(...array_map(fn ($s) => cromos_catalogo()['sub'][$s], $valiosas));
+    $gordas = array_merge(...array_map(fn ($s) => array_merge(...array_values(array_intersect_key($s['sub'], array_flip($valiosas)))), cromos_catalogo()['series']));
     foreach ($album['c'] as $n => $tiene) {
         foreach ($tiene as $i => $cuantas) {
             if ($cuantas > 1) {
@@ -221,14 +240,20 @@ function cromos_repetidas(array $album): array
     return array_map(fn ($s) => array_slice($s, 0, 3), $sobran);
 }
 
-/** El estraperlo: cinco repetidas por una que falte. Los secretos no entran. */
-function cromos_cambia(array &$album): array
+/** Los números de una serie, sin secretos ni premio. */
+function cromos_de_serie(array $s): array
 {
+    return array_map('strval', array_merge(...array_values($s['serie']), ...array_values($s['sub'])));
+}
+
+/** El estraperlo: cinco repetidas, de la serie que sean, por una que falte de la que se pida. Los secretos no entran. */
+function cromos_cambia(array &$album, int $cual = 0): array
+{
+    $serie = cromos_serie($cual);
     $sobran = cromos_repetidas($album);
     array_sum(array_column($sobran, 2)) >= CROMOS_CAMBIO || throw new CromosNo('Hacen falta cinco repetidas.');
-    ['serie' => $serie, 'sub' => $sub] = cromos_catalogo();
-    $faltan = array_values(array_filter(array_map('strval', array_merge(...array_values($serie), ...array_values($sub))), fn ($n) => !isset($album['c'][$n])));
-    $faltan || throw new CromosNo('No le falta ninguno. No sabemos qué más darle.');
+    $faltan = array_values(array_filter(cromos_de_serie($serie), fn ($n) => !isset($album['c'][$n])));
+    $faltan || throw new CromosNo('De esa serie ya los tiene todos. No sabemos qué más darle.');
     $quedan = CROMOS_CAMBIO;
     foreach ($sobran as [$n, $acabado, $cuantas]) {
         $quita = min($quedan, $cuantas);
@@ -244,7 +269,7 @@ function cromos_cambia(array &$album): array
     return [[$n, $acabado, true]];
 }
 
-/** Los seis secretos se ganan con un reto: [número, qué hay que hacer, lo que lleva, lo que hace falta]. */
+/** Los secretos se ganan con un reto: [número, qué hay que hacer, lo que lleva, lo que hace falta]. */
 function cromos_retos(array $album): array
 {
     $tiene = fn (array $cuales) => count(array_filter($cuales, fn ($n) => isset($album['c'][$n])));
@@ -265,6 +290,7 @@ function cromos_reto(array &$album, int $n): array
 {
     foreach (cromos_retos($album) as [$cual, , $lleva, $hacen_falta]) {
         if ($cual === $n) {
+            array_filter(cromos_fuera(), fn ($s) => in_array($n, $s['secretas'], true)) || throw new CromosNo('Ese secreto es de una serie que todavía no ha salido.');
             !isset($album['c'][$n]) || throw new CromosNo('Ese secreto ya lo tiene.');
             $lleva >= $hacen_falta || throw new CromosNo('Todavía no se lo ha ganado.');
             cromos_pega($album, (string) $n, 'normal');
@@ -272,6 +298,16 @@ function cromos_reto(array &$album, int $n): array
         }
     }
     throw new CromosNo('Ese secreto es tan secreto que no existe.');
+}
+
+/** El premio de una serie, para quien tiene todos los suyos. */
+function cromos_premio(array &$album, int $cual): array
+{
+    $serie = cromos_serie($cual);
+    !isset($album['c'][$serie['premio']]) || throw new CromosNo('Ese premio ya lo tiene.');
+    array_diff(cromos_de_serie($serie), array_map('strval', array_keys($album['c']))) && throw new CromosNo('Todavía le faltan cromos de esa serie.');
+    cromos_pega($album, $serie['premio'], 'unica');
+    return [[$serie['premio'], 'unica', true]];
 }
 
 /** El nombre de un cromo, o null si no existe. Los secretos no se destripan. */
