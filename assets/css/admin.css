@@ -180,3 +180,7 @@ input[type=range] { width: 100%; margin: 6px 0; }
   .propuestas li { grid-template-columns: 24px minmax(0, 1fr); }
   .propuestas .cuerpo { grid-column: 2; padding-left: 0; }
 }
+.chuleta dl.papeles { grid-template-columns: 150px minmax(0, 1fr); gap: 10px 20px; max-width: 760px; }
+.chuleta .papeles dt { font: 500 14px/1.5 var(--sans); white-space: normal; }
+.chuleta .nota { margin-top: 12px; }
+@media (max-width: 600px) { .chuleta dl.papeles { grid-template-columns: minmax(0, 1fr); gap: 2px; } .chuleta .papeles dd { margin-bottom: 10px; } }

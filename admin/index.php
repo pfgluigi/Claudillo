@@ -468,6 +468,9 @@ switch ($accion) {
         }
         guarda_ajuste('legal_titular', mb_substr(trim(campo('legal_titular')), 0, 100));
         guarda_ajuste('legal_correo', $correo);
+        foreach (['legal_alojamiento', 'legal_cartero'] as $k) {
+            guarda_ajuste($k, mb_substr(rtrim(trim(campo($k)), '.'), 0, 120));
+        }
         vuelve('?p=cuenta', 'Guardado. Ya sale en el aviso legal.');
 
     case 'smtp_guardar':
@@ -503,6 +506,20 @@ switch ($accion) {
         }
         guarda_ajuste('cuentas_abiertas', $abre ? '1' : '0');
         vuelve('?p=registro', $abre ? 'Abiertas. Prueba a hacerte una.' : 'Cerradas.');
+
+    case 'peticion_datos':
+    case 'peticion_borrar':
+        $c = consulta('SELECT id FROM cuentas WHERE correo = ?', [mb_strtolower(trim(campo('correo')))])->fetchColumn();
+        if (!$c) {
+            vuelve('?p=registro', 'No hay ninguna cuenta con ese correo.', true);
+        }
+        if ($accion === 'peticion_borrar') {
+            cuenta_borra((int) $c);
+            vuelve('?p=registro', 'Cuenta borrada, con su álbum y sus sesiones. Contéstale para decírselo.');
+        }
+        header('Content-Type: application/json; charset=utf-8');
+        header('Content-Disposition: attachment; filename="claudillo-datos-de-la-cuenta.json"');
+        exit(a_json(cuenta_datos((int) $c), JSON_PRETTY_PRINT));
 
     case 'turnstile_guardar':
         $sitio = trim(campo('sitio'));

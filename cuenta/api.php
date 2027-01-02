@@ -20,18 +20,9 @@ try {
     // Los datos de la cuenta, en un archivo
     if ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['descarga'])) {
         $yo = cuenta_actual($ajustes) ?? contesta(['error' => 'Antes tiene que entrar.'], 401);
-        $nombres = cromos_catalogo()['nombres'];
-        $cromos = [];
-        foreach ($yo['album']['c'] ?? [] as $n => $tiene) {
-            foreach ($tiene as $i => $cuantas) {
-                if ($cuantas) {
-                    $cromos[] = ['cromo' => $nombres[$n] ?? $n, 'numero' => (string) $n, 'acabado' => ctype_digit((string) $n) ? CROMOS_ACABADOS[$i] : 'unica', 'copias' => $cuantas];
-                }
-            }
-        }
         header('Content-Type: application/json; charset=utf-8');
         header('Content-Disposition: attachment; filename="claudillo-mis-datos.json"');
-        exit(a_json(['correo' => $yo['correo'], 'cuenta_creada' => $yo['creada'], 'sesiones_abiertas' => (int) consulta('SELECT COUNT(*) FROM sesiones WHERE cuenta = ?', [$yo['id']])->fetchColumn(), 'cromos' => $cromos, 'album_tal_y_como_se_guarda' => $yo['album']], JSON_PRETTY_PRINT));
+        exit(a_json(cuenta_datos($yo['id']), JSON_PRETTY_PRINT));
     }
 
     if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !in_array($_SERVER['HTTP_SEC_FETCH_SITE'] ?? 'same-origin', ['same-origin'], true) || !str_starts_with($_SERVER['CONTENT_TYPE'] ?? '', 'application/json')) {

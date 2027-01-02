@@ -47,6 +47,8 @@ const Nodo = (() => {
         <figcaption><span></span><span class="nodo-tiempo">Imágenes de archivo</span></figcaption>`;
       caja.querySelector('em').textContent = v.titulo;
       caja.querySelector('figcaption span').textContent = v.titulo;
+      const donde = [['youtube', 'YouTube'], ['vimeo', 'Vimeo'], ['archive.org', 'Internet Archive']].find(([k]) => v.embed.includes(k));
+      if (donde) caja.querySelector('.nodo-tiempo').textContent = `Al verlo se carga ${donde[1]}`;
       caja.querySelector('.nodo-play').onclick = () => {
         const medio = document.createElement(v.directo ? 'video' : 'iframe');
         if (v.directo) {

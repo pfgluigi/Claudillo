@@ -31,3 +31,4 @@ form > .cuenta-boton { width: 100%; margin-top: 6px; } #paso-codigo .cuenta-boto
 .cuenta > footer { padding: 18px 28px 26px; font-size: 14px; } .cuenta > footer a { color: var(--tenue); }
 .cuenta-duda { border: 0; border-radius: 18px; padding: 28px; width: min(440px, 92vw); background: var(--caja); color: var(--tinta); } .cuenta-duda::backdrop { background: rgb(0 0 0 / .45); }
 .cuenta-duda h2 { font: 400 29px/1.1 var(--serif); letter-spacing: -.02em; margin: 0 0 12px; }
+.cuenta-basico { margin: 20px 0 0 !important; font-size: 14px; line-height: 1.5; color: var(--tenue); }

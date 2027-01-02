@@ -4,9 +4,10 @@ require __DIR__ . '/../app/nucleo.php';
 require __DIR__ . '/../app/cuentas.php';
 
 ['abiertas' => $abiertas, 'yo' => $yo] = cuentas_visita();
-$sitio = '';
+$sitio = $quien = '';
 if ($abiertas) {
     $ajustes = ajustes();
+    $quien = trim($ajustes['legal_titular']);
     $sitio = ($ajustes['turnstile_secreto'] ?? '') !== '' ? $ajustes['turnstile_sitio'] ?? '' : '';
 }
 $tiene = $yo ? count(array_filter($yo['album']['c'] ?? [], fn ($t) => array_sum($t) > 0)) : 0;
@@ -71,6 +72,7 @@ header('Referrer-Policy: no-referrer'); // el enlace del correo lleva un secreto
     <div id="robot"></div>
     <button class="cuenta-boton" id="manda">Mandarme el código</button>
     <p class="cuenta-fallo" role="alert"></p>
+    <p class="cuenta-basico">Responsable: <?= e($quien) ?>. Su correo se usa para entrar y para guardar su álbum, y para nada más. Puede ver, descargar y borrar sus datos cuando quiera. <a href="/legal.php#cuentas">Todos los detalles</a>.</p>
   </form>
   <form id="paso-codigo" hidden novalidate>
     <h1>Mire su correo.</h1>

@@ -35,6 +35,7 @@ function cuentas_falta(array $ajustes): array
         'que llegue el correo de prueba' => !str_starts_with($ajustes['smtp_estado'] ?? '', 'bien|'),
         'tu nombre en el aviso legal' => trim($ajustes['legal_titular'] ?? '') === '',
         'tu correo en el aviso legal' => trim($ajustes['legal_correo'] ?? '') === '',
+        'decir quién aloja la web y quién lleva el correo' => trim($ajustes['legal_alojamiento'] ?? '') === '' || trim($ajustes['legal_cartero'] ?? '') === '',
     ]));
 }
 
@@ -52,11 +53,29 @@ function cuentas_huella(string $que, string $secreto): string
     return hash_hmac('sha256', "$que|$secreto", $llave);
 }
 
+/** Las redes de Cloudflare, de https://www.cloudflare.com/ips/ */
+function ip_de_cloudflare(string $crudo): bool
+{
+    $redes = '173.245.48.0/20 103.21.244.0/22 103.22.200.0/22 103.31.4.0/22 141.101.64.0/18 108.162.192.0/18 190.93.240.0/20 188.114.96.0/20 197.234.240.0/22 198.41.128.0/17 162.158.0.0/15 104.16.0.0/13 104.24.0.0/14 172.64.0.0/13 131.0.72.0/22 2400:cb00::/32 2606:4700::/32 2803:f800::/32 2405:b500::/32 2405:8100::/32 2a06:98c0::/29 2c0f:f248::/32';
+    $bits = fn (string $b) => implode('', array_map(fn ($c) => str_pad(decbin(ord($c)), 8, '0', STR_PAD_LEFT), str_split($b)));
+    foreach (explode(' ', $redes) as $red) {
+        [$base, $n] = explode('/', $red);
+        $base = inet_pton($base);
+        if (strlen($base) === strlen($crudo) && str_starts_with($bits($crudo), substr($bits($base), 0, (int) $n))) {
+            return true;
+        }
+    }
+    return false;
+}
+
 /** De dónde viene la petición. De una IPv6 cuenta la casa entera, que tiene millones. */
 function cuentas_origen(): string
 {
-    $ip = $_SERVER['HTTP_CF_CONNECTING_IP'] ?? $_SERVER['REMOTE_ADDR'] ?? '';
-    $crudo = @inet_pton($ip);
+    $crudo = @inet_pton($_SERVER['REMOTE_ADDR'] ?? '');
+    // Lo que diga Cloudflare solo vale si de verdad viene de Cloudflare: la cabecera la puede escribir cualquiera
+    if ($crudo !== false && ip_de_cloudflare($crudo)) {
+        $crudo = @inet_pton($_SERVER['HTTP_CF_CONNECTING_IP'] ?? '') ?: $crudo;
+    }
     return $crudo === false ? 'nadie' : bin2hex(strlen($crudo) === 16 ? substr($crudo, 0, 8) : $crudo);
 }
 
@@ -91,6 +110,12 @@ function cuentas_humano(array $ajustes, string $prueba): bool
     return ($r['success'] ?? false) === true;
 }
 
+/** Quita las direcciones de un mensaje de error: el correo de nadie tiene que acabar en un registro. */
+function sin_correos(string $t): string
+{
+    return preg_replace('/[^\s<>«»"\'(),;:]+@[^\s<>«»"\'(),;:]+/u', '[correo]', $t) ?? 'motivo ilegible';
+}
+
 /** Manda el código y devuelve el número de pedido, que hace falta para usarlo. */
 function cuenta_pide(array $ajustes, string $correo): string
 {
@@ -123,8 +148,9 @@ function cuenta_pide(array $ajustes, string $correo): string
         );
     } catch (CorreoFallo $e) {
         consulta('DELETE FROM entradas WHERE pedido = ?', [$pedido]);
-        guarda_ajuste('smtp_fallo', time() . '|' . $e->getMessage());
-        error_log('Claudillo: no sale el correo: ' . $e->getMessage());
+        $motivo = sin_correos($e->getMessage());
+        guarda_ajuste('smtp_fallo', time() . '|' . $motivo);
+        error_log("Claudillo: no sale el correo: $motivo");
         throw new CuentaNo('El cartero no ha podido salir. Pruebe dentro de un rato.');
     }
     return $pedido;
@@ -222,6 +248,28 @@ function cuenta_borra(int $id): void
     bd()->commit();
 }
 
+/** Todo lo que se guarda de una cuenta, para dárselo a su dueño. */
+function cuenta_datos(int $id): array
+{
+    $c = consulta('SELECT correo, creada, vista, avisada, album FROM cuentas WHERE id = ?', [$id])->fetch();
+    $album = $c['album'] === null ? null : json_decode($c['album'], true);
+    $nombres = cromos_catalogo()['nombres'];
+    $cromos = [];
+    foreach ($album['c'] ?? [] as $n => $tiene) {
+        foreach ($tiene as $i => $cuantas) {
+            if ($cuantas) {
+                $cromos[] = ['cromo' => $nombres[$n] ?? $n, 'numero' => (string) $n, 'acabado' => ctype_digit((string) $n) ? CROMOS_ACABADOS[$i] : 'unica', 'copias' => $cuantas];
+            }
+        }
+    }
+    return [
+        'correo' => $c['correo'], 'cuenta_creada' => $c['creada'], 'ultimo_dia_que_entro' => $c['vista'], 'avisada_de_borrado' => $c['avisada'],
+        'sesiones_abiertas_y_ultimo_dia_de_uso' => consulta('SELECT vista FROM sesiones WHERE cuenta = ?', [$id])->fetchAll(PDO::FETCH_COLUMN),
+        'albumes_juntados' => consulta('SELECT album FROM albumes WHERE cuenta = ?', [$id])->fetchAll(PDO::FETCH_COLUMN),
+        'cromos' => $cromos, 'album_tal_y_como_se_guarda' => $album,
+    ];
+}
+
 /* ---------- El álbum de la cuenta ---------- */
 /** Dentro de una transacción: nadie más lo toca hasta que se guarde. */
 function cuenta_album(int $id): ?array
@@ -310,10 +358,12 @@ function cromos_estado(array $album): array
 function cuentas_limpia(array $ajustes): void
 {
     $hoy = hoy()->format('Y-m-d');
-    if (!cuentas_abiertas($ajustes) || ($ajustes['cuentas_limpia'] ?? '') === $hoy) {
+    // También con las cuentas cerradas: los plazos que prometemos corren igual
+    if (($ajustes['esquema'] ?? 1) < 7 || ($ajustes['cuentas_limpia'] ?? '') === $hoy) {
         return;
     }
     guarda_ajuste('cuentas_limpia', $hoy);
+    consulta('DELETE FROM intentos WHERE momento < NOW() - INTERVAL 1 DAY');
     consulta('DELETE FROM entradas WHERE caduca < NOW()');
     consulta('DELETE FROM envios WHERE momento < NOW() - INTERVAL 1 DAY');
     consulta('DELETE FROM sesiones WHERE vista < CURRENT_DATE - INTERVAL ' . CUENTA_SESION_DIAS . ' DAY');
@@ -321,13 +371,16 @@ function cuentas_limpia(array $ajustes): void
         cuenta_borra((int) $id);
     }
     $smtp = smtp_datos($ajustes);
+    if ($smtp === null || !cuentas_abiertas($ajustes)) {
+        return; // no se avisa a nadie de que entre si no puede entrar
+    }
     foreach (consulta('SELECT id, correo FROM cuentas WHERE avisada IS NULL AND vista < CURRENT_DATE - INTERVAL ' . CUENTA_MESES . ' MONTH LIMIT 20')->fetchAll() as $c) {
         try {
             $frases = ['Hace un año que no entra, y no guardamos datos de quien no los usa. Dentro de 30 días borraremos su cuenta y su álbum de cromos.', 'Si quiere conservarlos, basta con que entre. Si no, no tiene que hacer nada.'];
             correo_envia($smtp, $c['correo'], 'Su cuenta de Claudillo se borrará en 30 días', implode("\n\n", $frases) . "\n\n" . WEB . '/cuenta/', correo_html('¿Sigue usted ahí?', $frases, '', ['Entrar y conservarla', WEB . '/cuenta/']));
             consulta('UPDATE cuentas SET avisada = CURRENT_DATE WHERE id = ?', [$c['id']]);
         } catch (CorreoFallo $e) {
-            error_log('Claudillo: no sale el aviso de borrado: ' . $e->getMessage());
+            error_log('Claudillo: no sale el aviso de borrado: ' . sin_correos($e->getMessage()));
             break;
         }
     }

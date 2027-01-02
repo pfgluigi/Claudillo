@@ -12,8 +12,10 @@
 <form method="post" action="/admin/" class="formulario">
   <h2>Quién sale en el aviso legal</h2>
   <?= csrf() ?>
-  <label>Nombre o alias<input name="legal_titular" maxlength="100" value="<?= e($ajustes['legal_titular'] ?? '') ?>"></label>
+  <label>Nombre<input name="legal_titular" maxlength="100" value="<?= e($ajustes['legal_titular'] ?? '') ?>"><small>Con cuentas abiertas tiene que ser el de verdad, no un alias.</small></label>
   <label>Correo de contacto<input type="email" name="legal_correo" maxlength="150" value="<?= e($ajustes['legal_correo'] ?? '') ?>"><small>Será público en <a class="enlace" href="/legal.php" target="_blank">la página</a>. Mejor uno que no sea el tuyo personal.</small></label>
+  <label>Quién aloja la web<input name="legal_alojamiento" maxlength="120" value="<?= e($ajustes['legal_alojamiento'] ?? '') ?>" placeholder="OVHcloud, en Francia"><small>La empresa del servidor y el país donde está.</small></label>
+  <label>Quién lleva el correo<input name="legal_cartero" maxlength="120" value="<?= e($ajustes['legal_cartero'] ?? '') ?>" placeholder="OVHcloud, en Francia"><small>La empresa de tu SMTP y su país. Si lo llevas en el mismo servidor, la misma.</small></label>
   <div class="botonera"><button class="principal-boton" name="accion" value="legal_guardar">Guardar</button></div>
 </form>
 </div>
