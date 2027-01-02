@@ -1,14 +1,16 @@
 <?php
 /* Los cromos: abrir sobres y el álbum. Con ?c=23&a=oro se enseña ese, que es lo que se comparte. */
 require __DIR__ . '/../app/nucleo.php';
-require __DIR__ . '/../app/cromos.php';
+require __DIR__ . '/../app/cuentas.php';
 
+['abiertas' => $hay_cuentas, 'yo' => $yo] = cuentas_visita();
 $ver = cromo_publico($_GET['c'] ?? null, $_GET['a'] ?? null);
 $manana = hoy()->modify('+1 day');
 $datos = [
     'segundos' => $manana->getTimestamp() - time(),
     'retos' => cromos_retos(cromos_nuevo()),
     'ver' => $ver,
+    'cuenta' => $yo !== null,
 ];
 $acabados = ['normal' => 'Rara de la serie', 'holo' => 'Holográfica', 'full' => 'Full art', 'nodo' => 'Noticiario', 'censurada' => 'Censurada', 'oro' => 'Generalísima'];
 $subseries = ['instantanea' => 'Instantánea', 'parte' => 'El Parte', 'expediente' => 'Expediente', 'esquela' => 'Esquela', 'artista' => 'Artista invitado', 'chocolate' => 'Chocolates La Cabra', 'cartel' => 'Cartel de cine', 'firmada' => 'Firmada', 'reliquia' => 'Reliquia', 'desplegable' => 'Desplegable'];
@@ -32,7 +34,7 @@ $tabla = function (string $titulo, array $pesos) use ($acabados, $subseries): vo
     }
     echo '</tbody></table>';
 };
-header('Cache-Control: no-cache');
+header('Cache-Control: no-cache, private');
 header('X-Content-Type-Options: nosniff');
 header('Referrer-Policy: strict-origin-when-cross-origin');
 ?>
@@ -128,12 +130,27 @@ header('Referrer-Policy: strict-origin-when-cross-origin');
 <section class="banda guarda" id="guarda">
   <div class="ancho">
     <div class="dos">
+<?php if ($yo): ?>
+      <div><h3>Su álbum está a salvo</h3>
+        <p>Está guardado en su cuenta, <?= e($yo['correo']) ?>. Entre con ese correo desde cualquier aparato y ahí estará.</p>
+        <div class="botones"><a class="boton fuerte" href="/cuenta/">Su cuenta</a></div></div>
+      <div><h3>Una copia, por si acaso</h3>
+        <p>También puede llevárselo en un enlace. Quien tenga el enlace puede ver el álbum.</p>
+        <div class="botones"><button id="lleva">Llevarme el álbum</button></div>
+        <p id="nota-lleva" role="status"></p></div>
+<?php else: ?>
       <div><h3>Su álbum vive en este navegador</h3>
         <p>No lo guardamos nosotros. Si borra los datos del navegador o entra en incógnito, no estará, y en iPhone Safari puede borrarlo si pasa una semana sin venir. Llévese una copia de vez en cuando: es un enlace con todos sus cromos dentro, que se abre en cualquier aparato. Quien tenga el enlace tiene el álbum.</p>
         <div class="botones"><button class="fuerte" id="lleva">Llevarme el álbum</button><button id="borra">Borrarlo</button></div>
         <p id="nota-lleva" role="status"></p></div>
+<?php if ($hay_cuentas): ?>
+      <div><h3>Póngalo a salvo</h3>
+        <p>Con una cuenta lo tendrá en todos sus aparatos y no se perderá aunque borre el navegador. Solo pedimos un correo, para mandarle el código con el que se entra. Es gratis y los cromos que ya tiene se van con usted.</p>
+        <div class="botones"><a class="boton fuerte" href="/cuenta/">Abrir una cuenta</a></div></div>
+<?php else: ?>
       <div><h3>Pronto, con cuenta</h3>
         <p>Podrá abrir una cuenta para tener siempre guardados su álbum, sus chats y su graduación, entre desde donde entre. Será gratis y solo servirá para eso. Los cromos que consiga hasta entonces se irán con usted.</p></div>
+<?php endif; endif ?>
     </div>
     <details class="odds"><summary>Qué puede tocar en un sobre</summary>
       <p>Cinco cromos de la serie que elija: tres normales, comunes o poco comunes; el cuarto, de una subserie; y el quinto, el bueno. El primer sobre de bienvenida y el de los siete días llevan holográfica segura. Si una serie no trae de algo, como el desplegable, su parte se reparte entre lo demás.</p>
@@ -150,6 +167,8 @@ header('Referrer-Policy: strict-origin-when-cross-origin');
   <div class="pasa"><button id="antes" aria-label="Cromo anterior">Anterior</button><span id="cual"></span><button id="despues" aria-label="Cromo siguiente">Siguiente</button></div></dialog>
 <dialog id="duda"><h2></h2><p></p><div class="botones"></div></dialog>
 
+<?php if ($yo && $yo['album']): ?><script type="application/json" id="mi-album"><?= a_json(cromos_estado($yo['album']), JSON_HEX_TAG | JSON_HEX_AMP) ?></script>
+<?php endif ?>
 <script type="application/json" id="datos"><?= a_json($datos, JSON_HEX_TAG | JSON_HEX_AMP) ?></script>
 <?php foreach (['js/mascota', 'js/escenas', 'js/premio', 'cromos/series', 'cromos/cartas', 'cromos/arte', 'cromos/lote1', 'cromos/lote2', 'cromos/lote3', 'cromos/negras', 'cromos/subseries', 'cromos/lote4', 'cromos/cromo', 'cromos/efectos', 'cromos/sobre', 'cromos/album'] as $js): ?>
 <script src="<?= recurso("assets/$js.js") ?>"></script>

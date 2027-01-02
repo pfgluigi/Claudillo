@@ -4,6 +4,7 @@ require __DIR__ . '/../app/nucleo.php';
 require __DIR__ . '/../app/tipos.php';
 require __DIR__ . '/../app/contadores.php';
 require __DIR__ . '/../app/gemini.php';
+require __DIR__ . '/../app/cuentas.php';
 
 const INTENTOS_MAX = 8;      // fallos por IP…
 const INTENTOS_MINUTOS = 15; // …en este tiempo
@@ -469,6 +470,57 @@ switch ($accion) {
         guarda_ajuste('legal_correo', $correo);
         vuelve('?p=cuenta', 'Guardado. Ya sale en el aviso legal.');
 
+    case 'smtp_guardar':
+        $antes = json_decode(ajustes()['smtp'] ?? 'null', true) ?: [];
+        $nuevo = ['servidor' => trim(campo('servidor')), 'puerto' => (int) campo('puerto'), 'seguridad' => campo('seguridad'), 'usuario' => trim(campo('usuario')), 'remitente' => trim(campo('remitente')), 'nombre' => mb_substr(trim(preg_replace('/[\x00-\x1f"<>]/', '', campo('nombre'))), 0, 60)];
+        if (!preg_match('/^[a-z0-9.:-]{1,190}$/i', $nuevo['servidor']) || $nuevo['puerto'] < 1 || $nuevo['puerto'] > 65535 || !isset(SMTP_SEGURIDAD[$nuevo['seguridad']])) {
+            vuelve('?p=registro', 'El servidor o el puerto no están bien. El servidor va sin https:// ni barras.', true);
+        }
+        if (!filter_var($nuevo['remitente'], FILTER_VALIDATE_EMAIL)) {
+            vuelve('?p=registro', 'El correo desde el que sale no es válido.', true);
+        }
+        $nuevo['clave'] = campo('clave') !== '' ? cifra(campo('clave')) : ($antes['clave'] ?? '');
+        guarda_ajuste('smtp', a_json($nuevo));
+        consulta("DELETE FROM ajustes WHERE clave IN ('smtp_estado', 'smtp_fallo')"); // hay que probarlo otra vez
+        vuelve('?p=registro', 'Guardado. Ahora manda uno de prueba.');
+
+    case 'smtp_probar':
+        $para = trim(campo('para'));
+        try {
+            correo_envia(smtp_datos(ajustes()) ?? throw new CorreoFallo('Guarda primero los datos del servidor.'), $para, 'Prueba de Claudillo: ñ, á, ¿llega?', "Si lee esto, el correo funciona.\n\nAsí llegarán los códigos para entrar.", correo_html('El correo funciona.', ['Así llegarán los códigos para entrar:', 'Este es de mentira.'], '123456'));
+            guarda_ajuste('smtp_estado', "bien|$para");
+            consulta("DELETE FROM ajustes WHERE clave = 'smtp_fallo'");
+            vuelve('?p=registro', "Enviado a $para. Mira si ha llegado, y si ha caído en el spam.");
+        } catch (CorreoFallo $e) {
+            guarda_ajuste('smtp_estado', 'mal|' . $e->getMessage());
+            vuelve('?p=registro', 'No ha salido.', true);
+        }
+
+    case 'cuentas_abrir':
+        $abre = campo('valor') === '1';
+        if ($abre && cuentas_falta(ajustes())) {
+            vuelve('?p=registro', 'Todavía falta algo para poder abrirlas.', true);
+        }
+        guarda_ajuste('cuentas_abiertas', $abre ? '1' : '0');
+        vuelve('?p=registro', $abre ? 'Abiertas. Prueba a hacerte una.' : 'Cerradas.');
+
+    case 'turnstile_guardar':
+        $sitio = trim(campo('sitio'));
+        if (!preg_match('/^[\w.-]{10,100}$/', $sitio)) {
+            vuelve('?p=registro', 'La clave del sitio no está bien.', true);
+        }
+        if (trim(campo('secreto')) !== '') {
+            guarda_ajuste('turnstile_secreto', cifra(trim(campo('secreto'))));
+        } elseif ((ajustes()['turnstile_secreto'] ?? '') === '') {
+            vuelve('?p=registro', 'Falta la clave secreta.', true);
+        }
+        guarda_ajuste('turnstile_sitio', $sitio);
+        vuelve('?p=registro', 'Guardado. Abre la página de la cuenta y comprueba que sale el control.');
+
+    case 'turnstile_quitar':
+        consulta("DELETE FROM ajustes WHERE clave IN ('turnstile_sitio', 'turnstile_secreto')");
+        vuelve('?p=registro', 'Quitado.');
+
     case 'clave_cambiar':
         $hash = consulta('SELECT clave FROM usuarios WHERE id = ?', [$_SESSION['id']])->fetchColumn();
         if (!password_verify(campo('actual'), $hash)) {
@@ -538,6 +590,9 @@ switch ($pide('p')) {
             $b = ['dia' => $dia] + bando_de(new DateTimeImmutable($dia));
         }
         vista('bando_editar', ['titulo' => 'Bando', 'b' => $b ?: ['dia' => '', 'titulo' => 'Bando de ', 'articulos' => '', 'cierre' => ''], 'fallo' => '']);
+
+    case 'registro':
+        vista('registro', ['titulo' => 'Registro', 'ajustes' => ajustes()]);
 
     case 'estadisticas':
         vista('estadisticas', ['titulo' => 'Estadísticas', 'periodo' => (int) $pide('dias')]);

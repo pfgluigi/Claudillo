@@ -113,6 +113,40 @@ function crea_tablas(): void
         clave VARCHAR(80) NOT NULL,
         total INT UNSIGNED NOT NULL,
         PRIMARY KEY (dia, que, clave))' . $fin);
+    // Cuentas: solo el correo y el álbum. Las contraseñas no existen: se entra con un código que llega al correo
+    bd()->exec('CREATE TABLE IF NOT EXISTS cuentas (
+        id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+        correo VARCHAR(190) NOT NULL UNIQUE,
+        album MEDIUMTEXT NULL,
+        creada TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        vista DATE NOT NULL,
+        avisada DATE NULL,
+        KEY por_vista (vista))' . $fin);
+    bd()->exec('CREATE TABLE IF NOT EXISTS sesiones (
+        huella CHAR(64) PRIMARY KEY,
+        cuenta INT UNSIGNED NOT NULL,
+        vista DATE NOT NULL,
+        KEY por_cuenta (cuenta))' . $fin);
+    bd()->exec('CREATE TABLE IF NOT EXISTS entradas (
+        pedido CHAR(32) PRIMARY KEY,
+        correo VARCHAR(190) NOT NULL,
+        codigo CHAR(64) NOT NULL,
+        enlace CHAR(64) NOT NULL,
+        fallos TINYINT UNSIGNED NOT NULL DEFAULT 0,
+        caduca DATETIME NOT NULL,
+        KEY por_enlace (enlace),
+        KEY por_correo (correo))' . $fin);
+    bd()->exec('CREATE TABLE IF NOT EXISTS envios (
+        id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+        origen CHAR(64) NOT NULL,
+        correo CHAR(64) NOT NULL,
+        momento TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+        KEY por_momento (momento))' . $fin);
+    // Qué álbum está en qué cuenta: cada uno, en una sola
+    bd()->exec('CREATE TABLE IF NOT EXISTS albumes (
+        album VARCHAR(16) CHARACTER SET ascii COLLATE ascii_bin PRIMARY KEY,
+        cuenta INT UNSIGNED NOT NULL,
+        KEY por_cuenta (cuenta))' . $fin);
     bd()->exec('CREATE TABLE IF NOT EXISTS intentos (
         id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
         ip VARCHAR(45) NOT NULL,
@@ -123,7 +157,7 @@ function crea_tablas(): void
 /** Pone al día las tablas creadas con una versión anterior. */
 function actualiza_tablas(array $ajustes): void
 {
-    if (($ajustes['esquema'] ?? 1) >= 6) {
+    if (($ajustes['esquema'] ?? 1) >= 7) {
         return;
     }
     crea_tablas(); // las que falten
@@ -139,7 +173,7 @@ function actualiza_tablas(array $ajustes): void
             }
         }
     }
-    guarda_ajuste('esquema', '6');
+    guarda_ajuste('esquema', '7');
 }
 
 function semilla(): array

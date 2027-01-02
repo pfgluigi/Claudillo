@@ -57,7 +57,9 @@ button > svg:not(.mascota), .nuevo-mas svg, .menu a > svg { width: 20px; height:
 .ficha-txt { flex: 1; min-width: 0; line-height: 1.3; white-space: nowrap; }
 .ficha { gap: 8px; }
 .ficha .icono { width: 30px; margin-left: -4px; }
-.ficha-txt b { font-weight: 500; display: block; }
+.ficha-txt { color: inherit; text-decoration: none; }
+a.ficha-txt:hover small { color: var(--tinta); text-decoration: underline; }
+.ficha-txt b { font-weight: 500; display: block; overflow: hidden; text-overflow: ellipsis; }
 .ficha-txt small { color: var(--tenue); font-size: 12.5px; }
 .velo { display: none; }
 

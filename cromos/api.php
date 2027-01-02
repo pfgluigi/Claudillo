@@ -1,8 +1,8 @@
 <?php
 /* Todo lo que se hace con un álbum: abrir, cambiar, cobrar un reto. Recibe la cartilla y devuelve la nueva.
-   No se guarda: ni la cartilla, ni de quién es. */
+   Sin cuenta no se guarda nada. Con cuenta, el álbum bueno es el de la cuenta. */
 require __DIR__ . '/../app/nucleo.php';
-require __DIR__ . '/../app/cromos.php';
+require __DIR__ . '/../app/cuentas.php';
 require __DIR__ . '/../app/contadores.php';
 
 header('Content-Type: application/json; charset=utf-8');
@@ -24,11 +24,21 @@ $cartilla = is_array($pide) ? $pide['cartilla'] ?? null : null;
 $dias = fn (string $k) => array_slice(is_array($pide[$k] ?? null) ? $pide[$k] : [], 0, 10);
 
 try {
-    if ($cartilla === null && $que === 'abre') {
+    // «lee» mira la cartilla que le den, sea de quien sea
+    $yo = $que === 'lee' && is_string($cartilla) && !empty($pide['ajena']) ? null : cuenta_actual(ajustes());
+    $album = null;
+    if ($yo) {
+        bd()->beginTransaction();
+        $album = cuenta_album($yo['id']);
+    }
+    if ($album === null && $cartilla === null && $que === 'abre') {
         $album = cromos_nuevo();
-    } else {
+    } elseif ($album === null) {
         $album = is_string($cartilla) ? cromos_lee($cartilla) : null;
         $album ?? contesta(['error' => 'Esta cartilla no la hemos sellado nosotros.', 'falsa' => true], 400);
+    }
+    if ($yo && !cuenta_registra_album($yo['id'], $album['i'])) {
+        contesta(['error' => 'Ese álbum es de otra cuenta.'], 409);
     }
     $antes = $album;
     cromos_apunta($album, $dias('votos'), $dias('bandos'));
@@ -45,12 +55,15 @@ try {
     };
     if ($album !== $antes) {
         $album['v']++;
-        $cartilla = cromos_firma($album);
+    }
+    if ($yo) {
+        cuenta_guarda_album($yo['id'], $album);
+        bd()->commit();
     }
     if ($cartas && empty($pide['jefe'])) {
         apunta(...($que === 'abre' ? ['sobre', ['b' => 'bienvenida', 'd' => 'diario', 'c' => 'compartir', 's' => 'racha'][$motivo]] : [['cambia' => 'cambio', 'reto' => 'secreto', 'premio' => 'completa'][$que], '']));
     }
-    contesta(['album' => $album, 'cartilla' => $cartilla, 'cartas' => $cartas, 'retos' => cromos_retos($album), 'hoy' => cromos_hoy()]);
+    contesta(cromos_estado($album) + ['cartas' => $cartas]);
 } catch (CromosNo $e) {
     contesta(['error' => $e->getMessage()], 409);
 } catch (PDOException $e) {

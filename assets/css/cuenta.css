@@ -1,0 +1,33 @@
+/* La cuenta: una columna y mucho aire, como la puerta de entrada de cualquier IA seria */
+html:has(.cuenta) { height: auto; min-height: 100%; }
+.cuenta { min-height: 100dvh; height: auto; overflow: visible; display: grid; grid-template-rows: auto 1fr auto; font-size: 16.5px; line-height: 1.55; }
+.cuenta > header { padding: 22px 28px; }
+.cuenta-marca { font: 600 21px/1 var(--serif); letter-spacing: -.02em; color: inherit; text-decoration: none; }
+.cuenta main { width: 100%; max-width: 460px; margin: 0 auto; padding: 4vh 24px 48px; align-self: center; }
+.cuenta-mascota { width: 96px; margin-bottom: 22px; } .cuenta-mascota .mascota { width: 100%; }
+.cuenta h1 { font: 400 clamp(38px, 8vw, 50px)/1.05 var(--serif); letter-spacing: -.03em; margin: 0 0 16px; text-wrap: balance; }
+.cuenta p { margin: 0 0 16px; text-wrap: pretty; }
+.cuenta main a:not(.cuenta-boton) { color: var(--acento); text-underline-offset: 2px; }
+.cuenta label { display: block; font-weight: 500; margin: 22px 0 7px; }
+.cuenta input:not([type=checkbox]) { width: 100%; height: 50px; padding: 0 15px; border: 1px solid var(--raya); border-radius: 12px; background: var(--caja); color: inherit; font: 400 17px/1 var(--sans); }
+.cuenta input:focus-visible { outline: 2px solid var(--acento); outline-offset: 1px; }
+#codigo { font: 500 27px/1 var(--sans); letter-spacing: .32em; font-variant-numeric: tabular-nums; height: 60px; }
+.cuenta-marca-caja { display: grid !important; grid-template-columns: 22px minmax(0, 1fr); gap: 11px; align-items: start; font-weight: 400 !important; line-height: 1.4; margin: 18px 0 !important; }
+.cuenta-marca-caja input { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--acento); }
+.cuenta-trampa { position: absolute; left: -9999px; }
+#robot:not(:empty) { margin-bottom: 16px; min-height: 65px; }
+.cuenta-boton { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; border-radius: 12px; background: var(--acento); color: light-dark(#fff, #1F1E1D); font: 600 16px/1 var(--sans); text-decoration: none; }
+.cuenta-boton:hover { filter: brightness(1.07); } .cuenta-boton:disabled { opacity: .55; }
+form > .cuenta-boton { width: 100%; margin-top: 6px; } #paso-codigo .cuenta-boton { margin-top: 16px; }
+.cuenta-fila { display: flex; flex-wrap: wrap; gap: 12px 22px; align-items: center; margin-top: 22px !important; }
+.cuenta-texto { color: var(--tenue); text-decoration: underline; text-underline-offset: 2px; min-height: 40px; }
+.cuenta-fallo { color: var(--sello); font-weight: 500; margin: 14px 0 0 !important; } .cuenta-fallo:empty, .cuenta-nota:empty { display: none; }
+.cuenta-nota { padding: 13px 16px; border-radius: 12px; background: var(--burbuja); margin-top: 22px !important; }
+.cuenta-lista { list-style: none; margin: 34px 0 0; padding: 0; border-top: 1px solid var(--raya); }
+.cuenta-lista li { padding: 14px 0; border-bottom: 1px solid var(--raya); display: grid; gap: 2px; justify-items: start; }
+.cuenta-lista :is(button, a) { font-weight: 500; } .cuenta-lista :is(button, a):not(.cuenta-rojo) { color: inherit !important; } .cuenta-lista :is(button, a) { text-decoration: none; min-height: 28px; } .cuenta-lista :is(button, a):hover { text-decoration: underline; text-underline-offset: 3px; }
+.cuenta-lista span { color: var(--tenue); font-size: 15px; }
+.cuenta-rojo { color: var(--sello) !important; font-weight: 500; min-height: 40px; }
+.cuenta > footer { padding: 18px 28px 26px; font-size: 14px; } .cuenta > footer a { color: var(--tenue); }
+.cuenta-duda { border: 0; border-radius: 18px; padding: 28px; width: min(440px, 92vw); background: var(--caja); color: var(--tinta); } .cuenta-duda::backdrop { background: rgb(0 0 0 / .45); }
+.cuenta-duda h2 { font: 400 29px/1.1 var(--serif); letter-spacing: -.02em; margin: 0 0 12px; }

@@ -60,6 +60,9 @@ const Premio = (() => {
     n.textContent = hay;
     n.setAttribute('aria-label', hay === 1 ? '1 sobre sin abrir' : `${hay} sobres sin abrir`);
   }
+  // Con cuenta, el álbum bueno es el suyo y llega con la página
+  const deLaCuenta = document.querySelector('#mi-album');
+  if (deLaCuenta) guarda(ALBUM, JSON.parse(deLaCuenta.textContent));
   pinta();
   addEventListener('storage', pinta);
   addEventListener('pageshow', pinta);

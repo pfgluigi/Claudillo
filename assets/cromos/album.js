@@ -296,13 +296,20 @@
       duda.showModal();
     });
   }
-  $('#borra').onclick = async () => {
+  if ($('#borra')) $('#borra').onclick = async () => {
     if (await pregunta('¿Quemar el álbum?', 'Se borran los cromos de este navegador y no hay copia en ningún sitio. Sería una pena, y un clásico.', [['No, por Dios', false], ['Quemarlo', true]])) {
       Premio.borra();
       pintaTodo();
       Sobre.nuevo();
     }
   };
+  async function juntaConLaCuenta(cartilla) {
+    const r = await fetch('/cuenta/api.php', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ que: 'junta', cartilla }) }).then((x) => x.json()).catch(() => ({ error: 'No hay línea con el registro. Pruebe otra vez.' }));
+    if (r.estado) guarda(r.estado);
+    pintaTodo();
+    Sobre.nuevo();
+    if (r.error || r.dice) pregunta(r.error ? 'No ha podido ser' : 'Su cuenta', r.error || r.dice, [['Entendido', null]]);
+  }
   async function recibe() {
     const cartilla = location.hash.match(/^#album=([\w.-]+)$/)?.[1];
     if (!cartilla) return;
@@ -311,11 +318,12 @@
     if (mio?.cartilla === cartilla) return;
     let suyo;
     try {
-      suyo = await pide('lee', { cartilla, votos: [], bandos: [] });
+      suyo = await pide('lee', { cartilla, votos: [], bandos: [], ajena: true });
     } catch (e) {
       return pregunta('Ese álbum no cuela', e.message, [['Entendido', null]]);
     }
     suyo.cartilla = cartilla;
+    if (DATOS.cuenta) return juntaConLaCuenta(cartilla);
     const n = (a) => Object.values(a.c).filter((x) => Object.values(x).some(Boolean)).length;
     const mismo = mio?.album.i === suyo.album.i;
     const trae = !mio || (mismo && suyo.album.v > mio.album.v)
@@ -339,6 +347,8 @@
   pintaTodo();
   Sobre.monta($('#teatro'), casa);
   recibe();
+  // Ha entrado en su cuenta, pero el álbum solo estaba aquí
+  if (DATOS.cuenta && !$('#mi-album') && Premio.album()?.cartilla && !location.hash) juntaConLaCuenta(Premio.album().cartilla);
   // Votos y bandos leídos en el chat desde la última vez, para los retos
   {
     const { v, b } = Premio.avisos(), m = album()?.m;

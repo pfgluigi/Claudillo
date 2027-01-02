@@ -1,8 +1,9 @@
 <?php
 require __DIR__ . '/app/nucleo.php';
 require __DIR__ . '/app/enlaces.php';
-require __DIR__ . '/app/cromos.php';
+require __DIR__ . '/app/cuentas.php';
 $datos = datos_publicos();
+['abiertas' => $hay_cuentas, 'yo' => $yo] = cuentas_visita();
 // Con /?r=123 se abre esa respuesta y la miniatura lleva su texto
 $abre = respuesta_publica($_GET['r'] ?? null);
 $datos['abre'] = $abre['id'] ?? null;
@@ -49,7 +50,7 @@ $mini = $es_referendo ? [
     'imagen' => WEB . recurso('assets/img/compartir.png'),
     'alt' => 'La mascota de Claudillo, con gorrillo y bigote, saluda sobre una caja de texto',
 ])));
-header('Cache-Control: no-cache');
+header('Cache-Control: no-cache, private');
 header('X-Content-Type-Options: nosniff');
 ?>
 <!DOCTYPE html>
@@ -127,7 +128,8 @@ header('X-Content-Type-Options: nosniff');
   <button class="quema" id="quema" data-accion="quemar" hidden>Quemar los expedientes</button>
   <div class="ficha">
     <span class="avatar" aria-hidden="true">E</span>
-    <span class="ficha-txt"><b>Español de a pie</b><small>Plan de Estabilización</small></span>
+    <?php if ($hay_cuentas): ?><a class="ficha-txt" href="/cuenta/"><b><?= $yo ? e($yo['correo']) : 'Español de a pie' ?></b><small><?= $yo ? 'Su cuenta' : 'Abrir cuenta' ?></small></a>
+    <?php else: ?><span class="ficha-txt"><b>Español de a pie</b><small>Plan de Estabilización</small></span><?php endif ?>
     <button class="icono" id="sonido" data-accion="sonido" aria-label="Sonido" aria-pressed="false"><svg viewBox="0 0 20 20"><use href="#i-mudo"/></svg></button>
     <button class="icono" data-accion="tema" aria-label="Cambiar entre tema claro y oscuro"><svg viewBox="0 0 20 20"><use href="#i-tema"/></svg></button>
   </div>
@@ -181,6 +183,8 @@ header('X-Content-Type-Options: nosniff');
 </section>
 <div class="sr" id="anuncio" aria-live="polite"></div>
 
+<?php if ($yo && $yo['album']): ?><script type="application/json" id="mi-album"><?= a_json(cromos_estado($yo['album']), JSON_HEX_TAG | JSON_HEX_AMP) ?></script>
+<?php endif ?>
 <script type="application/json" id="datos"><?= a_json($datos, JSON_HEX_TAG | JSON_HEX_AMP) ?></script>
 <script src="<?= recurso('assets/js/mascota.js') ?>"></script>
 <script src="<?= recurso('assets/js/escenas.js') ?>"></script>
@@ -201,6 +205,7 @@ if (function_exists('fastcgi_finish_request')) {
     ignore_user_abort(true);
     try {
         prepara_manana(ajustes());
+        cuentas_limpia(ajustes());
     } catch (PDOException) {
         // sin base de datos no hay nada que preparar
     }
